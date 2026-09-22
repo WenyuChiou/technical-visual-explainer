@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import hashlib
 from urllib.parse import unquote, urlsplit
 
 
@@ -23,6 +24,17 @@ def local_links(path):
 
 
 class PackageTests(unittest.TestCase):
+    def test_skill_source_hash_inventory_matches_files(self):
+        inventory = json.loads(
+            (ROOT / "docs/design/skill-source-hashes.json").read_text(encoding="utf-8")
+        )
+        for row in inventory:
+            source = SKILL / row["file"]
+            with self.subTest(file=row["file"]):
+                self.assertTrue(source.is_file())
+                self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),
+                                 row["sha256"])
+
     def test_repository_document_links_resolve(self):
         for doc in ROOT.rglob("*.md"):
             if ".git" in doc.parts:

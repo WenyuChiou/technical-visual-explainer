@@ -1,7 +1,7 @@
 [
   {
     "file": "SKILL.md",
-    "sha256": "942ac6ed1bb94de9a494888348273ba94d170d2e6a0bcbd744631943868b0fe8"
+    "sha256": "d42f73184ffc7678fb4e570f93046297507d4ca5982c833d9f252f63ea47fb7a"
   },
   {
     "file": "agents/openai.yaml",
@@ -9,7 +9,7 @@
   },
   {
     "file": "evals/cases.md",
-    "sha256": "5128a1fbaa0d79069e9aa298f9b9ff3f1eb5d24783626429c3eb0febc86f7f0a"
+    "sha256": "d1677531f16f82b28bb73d43357bbe2dae0107749010de611d3694c24122087e"
   },
   {
     "file": "evals/test_graph.py",
@@ -17,7 +17,7 @@
   },
   {
     "file": "references/acceptance-and-failures.md",
-    "sha256": "d63ac7e7d61eb3ec8c9f3004a22fd14a1c728fc621ca6d13f59f92ca266f3140"
+    "sha256": "1f1c09380cd69420f71325066afeec9816da0d531868b36cb463a42a21207001"
   },
   {
     "file": "references/hydrocnhs.md",
@@ -29,11 +29,11 @@
   },
   {
     "file": "references/progressive-views.md",
-    "sha256": "7d0816317526cbda52eee147c0502ee1bf2c6e974224c9539057afc515708186"
+    "sha256": "5b75c16c2f734da742be9120cdb865cd73aa839ec0034771686a7b8fc7006c44"
   },
   {
     "file": "references/visual-grammar.md",
-    "sha256": "f924bd3f1efe67dbaad7d7c09f935f8009238c93825887c8872731e67450d5ed"
+    "sha256": "144f8b6f554483556084e54d9e2274aafd4860fe9191de7ec87e1d8f5906e7da"
   },
   {
     "file": "scripts/check_graph.py",

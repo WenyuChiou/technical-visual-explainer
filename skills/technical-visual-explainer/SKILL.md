@@ -31,7 +31,7 @@ Inspect current evidence before making implementation claims. Style references a
 
 ## Choose the view and style
 
-Read [visual-grammar](references/visual-grammar.md). Default to clean white with navy text, functional colors and simple filled icons, with space between connected objects. Match an explicit outline or dark reference when requested. Change appearance without changing the graph.
+Read [visual-grammar](references/visual-grammar.md). Default to a warm-paper or white background, deep navy text, calm low-saturation functional colors, and simple filled icons, with space between connected objects. Match an explicit outline or dark reference when requested. Change appearance without changing the graph.
 
 Color the meaningful internal icons/elements by function, not only their surrounding cards. When colored icons are requested, retain recognizable filled icons for key concepts even in a precise scientific workflow; density alone is not permission to replace them with colored boxes. Allocate space or separate overview and detail. Use a legend only when labels, icons and local keys leave a necessary encoding unclear; otherwise omit it. When needed, keep it small, readable and visually quiet. Preserve color semantics even when no legend is shown. Stage identity, component role, current focus and implementation status are separate encodings. Every color, fill, fade, gradient, and emphasis must encode a recorded meaning; omit effects that carry no information. When extending an existing harness, preserve that foundation relationship explicitly rather than implying a second independent execution system.
 

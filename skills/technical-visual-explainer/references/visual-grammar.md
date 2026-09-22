@@ -1,24 +1,26 @@
 # Visual grammar and style profiles
 
-## Default: white technical explanation
+## Default: calm Japanese-inspired technical explanation
 
-White background; navy text (#12233F); simple icons with visible flat filled color areas; thin restrained boundaries; generous whitespace. Prefer one main composition. Boxes encode actual module boundaries, not decorative dashboard widgets. No mascot robots, 3D scenes, decorative glows or decorative gradients. Outline-only styling is an explicit reference choice, not a substitute for requested filled colored icons.
+Use a warm paper background (#FAF8F3) or white when required, deep navy text (#233044), simple icons with visible flat filled color areas, thin restrained boundaries, and generous whitespace. The palette is Japanese-inspired in its quiet, low-saturation balance: warm and comfortable, but still clearly distinguishable at delivery size. Prefer one main composition. Boxes encode actual module boundaries, not decorative dashboard widgets. No mascot robots, 3D scenes, decorative glows or decorative gradients. Outline-only styling is an explicit reference choice, not a substitute for requested filled colored icons.
 
 | Role | Color | Additional cue |
 |---|---|---|
-| Agent or method skill | Purple #7652B5 | role/function label |
-| Tool operation | Blue #2876C7 | tool/function label |
-| Input, source, saved result | Teal #168B8A | specific information name |
-| Check and passing route | Green #298550 | question and PASS |
-| Correction | Orange #D86B28 | REVISE and explicit destination |
-| Human actor / decision maker | Gold #B18316 | context-specific person/decision label; HUMAN only for an escalation branch |
-| Platform/boundary | Navy/neutral | Existing/Proposed status text |
+| Agent or method skill | Muted purple #8C7AA9 | role/function label |
+| Tool operation | Water blue #4F7CAC | tool/function label |
+| Input, source, saved result | Soft teal #6F9D91 | specific information name |
+| Check and passing route | Moss green #7FA37A | question and PASS |
+| Correction | Persimmon orange #C98C5A | REVISE and explicit destination |
+| Human actor / decision maker | Muted gold #C7A65A | context-specific person/decision label; HUMAN only for an escalation branch |
+| Platform/boundary | Deep navy #233044 / warm neutral | Existing/Proposed status text |
 
-This is a default role palette, not a demand to use every color. For physical diagrams reserve blue for water if useful, and explicitly record the adjusted role map for the whole family. Keep critical roles stable within that family. Status and focus use labels/boundaries separately from role color.
+This is a default role palette, not a demand to use every color. Use pale companion tints for large filled regions and keep deep navy text over them. For physical hydrology diagrams reserve blue for water, streams, reservoirs, or routed flow; move generic tool operations to another role color when that prevents ambiguity, and record the adjusted role map for the whole family. Keep critical roles stable within that family. Status and focus use labels/boundaries separately from role color.
+
+The calm palette never overrides clarity. Preserve practical contrast, use labels or shapes as redundant cues, and check the figure at its actual delivery size. Do not reduce saturation so far that categories merge, and do not use culturally themed decoration merely to make a figure look Japanese.
 
 ## Meaningful color inside each module
 
-- Apply role color to substantial visible areas of the functional icon itself, with white/neutral negative details. A colored card or thin colored outline around a white interior is insufficient for a filled-color brief. Flat solid fills do not require gradients or lighting effects. Keep labels navy for readability.
+- Apply role color to substantial visible areas of the functional icon itself. On the lighter muted fills, use deep-navy details or outlines; reserve white negative details for fills that retain enough contrast at delivery size. A colored card or thin colored outline around a white interior is insufficient for a filled-color brief. Flat solid fills do not require gradients or lighting effects. Keep labels navy for readability.
 - Assign color by the represented object's function, not its stage or column. A stage can include multiple roles. Use a neutral stage boundary and a small composite icon when useful: teal papers plus blue search, or green review shield plus orange revision pen. Every colored subpart must have an identifiable meaning; a palette is not a requirement to make every icon multicolored.
 - Decide whether a legend is needed. If names, recognizable icons, branch labels and local keys already explain the necessary distinctions, omit it, including on a standalone image. Functional color consistency still applies. If an otherwise unexplained color, symbol, scale or line type changes interpretation, retain the smallest local key or legend that explains it; a detached image must not depend on a previous page. Keep meanings and ordering stable when keys recur, without forcing unused entries onto every view.
 - Minimize the legend's visual weight: short labels, tiny color/icon samples, no prominent heading, large enclosing card or competing full-width band. A single quiet line or local key is preferable. For a landscape diagram, about 5% of canvas height is a starting upper allocation to try, not space to fill or a universal limit. First remove redundant entries or shorten labels; never make essential text unreadable. Judge area, contrast and hierarchy at delivery size, not just height. A scientific scale or substantive feedback mapping is not expendable legend decoration.
