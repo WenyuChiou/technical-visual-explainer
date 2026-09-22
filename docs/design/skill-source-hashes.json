@@ -1,7 +1,7 @@
 [
   {
     "file": "SKILL.md",
-    "sha256": "d42f73184ffc7678fb4e570f93046297507d4ca5982c833d9f252f63ea47fb7a"
+    "sha256": "3d45431f571a38357850c1af3ee4df6dfd77130666e3572765a5e99ed43f2da5"
   },
   {
     "file": "agents/openai.yaml",
@@ -33,7 +33,7 @@
   },
   {
     "file": "references/visual-grammar.md",
-    "sha256": "144f8b6f554483556084e54d9e2274aafd4860fe9191de7ec87e1d8f5906e7da"
+    "sha256": "4e6128fe9ab47c6da6845e054a3bd6d159471f88cc5d9a7a58966c81d842f160"
   },
   {
     "file": "scripts/check_graph.py",

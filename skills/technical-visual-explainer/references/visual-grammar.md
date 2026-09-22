@@ -2,21 +2,24 @@
 
 ## Default: calm Japanese-inspired technical explanation
 
-Use a warm paper background (#FAF8F3) or white when required, deep navy text (#233044), simple icons with visible flat filled color areas, thin restrained boundaries, and generous whitespace. The palette is Japanese-inspired in its quiet, low-saturation balance: warm and comfortable, but still clearly distinguishable at delivery size. Prefer one main composition. Boxes encode actual module boundaries, not decorative dashboard widgets. No mascot robots, 3D scenes, decorative glows or decorative gradients. Outline-only styling is an explicit reference choice, not a substitute for requested filled colored icons.
+Use a neutral warm-white or white background and dark ink text. Apply the Japanese-inspired treatment to **category colors**, not to decorative backgrounds. Prefer low-saturation, gray-shifted tea, ink, blue-gray, and gray-green colors with generous whitespace. Boxes encode real module boundaries rather than dashboard decoration. Avoid bright purple, vivid blue, bright green, red-magenta accents, neon colors, gradients, glow, mascot robots, and 3D scenes unless the user explicitly requests them.
 
-| Role | Color | Additional cue |
+For hydrology, regionalized-model, and related scientific-process explanations, start from this verified Nippon Colors category palette. For other domains, map equivalent information roles to the same calm family or select a domain-appropriate palette. Explicit user palettes, reference designs, dark themes, physical color conventions, contrast requirements, and accessibility needs take precedence. Exact names and RGB values come from [Nippon Colors](https://nipponcolors.com/).
+
+| Information category | Nippon color | Required redundant cue |
 |---|---|---|
-| Agent or method skill | Muted purple #8C7AA9 | role/function label |
-| Tool operation | Water blue #4F7CAC | tool/function label |
-| Input, source, saved result | Soft teal #6F9D91 | specific information name |
-| Check and passing route | Moss green #7FA37A | question and PASS |
-| Correction | Persimmon orange #C98C5A | REVISE and explicit destination |
-| Human actor / decision maker | Muted gold #C7A65A | context-specific person/decision label; HUMAN only for an escalation branch |
-| Platform/boundary | Deep navy #233044 / warm neutral | Existing/Proposed status text |
+| Local input, forcing, or state | AINEZUMI `#566C73` | `LOCAL` plus source/state icon |
+| Regionalized or locally derived parameter | RIKYUCHA `#897D55` | `REGIONALIZED` plus map/lookup label |
+| Calibrated model-process parameter | NAMAKABE `#7D6C46` | `CALIBRATED · MODEL` plus parameter list |
+| Calibrated routing or transfer parameter | GINSUSUTAKE `#82663A` | `CALIBRATED · ROUTING` plus route/curve symbol |
+| Observed or measured reference | SUMI `#1C1C1C` | `OBSERVED` plus gauge/marker symbol |
+| Simulated or modeled output | RIKYUNEZUMI `#707C74` | `SIMULATED` plus solid model-output line |
 
-This is a default role palette, not a demand to use every color. Use pale companion tints for large filled regions and keep deep navy text over them. For physical hydrology diagrams reserve blue for water, streams, reservoirs, or routed flow; move generic tool operations to another role color when that prevents ambiguity, and record the adjusted role map for the whole family. Keep critical roles stable within that family. Status and focus use labels/boundaries separately from role color.
+Use SHIRONERI `#FCFAF2` only as an optional neutral ground; the user may prefer pure white. The three parameter colors intentionally belong to one quiet tea/earth family, so explicit category words and parameter lists are mandatory. Use solid arrows for physical flow, dashed labeled arrows for parameter transfer, and dotted connectors for comparison or calibration evidence. Never rely on muted hue alone: preserve labels, icons, geometry, markers, or line patterns, then inspect the final figure at delivery size and in grayscale.
 
-The calm palette never overrides clarity. Preserve practical contrast, use labels or shapes as redundant cues, and check the figure at its actual delivery size. Do not reduce saturation so far that categories merge, and do not use culturally themed decoration merely to make a figure look Japanese.
+Use color by information category, not by stage or column. For physical hydrology diagrams, natural water may remain a subdued blue-gray, but it must not be confused with the categorical color key. Record the adjusted role map for the whole figure family. Do not add culturally themed decoration merely to make a figure look Japanese.
+
+The primary explanatory image remains the image-generated PNG when the user requests image generation. Exact technical labels should be overlaid programmatically in Arial, or a close metrically compatible sans serif. At a 1920-pixel-wide instructional figure, use at least 24 px for stage headings and 18 px for explanatory labels unless a rendered delivery-size check proves the smaller type remains clearly readable. Prefer short labels over shrinking text. An SVG may be delivered as an optional editable companion, but must not replace the generated primary image or be described as fully editable when its central illustration is a raster layer.
 
 ## Meaningful color inside each module
 
