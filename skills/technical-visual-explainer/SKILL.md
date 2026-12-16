@@ -7,6 +7,17 @@ description: Create clear research and technical explanation diagrams, including
 
 Make the relationships correct before making the picture attractive. A viewer should be able to trace what enters a component, what it does, and what happens next. Match the user's audience, purpose, references, and requested level of detail.
 
+## Choose a research-visual workflow
+
+Choose one figure producer for each asset:
+
+- **Statistical or numeric results:** keep the chart in the reproducible Python/R data workflow and tie it to the source values.
+- **Editable research concepts or systems** such as architectures, ABM/agent models, or governance flows: use `diagram-design` when installed. Read its entrypoint and only the references needed for this diagram. Its Mermaid, draw.io, and Excalidraw paths redraw imported content rather than preserving round-trip editability.
+- **Illustrated explainers or progressive overview-to-detail image sequences:** continue with this skill.
+- **Research slide decks:** when installed, use `research-talk-coach` for evidence, storyline, and script, and the presentation skill (`Presentations`) for slide-file production and layout; their absence should not block a standalone diagram. When a concept diagram belongs on a slide, create it once (for example with `diagram-design` when installed) and reuse that same SVG asset; do not recreate its nodes or arrows in the deck.
+
+For research assets, prefer static SVG/HTML and fonts installed on the user's system. Do not send research material to external services or load external fonts/CDNs by default. Keep source-to-node and source-to-edge mappings, and mark unresolved labels or relationships. Structural or geometry checks do not validate scientific meaning.
+
 ## Establish the brief
 
 Inspect supplied images and relevant source material. Reuse facts and choices already given. Ask only consequential missing questions, grouped into at most three questions per exchange:
@@ -37,12 +48,16 @@ Color the meaningful internal icons/elements by function, not only their surroun
 
 Keep both overview and detail diagrams label-led: short names, inputs/outputs, checks and branch conditions. Detail means more precise relationships, not explanatory sentences. Put takeaways, rationale and spoken scope explanations in notes or an external caption; retain only the shortest in-image status needed to avoid a false claim. Apply the text and legend checks in [visual-grammar](references/visual-grammar.md) to the actual rendered image, not only the prompt.
 
+Each visible card, caption, or key must answer a distinct reader question about an input, transformation, setting, comparison, or output. Replace vague or redundant category text with its specific function; remove it if no distinct meaning remains. When editable delivery is requested, deliver the assembled image and editable source along with the individual generated illustration layers so the user can revise both wording and artwork.
+
 - **Overview:** major boundaries, stages, handoffs, and essential dependencies. Represent all required stages without exposing every internal operation.
 - **Detail:** actual inputs, work, tools, important check, branch conditions, return targets, and named output.
 - **Comparison:** equal sibling alternatives, shared input and convergence only where the domain supports them.
 - **Mechanism/coupling:** show the relevant physical or operational causal sequence; do not force a generic agent loop onto it.
 
 Use concrete labels such as “Search papers”, “Compare methods”, “Research plan”, or “Source records”. Avoid generic “artifact” labels. Explain unfamiliar terms through their function. Do not shrink text to rescue a crowded layout; simplify, allocate more space, or split views while preserving necessary relationships.
+
+For a general audience, make the main route teach in stages: **what enters → what changes it → what comes out**. Place the first unfamiliar model name beside a plain-language function and write its full name with its abbreviation together; do not show that abbreviation alone anywhere in the visible figure unless the audience explicitly knows it. A reader should not need the notebook, presenter, or legend to identify the primary route. Keep calibration/observation links visually distinct from physical flow. Test the figure by asking someone to trace it in reading order and explain it without specialist vocabulary; record uncertainty rather than claiming comprehension without that test.
 
 ## Make connected progressive views
 
@@ -60,7 +75,9 @@ Never join all outcomes to a record/checkpoint line that appears to advance the 
 
 ## Generate and inspect
 
-Use built-in imagegen for complete explanatory diagram images by default, following the current user preference. Use one request per distinct image, with exact short labels, edges, layout, category-to-color assignments, line-pattern semantics, reference roles, and forbidden implications. Ask imagegen for a clean sans-serif treatment; when exact technical spelling or larger instructional text is required, overlay those labels on the primary PNG in Arial or a close metrically compatible sans serif. At a 1920-pixel-wide instructional figure, use at least 24 px for stage headings and 18 px for explanatory labels unless the delivery format demonstrably supports a smaller readable size. Inspect the rendered PNG at its actual delivery size. For an image edit, inspect the target first and provide it as an edit reference. Preserve the accepted master and unchanged regions explicitly. When the user requests an editable companion while retaining imagegen, keep the generated PNG as the primary artifact and add post-generation editing support; SVG is only an optional companion and does not authorize replacing the main image with native drawing. An explicit request for native-only output takes precedence. Scientific data charts use plotting tools, not imagegen.
+Use the current built-in imagegen for illustrative image assets, following the user's requested route; use one request per distinct asset. Before generating, assign ownership of every visible element: generated illustration, evidence-based map/chart, or exact text/connector. For a bitmap-only diagram, a complete imagegen composition is suitable. When labels must be exact or the diagram must be editable, generate text-free illustration assets with intentional empty space and assemble them with native editable text and connectors in the requested editor; render its PNG for delivery. Do not generate baked-in labels only to hide them with opaque strips and redraw them. If a generated asset contains unwanted text, regenerate or make a targeted image edit. For an image edit, inspect the target first and provide it as an edit reference. Scientific data charts and exact geographic boundaries use data-backed tools, not imagegen.
+
+Choose typography at the **actual delivery size**, not just the source canvas. Expand or plainly explain unfamiliar abbreviations for the audience; move parameter inventories and narration to adjacent teaching material when they crowd the main image. Read [visual-grammar](references/visual-grammar.md) for the compositing and text checks. Preserve accepted regions when editing, and compare a candidate with the previous accepted version at the same viewing size before replacement. A requested user-preview gate prevents replacing the accepted image until the user confirms it.
 
 Record the tool used and only model/version information actually exposed by that tool. Do not assert a requested model was used without evidence. Save selected images in the project, not only the image cache. Keep original generated files as provenance. Do not silently fall back to another provider, CLI, or drawing method.
 
@@ -70,9 +87,11 @@ Correct the observed defect with a targeted edit. If the desired symbol/style al
 
 ## Verify and hand off
 
-For editable delivery, read [editable-companions](references/editable-companions.md). Preserve the generated master's visual design unless redesign is requested. Compare the rendered companion with that unchanged master for frames, separators, typography and layout, separately from testing actual edits. A whole-page PNG in a PPTX is a reference image, not an editable workflow. State editable object types and any remaining reconstruction differences.
+For editable delivery, read [editable-companions](references/editable-companions.md). Preserve the generated master's visual design unless redesign is requested. Compare the rendered companion with the accepted image at matching size, separately from testing actual edits. Individually movable raster illustrations are compatible with editable native text and connectors; their pixels are not editable. A whole-page PNG in a PPTX is a reference image, not an editable workflow. State editable object types and remaining reconstruction differences.
 
-Use [acceptance-and-failures](references/acceptance-and-failures.md). Separate graph/spec checks, actual-image review, and audience feedback. Text matching and package validation cannot prove arrow correctness or comprehension.
+Choose the editable source for the handoff: PowerPoint when the user will revise a slide, draw.io when the primary object is a reusable flowchart, and a GIS source for a map. A companion `.drawio` is useful but not mandatory when native slide objects already permit editing. Computer use can inspect the real editor and test a manual edit; it need not be the authoring method when structured source creation is more precise and reproducible. In every case, actually change a label, move an illustration and connector, save, reopen, and check the rendered result.
+
+Use [acceptance-and-failures](references/acceptance-and-failures.md), including its short 0–2 visual rubric, on the rendered figure at each intended display size. A revised image remains a candidate if any applicable gate fails or is unverified. Separate graph/spec checks, actual-image review, and audience feedback. Text matching and package validation cannot prove arrow correctness or comprehension.
 
 Deliver the requested images and, when requested, a slideshow, reading cues, prompt/reference records, and concise QA findings. Use the presentation skill for file mechanics and research-talk-coach for requested talk/script work; their absence should not block a standalone diagram. Each view should have a clear pointing order and a transition to the next.
 

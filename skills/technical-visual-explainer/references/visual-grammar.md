@@ -19,7 +19,7 @@ Use SHIRONERI `#FCFAF2` only as an optional neutral ground; the user may prefer 
 
 Use color by information category, not by stage or column. For physical hydrology diagrams, natural water may remain a subdued blue-gray, but it must not be confused with the categorical color key. Record the adjusted role map for the whole figure family. Do not add culturally themed decoration merely to make a figure look Japanese.
 
-The primary explanatory image remains the image-generated PNG when the user requests image generation. Exact technical labels should be overlaid programmatically in Arial, or a close metrically compatible sans serif. At a 1920-pixel-wide instructional figure, use at least 24 px for stage headings and 18 px for explanatory labels unless a rendered delivery-size check proves the smaller type remains clearly readable. Prefer short labels over shrinking text. An SVG may be delivered as an optional editable companion, but must not replace the generated primary image or be described as fully editable when its central illustration is a raster layer.
+For an editable explanatory figure, use imagegen for the illustrative elements and render the primary PNG from the layered native composition. Keep exact labels and connectors editable in the requested source format. Choose one background at composition time; do not cover baked-in text with large opaque rectangles or bands, since their seams and changed texture remain visible. If a generated element has an unwanted label, regenerate or edit that element before composition. Prefer short labels over shrinking text, and verify glyph size at the user's actual notebook, slide, or print width. An SVG or PPTX is editable only to the extent that its objects actually remain separate; embedded raster illustration pixels are still raster.
 
 ## Meaningful color inside each module
 
@@ -56,6 +56,8 @@ Before generation, separate exact **visible labels** from **notes/caption only**
 For example, “Stage 3 decides how to study the selected direction” belongs in the speaker notes; the diagram already shows the planning operations. Replace “Future extension — current case ends before execution” with a small “Future work” label on the relevant stage boundary, and explain the case limit in notes. Keep a necessary endpoint such as “Case ends at Stage 3” once, rather than repeating it across the title, output and footer. “Existing Codex harness” on the actual foundation boundary conveys the relationship without an extra explanatory footer sentence.
 
 After rendering, inspect every visible text block: does it name an object, relation, condition, status or necessary quantity? If it merely narrates what the arrows already show, move it outside. Inspect legend salience separately: if it attracts attention before the main process, remove redundancy or simplify its treatment. Whitespace recovered by deleting prose need not be refilled.
+
+For beginner-facing figures, use a plain-language function name before a technical model name. Define an abbreviation at first use in the image or adjacent teaching text, and test whether the detached image is still understandable. Keep long parameter lists in a neighboring table unless the parameter relationships are the actual subject of the figure.
 
 ## Reference use
 

@@ -1,5 +1,19 @@
 # Acceptance and observed failure cases
 
+## Small release rubric for an actual rendered figure
+
+Apply these gates at each intended viewing size, not to source code or a prompt. Mark each applicable gate **0 = observed failure**, **1 = not yet verified or ambiguous**, or **2 = observed pass**; write one concrete observation per gate. A candidate can be shown for feedback, but do not replace an accepted figure unless every applicable gate scores 2 and any requested user-preview approval is received. This is a visual release check, not a claim that an untested audience understood the figure.
+
+| Gate | What an observed pass means |
+|---|---|
+| Meaning and direction | A reader can trace input → process → output; all arrows, comparison links, geographic/data claims, and counts match the checked content map. |
+| General-audience language | The first unfamiliar abbreviation is expanded or plainly explained near its first use; labels say what each stage does, without unexplained code or specialist shorthand. Do not print instructional scaffolding such as “Plain-language guide” or “How to read this” inside the figure; the labels themselves should teach. |
+| Layout and legibility | Main elements follow a deliberate grid; labels align with their objects; visual weights and whitespace are balanced; no crop, seam, collision, or floating explanation competes with the route. Necessary text meets the brief's display-size threshold. Purposeful breathing room is allowed. |
+| Editable handoff, when requested | Exact labels and connectors are native editable objects; illustrations can be moved separately; a label, image, and connector survive edit → save → reopen. |
+| Replacement evidence, when applicable | Identify the *actual* accepted reference, not an intermediate candidate; view it beside the revision at matching size. The new figure fixes named defects without collapsing accepted pathways or degrading accepted regions; requested user approval is obtained before promotion. |
+
+Automated package, spelling, or token tests can support the check but cannot award a 2 for visual layout or audience comprehension. If a gate scores 0 or 1, keep the existing accepted figure and revise or document the missing evidence. When the brief asks for a novice figure, a jargon-free trace test with a fresh reader is stronger evidence; without that test, report the audience outcome as unmeasured.
+
 ## Three independent evidence layers
 
 1. **Content graph:** required objects/relations, names, stages and statuses match the brief. Check conditions, unreachable objects, bypasses, false joins and exact return destinations.
@@ -13,6 +27,8 @@ When filled colored icons are requested, inspect the actual internal color areas
 Check visible text separately from topology: overview and detail should contain functional labels, short checks/conditions and essential status, with narration in notes or an external caption. Find and remove repeated scope sentences and takeaways that merely describe the arrows. Then judge whether a legend is needed at all; if needed, inspect its area, contrast and prominence at delivery size. It must not compete with the main diagram. Correct arrows do not compensate for missing requested icons or excessive prose, and a successful editing test does not establish acceptable design.
 
 For requested editable companions, additionally follow [editable-companions](editable-companions.md). Compare the target-editor baseline with the unchanged master at matching dimensions, including outer frames, separators, typography and spacing. Separately verify actual editable object types, endpoint identities and connection sites; edit, save, reopen and inspect the resulting routes. Report specific visual differences, independent labels, raster-only icons, unsynchronized aliases and untested editors explicitly.
+
+For a proposed replacement, keep the accepted image untouched while making a candidate. Show old and new at the same intended display widths and at presentation size. Record legibility, seams, crop, overlap, causal accuracy, and editability as separate observations. Passing these checks does not substitute for the user's requested visual approval; only promote after that approval. If key labels become too small, move details to an adjacent table rather than shrinking them.
 
 ## Failure record from AutoResearchAgent
 
@@ -36,6 +52,9 @@ For requested editable companions, additionally follow [editable-companions](edi
 | Repeated full generation changed stage names and layouts | Edit with accepted references and an exact shared registry |
 | Token tests passed while arrows remained wrong | Keep text smoke checks separate from image evidence |
 | A stage PPTX passed editing tests but dropped the legend frame/dividers and changed fonts and spacing | Compare the rendered baseline against the unchanged master; editing success does not establish appearance fidelity |
+| Watershed Routing concept image contained generated text covered by wide opaque strips, followed by vector text cards | Give generated assets and editable text distinct responsibilities from the start; request text-free assets, leave label space, and never conceal generated wording with a matching-color mask. Inspect the rendered candidate at notebook and slide sizes. |
+| Watershed Routing revised candidate kept the science but had uneven stage widths, floating comparison text, excess lower whitespace and unexplained abbreviations | Retain accepted central illustrations and map; repair the text hierarchy and alignment on a shared grid, define first-use terms, then score the actual notebook-width and slide renders before promotion. |
+| A visually tidy Watershed Routing revision was compared against the wrong “old” candidate and collapsed seven parallel runoff/routing pathways into one | Name and show the user's accepted reference before judging improvement. Preserve its seven-path topology; remove meta-annotations and repair terminology without replacing the scientific story with a simpler one. A high layout score cannot compensate for failed reference fidelity. |
 
 ## Negative development example: flood–household coupling
 

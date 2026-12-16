@@ -2,140 +2,66 @@
 
 # Technical Visual Explainer
 
-**Give your agent a topic and references. Get a clear diagram, with details that stay connected to the big picture.**
+**Turn a topic and references into a clear diagram—with details that stay connected to the big picture.**
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [Skill](skills/technical-visual-explainer/SKILL.md) · [Design records](docs/design/brief.md)
+[English](README.md) · [繁體中文](README.zh-TW.md) · [Skill](skills/technical-visual-explainer/SKILL.md) · [Design records](docs/design/brief.md) · [QA record](docs/design/qa.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Package checks](https://github.com/WenyuChiou/technical-visual-explainer/actions/workflows/check.yml/badge.svg)](https://github.com/WenyuChiou/technical-visual-explainer/actions/workflows/check.yml)
 
-A portable agent skill for explaining workflows, architectures, mechanisms and
-coupled systems. It guides the agent to establish the relationships first,
-choose the right visual form, then inspect the actual image. For presentations,
-it can keep one overview visible while successive views expand each part.
+A portable agent skill for workflows, architectures, mechanisms, coupled systems, and progressive talk sequences. It guides your agent to map relationships first, pick the right visual form, inspect the actual rendered image at delivery size, and hand off clean editable files when requested. Measured data belongs in reproducible Python/R plots, not image generation.
 
-The skill supplies instructions. Your agent supplies the reasoning, image
-generation and file tools. It is not a standalone drawing application.
+## What it builds & visual selection
 
-## Start with the explanation you need
-
-```text
-Use $technical-visual-explainer to explain this system using the attached
-references. The audience is CS students. Make a white-background overview
-for a README, then two detail views for a talk. Use filled colored icons
-with consistent meanings. Keep the overview visible and highlight the
-part being explained. Check the images at 900px wide. Ask only about
-missing choices that would change the diagram.
-```
-
-Supply the topic or source material, the audience, where the image will appear,
-and any style reference. You can request a single figure; a progressive series
-is useful when the explanation needs more than one level of detail.
-
-## Choose a view that fits the question
-
-| Reader's question | Suitable view |
+| Reader's question | Visual form |
 |---|---|
-| What happens next? | Workflow with explicit branches and return paths |
-| What is built on what? | Architecture with boundaries and dependencies |
-| How does this part work? | Detail view linked to the same overview |
-| How do the alternatives differ? | Parallel comparison with a shared basis |
-| How does one system affect another? | Mechanism or coupling diagram |
+| What happens next? | Workflow with explicit branches, checks, and return targets |
+| What is built on what? | Layered architecture with clear boundaries and dependencies |
+| How does this part work? | Detail view anchored to the same overview map |
+| How do alternatives differ? | Parallel comparison on a shared basis |
+| How does one system affect another? | Mechanism or coupling diagram (non-agent causal flow) |
 
-Measured data belongs in a real plot with axes, units and uncertainty where
-appropriate. The skill routes those charts to standard plotting tools, not
-image generation.
-
-## See the overview become a detail
-
-This development example proposes a research workflow built on the existing
-Codex harness. It uses installed research skills for methods. The example's
-evaluation stops at a research plan; later stages are future extensions.
+**Connected overview → detail (design example):** keeping stage order, names, and colored icon roles fixed while expanding Stage 1 below.
 
 ![AutoResearchAgent overview: a proposed research layer built on the existing Codex harness](docs/assets/example-overview.png)
-
-The next view retains the stage names, order and colored icon parts. Stage 1
-gets a navy focus outline; its literature loop expands below. Green reaches
-the accepted output, orange returns to a specific correction, and gold
-explicitly waits for a researcher when needed.
-
 ![The same map with Stage 1 highlighted and its literature loop expanded](docs/assets/example-literature.png)
 
-These are design and instruction-development examples, not evidence that the
-proposed research agent has been implemented or that its results are correct.
+## Quick install
 
-## Install
-
-Install **only** the directory
-[`skills/technical-visual-explainer/`](skills/technical-visual-explainer/SKILL.md),
-including its references. Keep the repository README and cover assets outside
-your host's skill loader.
-
-With a Codex skill installer, ask:
+Install **only** [`skills/technical-visual-explainer/`](skills/technical-visual-explainer/SKILL.md) (keep the repo README and `docs/` outside your skill loader). Copy it to `$CODEX_HOME/skills/` (or `~/.codex/skills/`) or ask a Codex installer:
 
 ```text
 Install the skill from
 https://github.com/WenyuChiou/technical-visual-explainer/tree/main/skills/technical-visual-explainer
 ```
 
-Or clone the repository and copy that one directory into your host's skill
-directory. In Codex this is normally `$CODEX_HOME/skills/`, or `~/.codex/skills/`
-when `CODEX_HOME` is unset. Invoke `$technical-visual-explainer` after it is
-loaded. Compare an existing copy before replacing it.
+Invoke `$technical-visual-explainer` once loaded (or read `SKILL.md` in other agents). Run package checks with Python 3.12+: `python -m unittest discover -s tests -v` and `python -m unittest discover -s skills/technical-visual-explainer/evals -p 'test_*.py' -v`.
 
-Other agents can read `SKILL.md` and the linked references through their own
-skill loader. The optional `agents/openai.yaml` contains Codex UI metadata.
-The package does not install image tools, create an API service, or register a
-marketplace plugin. Compatibility depends on the host's tools and loader;
-end-to-end execution across other hosts has not been tested here.
+## 3 copy-paste prompts
 
-## What gets checked
+1. **Single README overview**
+   ```text
+   Use $technical-visual-explainer to explain this system from the attached notes for CS students. Make one white-background overview for a README with filled role-colored icons and short labels. Inspect at 900px wide.
+   ```
+2. **Progressive talk sequence**
+   ```text
+   Use $technical-visual-explainer to build a 3-slide overview-to-detail sequence. Keep the overview map, stage order, and icon colors fixed; highlight the active stage in navy and expand its branch/return loop below.
+   ```
+3. **Editable PPTX / SVG companion**
+   ```text
+   Use $technical-visual-explainer with editable-companions to generate text-free illustration layers and assemble an editable PowerPoint/SVG master with native text and attached connectors. Export the PNG and test edit-save-reopen.
+   ```
 
-- **Relationships:** inputs, work, outputs, boundaries and exact arrow targets;
-  correction paths must lead to rework and another check.
-- **Actual image:** text, icon colors, arrows, focus, cropping and readability
-  at the intended display size. A valid text specification is not image QA.
-- **Across views:** names, order, meaningful icon parts and reading positions
-  remain recognizable; focus and implementation status are separate.
+## 0–2 release rubric
 
-The optional [graph checker](skills/technical-visual-explainer/scripts/check_graph.py)
-audits a small directed JSON specification. It cannot inspect pixels or establish
-scientific correctness. Run the package's existing tests with Python 3.12 or later:
+Every rendered candidate is scored at actual viewing size (**0** = fail, **1** = unverified, **2** = pass) using [acceptance-and-failures](skills/technical-visual-explainer/references/acceptance-and-failures.md); do not replace an accepted figure until every applicable gate scores **2**:
 
-```bash
-python -m unittest discover -s tests -v
-python -m unittest discover -s skills/technical-visual-explainer/evals -p 'test_*.py' -v
-```
+| Gate | What a `2` requires |
+|---|---|
+| Meaning & direction | Input → process → output, branches, and counts match the content map |
+| General-audience language | Unfamiliar terms expanded at first use; labels teach without floating guide boxes |
+| Layout & legibility | Deliberate grid, balanced whitespace, readable at delivery width, no seams or clips |
+| Editable handoff *(if asked)* | Native labels/connectors + movable layers survive edit → save → reopen |
+| Replacement evidence *(if asked)* | Side-by-side check against the true accepted reference; fixes defects with no regression |
 
-These tests need only the Python standard library. Loading the skill itself
-requires no Python installation. The host's model and tool usage may have costs.
-
-## Tools and limits
-
-The default complete-diagram path uses the host's built-in image generation.
-You can also request an **editable companion** while keeping the generated
-master. Text, modules and connections are reconstructed or converted afterward;
-generated icons may remain movable raster images. The agent must test the
-declared edits and disclose appearance differences, not claim recovered image
-layers. An explicit native-only request takes precedence. If a required tool is
-unavailable, the agent must report what remains unfinished.
-
-Keep legends small and readable, and retain meaningful filled colored icons on
-key concepts when requested, including precise scientific workflows. A correct
-graph and an editable file do not by themselves establish acceptable design.
-
-Generated images can contain incorrect text or connections. Full-image edits
-can also alter regions that were supposed to stay fixed. Inspect every selected
-image; stable meaning and layout do not mean identical pixels. Audience
-understanding and personal style preference require actual feedback.
-
-An optional [HydroCNHS reference](skills/technical-visual-explainer/references/hydrocnhs.md)
-helps keep policy decisions separate from physical-model calculations. It is
-loaded only for relevant work, and implementation claims still require current
-project evidence.
-
-For slides, scripts and talk preparation, pair this skill with
-[Research Talk Coach](https://github.com/WenyuChiou/research-talk-coach).
-See the [design brief](docs/design/brief.md) and [visual QA record](docs/design/qa.md)
-for this repository's covers. They were made with imagegen; no exact image-model
-version or human-authored origin is claimed.
+Optional helpers: [editable-companions](skills/technical-visual-explainer/references/editable-companions.md), [visual-grammar](skills/technical-visual-explainer/references/visual-grammar.md), [check_graph.py](skills/technical-visual-explainer/scripts/check_graph.py), and [hydrocnhs.md](skills/technical-visual-explainer/references/hydrocnhs.md). For slide decks and speaking scripts, pair with [Research Talk Coach](https://github.com/WenyuChiou/research-talk-coach).
