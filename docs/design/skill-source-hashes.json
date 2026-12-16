@@ -1,7 +1,7 @@
 [
   {
     "file": "SKILL.md",
-    "sha256": "3d45431f571a38357850c1af3ee4df6dfd77130666e3572765a5e99ed43f2da5"
+    "sha256": "c17d6d22a8c89c1485424a142f9bc5dd4186e167e57c1b9e4a3aa12f88942114"
   },
   {
     "file": "agents/openai.yaml",
@@ -17,7 +17,11 @@
   },
   {
     "file": "references/acceptance-and-failures.md",
-    "sha256": "1f1c09380cd69420f71325066afeec9816da0d531868b36cb463a42a21207001"
+    "sha256": "05c39e1d77684dfd7f41c7162aefce7b4ffeff511555aaff5786d370fc744301"
+  },
+  {
+    "file": "references/editable-companions.md",
+    "sha256": "ae57ebfb9650b0ca8a123e51030c409fc5118a2a329735115adc356fcfe824f5"
   },
   {
     "file": "references/hydrocnhs.md",
@@ -33,7 +37,7 @@
   },
   {
     "file": "references/visual-grammar.md",
-    "sha256": "4e6128fe9ab47c6da6845e054a3bd6d159471f88cc5d9a7a58966c81d842f160"
+    "sha256": "e31415a151340417e1d766cea94a735565de583f3d93e5bc2012bd18c8f94a47"
   },
   {
     "file": "scripts/check_graph.py",
