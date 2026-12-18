@@ -21,7 +21,7 @@
   },
   {
     "file": "evals/test_paper_figure_kit.py",
-    "sha256": "eef3ec3473005bdc86203ae13884dd9355285ee97a3e636db2e2472be616aea5"
+    "sha256": "ed5d8ba59e182607931d5a542876b49bb72f57ed0a978fe6d7d7233939068572"
   },
   {
     "file": "references/acceptance-and-failures.md",
@@ -57,7 +57,7 @@
   },
   {
     "file": "scripts/audit_paper_figure.py",
-    "sha256": "7a55e90cf8a482ce4f6f30a8be5b10fe8a30f21df8c44921cc40ee61c289afa3"
+    "sha256": "f70935eb669e7aa56bc99041f443f2a8b9e9b23c6a981e29da2b57f8cbe9f59b"
   },
   {
     "file": "scripts/check_graph.py",
@@ -65,6 +65,6 @@
   },
   {
     "file": "scripts/paper_figure_kit.py",
-    "sha256": "b84e6b643a28afcdd77c19ff5687ac5fdbbce3455234c34dd57c70b9820baaa5"
+    "sha256": "3c6595f5684c7b4f3622b23a26ceeb29a8b2f53311d29085682248150514eac6"
   }
 ]

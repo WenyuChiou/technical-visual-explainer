@@ -19,7 +19,9 @@ from pathlib import Path
 from typing import Any
 
 CUR_MINUS_RE = re.compile(r"\$-(?=[0-9])")
-VALID_NEGATIVE_MATHTEXT_RE = re.compile(r"(?<!\\)\$-[0-9]+(?:\.[0-9]+)?(?:\s*[-+*/^_=<>\\][A-Za-z0-9{}\\]*)*\$")
+VALID_NEGATIVE_MATHTEXT_RE = re.compile(
+    r"(?<!\\)\$-[0-9]+(?:\.[0-9]+)?(?:\\[A-Za-z]+|\s+|[-+*/^_=<>(),.{}\[\]0-9%]|[A-Za-z](?![A-Za-z]))*(?<!\\)\$(?![0-9-])"
+)
 INFIGURE_NOTE_RE = re.compile(r"^\s*(?:notes?\s*[.:：]|註\s*[：:]|注\s*[：:])", re.IGNORECASE)
 GENERIC_PANEL_LABEL_RE = re.compile(
     r"^\s*panel\s+(?:[a-z]|\d{1,2}|i{1,3}|iv|v|vi{0,3})(?=$|[\s:.\-)–—])", re.IGNORECASE

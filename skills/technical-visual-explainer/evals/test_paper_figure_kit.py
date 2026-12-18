@@ -105,6 +105,39 @@ class PaperFigureKitTests(unittest.TestCase):
             )
             self.assertEqual([h["code"] for h in auditor.lint_python_script(comment_only)], ["FIG003"])
 
+            mathtext_vs_currency = tmp_path / "math_currency.py"
+            mathtext_vs_currency.write_text(
+                "import matplotlib.pyplot as plt\n"
+                "plt.rcParams['axes.unicode_minus'] = False\n"
+                "fig, ax = plt.subplots()\n"
+                "ax.set_xlabel(r'$-1.5\\times 10^{-3}$')\n"
+                "ax.set_ylabel(r'$-0.5 \\leq x$')\n"
+                "a = '$-40K'\n"
+                "b = '$-40 to $-20'\n",
+                encoding="utf-8",
+            )
+            curr_hits = auditor.lint_python_script(mathtext_vs_currency)
+            self.assertEqual([h["line"] for h in curr_hits], [6, 7])
+            self.assertEqual([h["code"] for h in curr_hits], ["FIG003", "FIG003"])
+
+            good_svg = tmp_path / "good.svg"
+            good_svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"></svg>\n', encoding="utf-8")
+            self.assertEqual(auditor.lint_svg_file(good_svg), [])
+
+            bad_svg = tmp_path / "bad.svg"
+            bad_svg.write_text('<svg xmlns="http://www.w3.org/2000/svg"></svg>\n', encoding="utf-8")
+            self.assertEqual([h["code"] for h in auditor.lint_svg_file(bad_svg)], ["FIG010"])
+
+    def test_mismatched_lengths_raise_value_error(self):
+        with self.assertRaises(ValueError):
+            kit.plot_pareto_frontier(
+                None, [1.0, 2.0], [0.8, 0.9], ["A", "B"], is_ours=[False, True], offsets=[(4.0, 4.0)]
+            )
+        with self.assertRaises(ValueError):
+            kit.plot_split_violin(None, [[1.0]], [[2.0], [3.0]], ["Cat1"])
+        with self.assertRaises(ValueError):
+            kit.plot_pathway_comparison(None, [0.1, 0.2], [0.1], ["both", "none"], ["P1", "P2"])
+
     def test_live_domain_renders_and_type42_pdfs(self):
         try:
             import matplotlib

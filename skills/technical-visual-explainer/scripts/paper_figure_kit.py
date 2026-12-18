@@ -233,6 +233,10 @@ def plot_split_violin(
     y_star: float | None = None,
 ) -> None:
     """Render clean split-violin distributions across categories with optional significance markers."""
+    if not (len(left_groups) == len(right_groups) == len(categories)):
+        raise ValueError("left_groups, right_groups, and categories must have equal length")
+    if stars is not None and len(stars) != len(categories):
+        raise ValueError("stars must match len(categories)")
     positions = np.arange(len(categories), dtype=float)
     width = 0.38
     for idx, (lg, rg) in enumerate(zip(left_groups, right_groups)):
@@ -286,6 +290,10 @@ def plot_pareto_frontier(
     offsets: Sequence[tuple[float, float]] | None = None,
 ) -> None:
     """Plot efficiency-vs-performance Pareto frontier with direct non-overlapping labels."""
+    if not (len(xs) == len(ys) == len(names) == len(is_ours)):
+        raise ValueError("xs, ys, names, and is_ours must have equal length")
+    if offsets is not None and len(offsets) != len(names):
+        raise ValueError("offsets must match len(names)")
     offsets = offsets or [(6.0, 6.0)] * len(names)
     ours_pts = [(x, y, n, off) for x, y, n, mine, off in zip(xs, ys, names, is_ours, offsets) if mine]
     base_pts = [(x, y, n, off) for x, y, n, mine, off in zip(xs, ys, names, is_ours, offsets) if not mine]
@@ -335,6 +343,8 @@ def plot_pathway_comparison(
     lim: tuple[float, float] = (-0.6, 1.0),
 ) -> None:
     """Plot 1:1 standardized effect scatter encoding both/one/none significance states."""
+    if not (len(human_vals) == len(model_vals) == len(states) == len(labels)):
+        raise ValueError("human_vals, model_vals, states, and labels must have equal length")
     lo, hi = lim
     ax.axhspan(0, hi, xmin=0, xmax=(0 - lo) / (hi - lo), color="#F1F3F5", zorder=0)
     ax.axhspan(lo, 0, xmin=(0 - lo) / (hi - lo), xmax=1, color="#F1F3F5", zorder=0)
