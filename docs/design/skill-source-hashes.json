@@ -12,8 +12,16 @@
     "sha256": "eb3c1825480a940b6dfef5e5349b0a3c563b56f83c9857b58f3632b6d63cbf10"
   },
   {
+    "file": "assets/icons/agent-workflow/agent-planner.png",
+    "sha256": "3ddad7125cf342814cd37d1ef9187474fe1efd4dc31d17f691a10edb8596e814"
+  },
+  {
     "file": "assets/icons/agent-workflow/agent-retriever.png",
     "sha256": "9594d50db4ea1a7efe7780e5994cdf98268ec36681baff46e4b2784e5bf3af4e"
+  },
+  {
+    "file": "assets/icons/agent-workflow/agent-tool-user.png",
+    "sha256": "540063699428652389a515fac93ed0d40e61ed8d27cfe17f21136c53383fad08"
   },
   {
     "file": "assets/icons/agent-workflow/agent-writer.png",
@@ -32,8 +40,16 @@
     "sha256": "5890138f4df013b6e7c5e1e3dece923c2b59cffa6ba7de24f72672dc9a588c35"
   },
   {
+    "file": "assets/icons/agent-workflow/environment-web.png",
+    "sha256": "be3dc3df255dd187bee5a55ba154eb3ea4b23eef401178d8a59c2e66c7e99d32"
+  },
+  {
     "file": "assets/icons/agent-workflow/human-reviewer.png",
     "sha256": "cd4bde9f0ca1fde25976341b4bfa55f0bf992da68071ab848861254f82957a41"
+  },
+  {
+    "file": "assets/icons/agent-workflow/memory-store.png",
+    "sha256": "6e1da9a3a3e7e80dfddf85788c00a32296fb8f82f1082dc1bd03ca17ccfb1dc1"
   },
   {
     "file": "assets/icons/agent-workflow/retry-search.png",
@@ -89,7 +105,7 @@
   },
   {
     "file": "references/icon-sets.md",
-    "sha256": "81975274fd00df24648069dcb5e132257fc83f35888a5dba0e2194d03b2c87ef"
+    "sha256": "f29c048130f69f9097854b16bcd02ad1251a207748aa9289f9a45b4938408c46"
   },
   {
     "file": "references/intake-and-patterns.md",

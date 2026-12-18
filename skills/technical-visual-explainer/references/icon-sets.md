@@ -6,9 +6,11 @@ frameworks, the steps to generate a matching set, the checks before use, and a b
 
 ## Bundled reference set
 
-[`assets/icons/agent-workflow/`](../assets/icons/agent-workflow/) holds nine icons in one style, each a 512 x 512
-transparent PNG, made with an image generator from the recipe below for a generic retrieval-and-check agent workflow.
-The README figure of this repository uses them. Use them directly in a figure of that kind, or give two of them (one
+[`assets/icons/agent-workflow/`](../assets/icons/agent-workflow/) holds thirteen icons in one style, each a 512 x 512
+transparent PNG, made with an image generator from the recipe below: nine for a generic retrieval-and-check agent
+workflow, and four (planner, tool user, memory, environment) added later for a tool-using agent, with two of the first
+nine given as the style reference. The README figure and the example agent framework figure of this repository use
+them. Use them directly in a figure of that kind, or give two of them (one
 agent and one object) to the image generator as the style reference for a new set. Lay them out by the icon-led
 figure rules in [hybrid-composition-and-cs-primitives](hybrid-composition-and-cs-primitives.md): one large icon and
 one core-concept label per module.
@@ -24,6 +26,10 @@ one core-concept label per module.
 | `human-reviewer.png` | a person with a headset reviewing a checklist | purple |
 | `answer-report.png` | an answer page with a chart and a check badge | green |
 | `retry-search.png` | a circular arrow around a magnifying glass over a page | red |
+| `agent-planner.png` | the agent robot pointing at a flowchart on a whiteboard | blue |
+| `agent-tool-user.png` | the agent robot holding a wrench next to an open toolbox | orange |
+| `memory-store.png` | a database stack holding note cards | light purple, yellow highlight |
+| `environment-web.png` | a globe behind a browser window and a terminal window | blue |
 
 ## Style recipe for AI-agent framework figures
 

@@ -53,7 +53,7 @@ The Social size and file limit follow
 ## Verification boundaries
 
 The installable skill is a copy of the previously reviewed local skill, with
-its ten source hashes retained in [skill-source-hashes.json](skill-source-hashes.json).
+its source hashes (one per skill file) retained in [skill-source-hashes.json](skill-source-hashes.json).
 The installed copy and formal presentation were not edited for this publication.
 This packaging pass checks independent installation and local links; it does
 not rerun the unchanged prior behavioral study or research experiments.

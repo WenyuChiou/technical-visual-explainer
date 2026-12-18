@@ -25,6 +25,10 @@
 ![Stage 1: Literature progressive overview-to-detail flowchart with role colors and icons](docs/assets/mode2_literature_demo_en.png)
 ![Coupled Hydro-ABM workflow with train/val split bar, coupling tensor, and PASS/REVISE/HUMAN branches](docs/assets/mode2_hybrid_flowchart_en.png)
 
+A paper-style framework figure in the same hybrid style: a simple tool-using LLM agent with a planner, an actor, a critic and a memory, the environment it acts on, and the person who gives the task and feedback ([`docs/examples/make_agent_framework.py`](docs/examples/make_agent_framework.py); generic design, no empirical results).
+
+![Framework figure of a simple tool-using LLM agent: planner, actor, critic and memory inside the agent, with the environment, the result, and PASS / REVISE branches](docs/assets/agent-framework-en.png)
+
 ### Venue-Matched Plots & Tables
 
 | Hydrology & Coupled ABM (`(a)` / `(b)`) | CS Efficiency Pareto & Scaling (`(a)` / `(b)`) |
