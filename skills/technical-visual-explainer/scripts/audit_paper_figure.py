@@ -2,7 +2,8 @@
 """Internal preflight auditor for generated plot scripts, PNGs, SVGs, and PDFs.
 
 Checks AST rules FIG001-FIG003 and FIG007-FIG009 (.py), minimum raster pixel
-width FIG006 (PNG), explicit viewBox bounds FIG010 (SVG), and Type 3 bitmap font /
+width FIG006 (PNG), viewBox bounds FIG010 (SVG), geometric node-overlap /
+text-clipping / micro-font checks FIG011 (SVG), and Type 3 bitmap font /
 optional PyMuPDF print geometry checks FIG010 (PDF). Rules FIG004-FIG005
 (manuscript prose/caption cross-checks) live in academic-writing-skills.
 Implemented cleanly under MIT.
@@ -13,10 +14,12 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import math
 import re
 import struct
 from pathlib import Path
 from typing import Any
+from xml.etree import ElementTree as ET
 
 CUR_MINUS_RE = re.compile(r"\$-(?=[0-9])")
 VALID_NEGATIVE_MATHTEXT_RE = re.compile(
@@ -204,12 +207,410 @@ def lint_png_file(path: Path, min_width: int = 900) -> list[dict[str, Any]]:
     return []
 
 
-def lint_svg_file(path: Path) -> list[dict[str, Any]]:
-    """Check SVG root header and viewBox declaration (FIG010)."""
+def _svg_local_tag(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1] if "}" in tag else tag
+
+
+def _parse_svg_float(val: str | None) -> float | None:
+    if not val:
+        return None
+    m = re.match(r"^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*(px|pt)?\s*$", val)
+    if not m:
+        return None
+    num = float(m.group(1))
+    if not math.isfinite(num):
+        return None
+    if m.group(2) == "pt":
+        return num * (96.0 / 72.0)
+    return num
+
+
+def _parse_font_shorthand(font_val: str | None) -> tuple[str | None, str | None]:
+    """Extract (font_size_token, font_family_tail) from CSS shorthand `font:`."""
+    if not font_val:
+        return None, None
+    m = re.match(
+        r"^\s*(?:(?:italic|oblique|normal|small-caps|bold|bolder|lighter|[1-9]00)\s+)*"
+        r"(\d+(?:\.\d+)?|\.\d+)(px|pt)(?:/\S+)?\s+(.+)$",
+        font_val.strip(),
+        re.IGNORECASE,
+    )
+    if not m:
+        return None, None
+    return f"{m.group(1)}{m.group(2)}", m.group(3)
+
+
+def _parse_inline_style(style_attr: str | None) -> dict[str, str]:
+    props: dict[str, str] = {}
+    if not style_attr:
+        return props
+    for decl in style_attr.split(";"):
+        if ":" in decl:
+            k, v = decl.split(":", 1)
+            key = k.strip().lower()
+            val = v.strip()
+            props[key] = val
+            if key == "font":
+                fs_tok, ff_tok = _parse_font_shorthand(val)
+                if fs_tok:
+                    props["font-size"] = fs_tok
+                if ff_tok:
+                    props["font-family"] = ff_tok
+    return props
+
+
+def _parse_svg_css(root: ET.Element) -> dict[str, dict[str, str]]:
+    rules: dict[str, dict[str, str]] = {}
+    for elem in root.iter():
+        if _svg_local_tag(elem.tag) != "style":
+            continue
+        css_text = "".join(elem.itertext())
+        for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css_text):
+            props = _parse_inline_style(body)
+            for s in sel.split(","):
+                key = s.strip()
+                if key:
+                    rules.setdefault(key, {}).update(props)
+    return rules
+
+
+def _resolve_elem_props(
+    elem: ET.Element,
+    inherited: dict[str, str],
+    css_rules: dict[str, dict[str, str]],
+    include_base: bool = False,
+) -> dict[str, str]:
+    """Resolve SVG styling using spec cascade: inherited -> tag -> attr -> .class -> inline style."""
+    merged = dict(inherited)
+    tag = _svg_local_tag(elem.tag)
+    if include_base:
+        merged.update(css_rules.get(tag, {}))
+    for attr in ("font-size", "font-family", "text-anchor", "font"):
+        if attr in elem.attrib and elem.attrib[attr].strip():
+            merged[attr] = elem.attrib[attr].strip()
+            if attr == "font":
+                fs_tok, ff_tok = _parse_font_shorthand(elem.attrib[attr])
+                if fs_tok:
+                    merged["font-size"] = fs_tok
+                if ff_tok:
+                    merged["font-family"] = ff_tok
+    for cls in (elem.attrib.get("class") or "").split():
+        merged.update(css_rules.get(f".{cls}", {}))
+    merged.update(_parse_inline_style(elem.attrib.get("style")))
+    return merged
+
+
+AffineMatrix = tuple[float, float, float, float, float, float]
+IDENTITY_MATRIX: AffineMatrix = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+
+
+def _mat_mul(m1: AffineMatrix, m2: AffineMatrix) -> AffineMatrix:
+    a1, b1, c1, d1, e1, f1 = m1
+    a2, b2, c2, d2, e2, f2 = m2
+    return (
+        a1 * a2 + c1 * b2,
+        b1 * a2 + d1 * b2,
+        a1 * c2 + c1 * d2,
+        b1 * c2 + d1 * d2,
+        a1 * e2 + c1 * f2 + e1,
+        b1 * e2 + d1 * f2 + f1,
+    )
+
+
+def _apply_matrix(m: AffineMatrix, x: float, y: float) -> tuple[float, float]:
+    a, b, c, d, e, f = m
+    return a * x + c * y + e, b * x + d * y + f
+
+
+def _transform_bbox(m: AffineMatrix, x1: float, y1: float, x2: float, y2: float) -> tuple[float, float, float, float]:
+    pts = [
+        _apply_matrix(m, x1, y1),
+        _apply_matrix(m, x2, y1),
+        _apply_matrix(m, x1, y2),
+        _apply_matrix(m, x2, y2),
+    ]
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def _parse_svg_transform(transform: str | None) -> tuple[AffineMatrix, bool]:
+    """Parse translate/scale/rotate/matrix SVG transforms; flag unsupported ops conservatively."""
+    if not transform or not transform.strip():
+        return IDENTITY_MATRIX, True
+    mat = IDENTITY_MATRIX
+    pattern = re.compile(r"([A-Za-z]+)\s*\(\s*([^)]*)\)")
+    pos = 0
+    for m in pattern.finditer(transform):
+        between = transform[pos:m.start()].strip(" ,\t\r\n")
+        if between:
+            return mat, False
+        pos = m.end()
+        op = m.group(1).lower()
+        nums: list[float] = []
+        for tok in re.split(r"[\s,]+", m.group(2).strip()):
+            if not tok:
+                continue
+            val = _parse_svg_float(tok)
+            if val is None:
+                return mat, False
+            nums.append(val)
+        if op == "translate":
+            if not nums:
+                return mat, False
+            tx = nums[0]
+            ty = nums[1] if len(nums) > 1 else 0.0
+            mat = _mat_mul(mat, (1.0, 0.0, 0.0, 1.0, tx, ty))
+        elif op == "scale":
+            if not nums:
+                return mat, False
+            sx = nums[0]
+            sy = nums[1] if len(nums) > 1 else sx
+            mat = _mat_mul(mat, (sx, 0.0, 0.0, sy, 0.0, 0.0))
+        elif op == "rotate":
+            if not nums:
+                return mat, False
+            rad = math.radians(nums[0])
+            cos_a, sin_a = math.cos(rad), math.sin(rad)
+            cx = nums[1] if len(nums) > 2 else 0.0
+            cy = nums[2] if len(nums) > 2 else 0.0
+            ex = cx * (1.0 - cos_a) + cy * sin_a
+            ey = cy * (1.0 - cos_a) - cx * sin_a
+            mat = _mat_mul(mat, (cos_a, sin_a, -sin_a, cos_a, ex, ey))
+        elif op == "matrix":
+            if len(nums) != 6:
+                return mat, False
+            mat = _mat_mul(mat, (nums[0], nums[1], nums[2], nums[3], nums[4], nums[5]))
+        else:
+            return mat, False
+    if transform[pos:].strip(" ,\t\r\n"):
+        return mat, False
+    return mat, True
+
+
+def _estimate_svg_text_width(text: str, font_size: float, is_mono: bool = False) -> float:
+    total = 0.0
+    for ch in text:
+        code = ord(ch)
+        if code >= 0x2E80:
+            total += 0.95
+        elif is_mono:
+            total += 0.60
+        elif ch in " .,:;!|'`\"iIljtf":
+            total += 0.34
+        elif ch in "MW@#%&":
+            total += 0.78
+        else:
+            total += 0.55
+    return total * font_size
+
+
+def _extract_svg_text_runs(
+    elem: ET.Element,
+    text_props: dict[str, str],
+    css_rules: dict[str, dict[str, str]],
+) -> tuple[list[tuple[str, float, float, float, str, float]], list[tuple[str, float, bool]]]:
+    """Return (geom_runs, font_runs) where font_runs preserve each styled fragment unmerged."""
+    raw_x = _parse_svg_float(elem.attrib.get("x")) or 0.0
+    raw_y = _parse_svg_float(elem.attrib.get("y")) or 0.0
+    has_child_elem = any(_svg_local_tag(c.tag) == "tspan" for c in elem)
+
+    def _font_flags(props: dict[str, str], classes_str: str) -> tuple[float, bool, str, bool]:
+        raw_fs = props.get("font-size")
+        exp_fs = _parse_svg_float(raw_fs)
+        fs = exp_fs if exp_fs is not None else 12.0
+        anchor = (props.get("text-anchor") or "start").strip().lower()
+        ff = props.get("font-family", "")
+        cls_list = classes_str.split()
+        is_mono = ("mono" in cls_list) or ("consolas" in ff.lower()) or ("monospace" in ff.lower())
+        return fs, (exp_fs is not None), anchor, is_mono
+
+    if not has_child_elem:
+        content = "".join(elem.itertext()).strip()
+        if not content:
+            return [], []
+        fs, has_fs, anchor, is_mono = _font_flags(text_props, elem.attrib.get("class") or "")
+        w = _estimate_svg_text_width(content, fs, is_mono=is_mono)
+        return [(content, raw_x, raw_y, fs, anchor, w)], [(content, fs, has_fs)]
+
+    geom_runs: list[tuple[str, float, float, float, str, float]] = []
+    font_runs: list[tuple[str, float, bool]] = []
+    cur_x, cur_y = raw_x, raw_y
+
+    def _append_piece(txt: str, fs: float, has_fs: bool, anchor: str, is_mono: bool, positioned: bool) -> None:
+        stxt = txt.strip()
+        if not stxt:
+            return
+        font_runs.append((stxt, fs, has_fs))
+        pw = _estimate_svg_text_width(stxt, fs, is_mono=is_mono)
+        if not positioned and geom_runs and abs(geom_runs[-1][2] - cur_y) < 1e-3:
+            gtxt, gx, gy, gfs, ganch, gw = geom_runs[-1]
+            geom_runs[-1] = (f"{gtxt} {stxt}", gx, gy, max(gfs, fs), ganch, gw + pw + fs * 0.3)
+        else:
+            geom_runs.append((stxt, cur_x, cur_y, fs, anchor, pw))
+
+    t_fs, t_has_fs, t_anchor, t_mono = _font_flags(text_props, elem.attrib.get("class") or "")
+    if elem.text:
+        _append_piece(elem.text, t_fs, t_has_fs, t_anchor, t_mono, positioned=True)
+
+    def _walk_children(parent: ET.Element, parent_props: dict[str, str], p_fs: float, p_has_fs: bool, p_anchor: str, p_mono: bool) -> None:
+        nonlocal cur_x, cur_y
+        for sub in parent:
+            if _svg_local_tag(sub.tag) != "tspan":
+                continue
+            sub_props = _resolve_elem_props(sub, parent_props, css_rules, include_base=False)
+            s_fs, s_has_fs, s_anchor, s_mono = _font_flags(sub_props, sub.attrib.get("class") or "")
+            has_pos = any(a in sub.attrib for a in ("x", "y", "dx", "dy"))
+            if "x" in sub.attrib:
+                cur_x = _parse_svg_float(sub.attrib["x"].split()[0]) or 0.0
+            if "y" in sub.attrib:
+                cur_y = _parse_svg_float(sub.attrib["y"].split()[0]) or 0.0
+            if "dx" in sub.attrib:
+                cur_x += _parse_svg_float(sub.attrib["dx"].split()[0]) or 0.0
+            if "dy" in sub.attrib:
+                cur_y += _parse_svg_float(sub.attrib["dy"].split()[0]) or 0.0
+            if sub.text:
+                _append_piece(sub.text, s_fs, s_has_fs, s_anchor, s_mono, positioned=has_pos)
+            _walk_children(sub, sub_props, s_fs, s_has_fs, s_anchor, s_mono)
+            if sub.tail:
+                _append_piece(sub.tail, p_fs, p_has_fs, p_anchor, p_mono, positioned=False)
+
+    _walk_children(elem, text_props, t_fs, t_has_fs, t_anchor, t_mono)
+    return geom_runs, font_runs
+
+
+def lint_svg_file(path: Path, min_font_px: float = 6.5) -> list[dict[str, Any]]:
+    """Check SVG root/viewBox (FIG010) and node overlap, text clipping, and micro-font (FIG011)."""
     text = path.read_text(encoding="utf-8", errors="replace")
-    if "<svg" not in text or "viewBox=" not in text:
-        return [{"code": "FIG010", "artifact": str(path), "line": 1, "message": "SVG missing <svg> or viewBox attribute"}]
-    return []
+    artifact = str(path)
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as exc:
+        return [{"code": "FIG010", "artifact": artifact, "line": 1, "message": f"invalid SVG XML: {exc}"}]
+
+    if _svg_local_tag(root.tag) != "svg" or "viewBox" not in root.attrib:
+        return [{"code": "FIG010", "artifact": artifact, "line": 1, "message": "SVG missing <svg> or viewBox attribute"}]
+
+    vb_parts = [p for p in re.split(r"[\s,]+", root.attrib["viewBox"].strip()) if p]
+    if len(vb_parts) != 4:
+        return [{"code": "FIG010", "artifact": artifact, "line": 1, "message": "SVG viewBox must have 4 numbers"}]
+    try:
+        vb_x, vb_y, vb_w, vb_h = (float(p) for p in vb_parts)
+    except ValueError:
+        return [{"code": "FIG010", "artifact": artifact, "line": 1, "message": "SVG viewBox contains non-numeric bounds"}]
+    if not all(math.isfinite(v) for v in (vb_x, vb_y, vb_w, vb_h)) or vb_w <= 0 or vb_h <= 0:
+        return [{"code": "FIG010", "artifact": artifact, "line": 1, "message": "SVG viewBox dimensions must be finite and positive"}]
+
+    findings: list[dict[str, Any]] = []
+    css_rules = _parse_svg_css(root)
+    node_boxes: list[tuple[str, float, float, float, float]] = []
+
+    def walk(
+        elem: ET.Element,
+        parent_mat: AffineMatrix,
+        parent_supported: bool,
+        inherited_props: dict[str, str],
+        container_box: tuple[str, float, float, float, float] | None,
+        in_defs: bool,
+    ) -> None:
+        tag = _svg_local_tag(elem.tag)
+        if tag == "defs":
+            in_defs = True
+        local_mat, local_ok = _parse_svg_transform(elem.attrib.get("transform"))
+        cur_mat = _mat_mul(parent_mat, local_mat)
+        cur_ok = parent_supported and local_ok
+
+        cur_props = _resolve_elem_props(elem, inherited_props, css_rules, include_base=(tag in {"text", "tspan"}))
+
+        local_box = container_box
+        if not in_defs and tag == "g":
+            for child in elem:
+                if _svg_local_tag(child.tag) == "rect" and child.attrib.get("data-node-box") == "true":
+                    c_mat, c_ok = _parse_svg_transform(child.attrib.get("transform"))
+                    if cur_ok and c_ok:
+                        rx = _parse_svg_float(child.attrib.get("x")) or 0.0
+                        ry = _parse_svg_float(child.attrib.get("y")) or 0.0
+                        rw = _parse_svg_float(child.attrib.get("width")) or 0.0
+                        rh = _parse_svg_float(child.attrib.get("height")) or 0.0
+                        nid = child.attrib.get("data-node-id") or elem.attrib.get("id") or "node"
+                        if rw > 0 and rh > 0:
+                            bx1, by1, bx2, by2 = _transform_bbox(_mat_mul(cur_mat, c_mat), rx, ry, rx + rw, ry + rh)
+                            local_box = (nid, bx1, by1, bx2, by2)
+                    break
+
+        if not in_defs and tag == "rect" and elem.attrib.get("data-node-box") == "true" and cur_ok:
+            rx = _parse_svg_float(elem.attrib.get("x")) or 0.0
+            ry = _parse_svg_float(elem.attrib.get("y")) or 0.0
+            rw = _parse_svg_float(elem.attrib.get("width")) or 0.0
+            rh = _parse_svg_float(elem.attrib.get("height")) or 0.0
+            nid = elem.attrib.get("data-node-id") or f"node_{len(node_boxes)}"
+            if rw > 0 and rh > 0:
+                bx1, by1, bx2, by2 = _transform_bbox(cur_mat, rx, ry, rx + rw, ry + rh)
+                node_boxes.append((nid, bx1, by1, bx2, by2))
+
+        if not in_defs and tag == "text":
+            geom_runs, font_runs = _extract_svg_text_runs(elem, cur_props, css_rules)
+            scale_x = math.hypot(cur_mat[0], cur_mat[1]) if cur_ok else 1.0
+            scale_y = math.hypot(cur_mat[2], cur_mat[3]) if cur_ok else 1.0
+            scale_eff = min(scale_x, scale_y) if cur_ok else 1.0
+            for frag, fs, has_fs in font_runs:
+                eff_fs = fs * (scale_eff if scale_eff > 1e-6 else 1.0)
+                if has_fs and eff_fs < min_font_px:
+                    findings.append({
+                        "code": "FIG011",
+                        "artifact": artifact,
+                        "line": 0,
+                        "message": f"SVG micro-font text {frag!r} ({eff_fs:g} px < {min_font_px:g} px floor)",
+                    })
+            if cur_ok:
+                for content, lx, ly, fs, anchor, est_w in geom_runs:
+                    if anchor == "middle":
+                        lx1, lx2 = lx - est_w / 2.0, lx + est_w / 2.0
+                    elif anchor == "end":
+                        lx1, lx2 = lx - est_w, lx
+                    else:
+                        lx1, lx2 = lx, lx + est_w
+                    ly1, ly2 = ly - fs * 0.85, ly + fs * 0.25
+
+                    tx1, ty1, tx2, ty2 = _transform_bbox(cur_mat, lx1, ly1, lx2, ly2)
+
+                    if tx1 < vb_x - 2.0 or tx2 > vb_x + vb_w + 2.0 or ty1 < vb_y - 2.0 or ty2 > vb_y + vb_h + 2.0:
+                        findings.append({
+                            "code": "FIG011",
+                            "artifact": artifact,
+                            "line": 0,
+                            "message": f"SVG text clipped outside viewBox bounds: {content!r}",
+                        })
+
+                    if local_box is not None:
+                        nid, bx1, by1, bx2, by2 = local_box
+                        if tx1 < bx1 - 2.0 or tx2 > bx2 + 2.0 or ty1 < by1 - 2.0 or ty2 > by2 + 2.0:
+                            findings.append({
+                                "code": "FIG011",
+                                "artifact": artifact,
+                                "line": 0,
+                                "message": f"SVG text {content!r} overflows node container {nid!r}",
+                            })
+            return
+
+        for child in elem:
+            walk(child, cur_mat, cur_ok, cur_props, local_box, in_defs)
+
+    walk(root, IDENTITY_MATRIX, True, {}, None, False)
+
+    for i in range(len(node_boxes)):
+        id_a, ax1, ay1, ax2, ay2 = node_boxes[i]
+        for j in range(i + 1, len(node_boxes)):
+            id_b, bx1, by1, bx2, by2 = node_boxes[j]
+            if min(ax2, bx2) - max(ax1, bx1) > 2.0 and min(ay2, by2) - max(ay1, by1) > 2.0:
+                findings.append({
+                    "code": "FIG011",
+                    "artifact": artifact,
+                    "line": 0,
+                    "message": f"overlapping node containers: {id_a!r} and {id_b!r}",
+                })
+
+    return findings
 
 
 def lint_pdf_file(path: Path, min_pt: float = 4.5) -> list[dict[str, Any]]:

@@ -1,7 +1,7 @@
 [
   {
     "file": "SKILL.md",
-    "sha256": "20ea1f489bb51e14e5a55adaf534770cb83ead850616374613cde5607b2d3fba"
+    "sha256": "e39fa1fb110d4e1e8396aff5cafc71b9f0176952b5946d0c85296dfef66105d3"
   },
   {
     "file": "agents/openai.yaml",
@@ -14,6 +14,10 @@
   {
     "file": "evals/cases.md",
     "sha256": "d1677531f16f82b28bb73d43357bbe2dae0107749010de611d3694c24122087e"
+  },
+  {
+    "file": "evals/test_flowchart_kit.py",
+    "sha256": "763f482451402e488d807adcf40c17858575d4fbb80faf14b5a3e1e9226baf25"
   },
   {
     "file": "evals/test_graph.py",
@@ -37,7 +41,7 @@
   },
   {
     "file": "references/hybrid-composition-and-cs-primitives.md",
-    "sha256": "a3158bd47fcf130a02cada020172a130880dc16776413707f2139c2fb45ae63e"
+    "sha256": "ff05e6b219e2e82e43d26ed1eca815bb2f464376f29910cbeccfaefc18da886f"
   },
   {
     "file": "references/hydrocnhs.md",
@@ -57,11 +61,15 @@
   },
   {
     "file": "scripts/audit_paper_figure.py",
-    "sha256": "87ad12be093822e2658728d4eee2795cc77a9db7a367d4412e5d65656c93ec30"
+    "sha256": "f66331b35b059267828972dffd39bd285456b090516cd45a80a3443990b40b2b"
   },
   {
     "file": "scripts/check_graph.py",
     "sha256": "c4b18276fe780676389713b79451a9e4904d6879d46bc25977fec5362f96355a"
+  },
+  {
+    "file": "scripts/flowchart_kit.py",
+    "sha256": "e2719264c89e615872e3c36200569647238c1ebdae09237b3d2a8620fe13be64"
   },
   {
     "file": "scripts/paper_figure_kit.py",
