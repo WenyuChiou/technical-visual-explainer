@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Draw the README top figure: an icon-first research workflow figure in the style of CS papers.
 
-This is the skill's Mode 2 hybrid method in small: one large generated icon per module
-(docs/examples/icons/*.png), a short label, a concrete example going in and coming out, and the thing that flows
-drawn on each arrow. Every word, arrow and branch is vector SVG, so the text stays editable and sharp. The
-workflow is a generic retrieval-augmented answer-checking example with no empirical results.
+This is the skill's Mode 2 hybrid method in small: one large generated icon per module (the skill's bundled
+set, skills/technical-visual-explainer/assets/icons/agent-workflow/), a short label, a concrete example going in
+and coming out, and the thing that flows drawn on each arrow. Every word, arrow and branch is vector SVG, so the
+text stays editable and sharp. The workflow is a generic retrieval-augmented answer-checking example with no
+empirical results.
 
 Text sizes are fixed so that the smallest text still prints at 6 pt when the figure is printed 7 in wide.
 Pure Python standard library.
@@ -18,7 +19,7 @@ import html
 import sys
 from pathlib import Path
 
-ICON_DIR = Path(__file__).resolve().parent / "icons"
+ICON_DIR = Path(__file__).resolve().parents[2] / "skills" / "technical-visual-explainer" / "assets" / "icons" / "agent-workflow"
 
 W, H = 1620, 500
 M = 16
@@ -174,12 +175,12 @@ def build(lang: str) -> str:
     xs, ws = [276, 666, 1056, 1376], [240, 240, 240, 228]
 
     # The question going in, as a concrete example.
-    svg.icon("question", xin + win / 2 - 62, y0 + 4, 124)
+    svg.icon("user-question", xin + win / 2 - 62, y0 + 4, 124)
     bubble(svg, xin, y0 + 150, win, t["ask"], xin + win / 2)
     svg.line([(xin + win + 6, mid), (xs[0] - 2, mid)], INK, "ink", 3.0)
 
     # 1-3: one large icon and one short line per module.
-    for i, (role, icon) in enumerate((("tool", "search"), ("model", "llm"), ("check", "verify"))):
+    for i, (role, icon) in enumerate((("tool", "agent-retriever"), ("model", "agent-writer"), ("check", "agent-checker"))):
         panel(svg, xs[i], y0, ws[i], ph, role, i + 1, t[f"p{i + 1}"])
         svg.icon(icon, xs[i] + ws[i] / 2 - 70, y0 + 64, 140)
         lines(svg, xs[i] + ws[i] / 2, y0 + 238, t[f"d{i + 1}"])
@@ -187,15 +188,15 @@ def build(lang: str) -> str:
 
     # 4: the answer coming out, with its citations.
     panel(svg, xs[3], y0, ws[3], ph, "check", 4, t["p4"])
-    svg.icon("report", xs[3] + ws[3] / 2 - 56, y0 + 60, 112)
+    svg.icon("answer-report", xs[3] + ws[3] / 2 - 56, y0 + 60, 112)
     bubble(svg, xs[3] + 12, y0 + 192, ws[3] - 24, t["reply"], xs[3] + ws[3] / 2)
     svg.add("</g>")
 
     # What flows between modules, drawn on the arrow.
-    for i, (icon, label) in enumerate((("documents", t["e12"]), ("citation", t["e23"]))):
+    for i, (icon, label) in enumerate((("documents", t["e12"]), ("citation-link", t["e23"]))):
         x1, x2 = xs[i] + ws[i], xs[i + 1]
         cx = (x1 + x2) / 2
-        svg.icon(icon, cx - 34, mid - 76, 68)
+        svg.icon(icon, cx - 40, mid - 88, 80)
         svg.line([(x1, mid), (x2 - 2, mid)], INK, "ink", 3.0)
         lines(svg, cx, mid + 32, label, 22, INK, True)
     svg.line([(xs[2] + ws[2], mid), (xs[3] - 2, mid)], ROLE["check"], "pass", 3.0)
@@ -206,13 +207,13 @@ def build(lang: str) -> str:
     loop_y, rx, hx = bottom + 56, xs[2] + 90, xs[2] + 200
     svg.line([(rx, bottom), (rx, loop_y), (xs[0] + ws[0] / 2, loop_y), (xs[0] + ws[0] / 2, bottom + 2)],
              ROLE["revise"], "revise", 3.0, "10 6")
-    svg.pill((xs[0] + ws[0] / 2 + rx) / 2, loop_y, t["revise"], ROLE["revise"], "retry")
+    svg.pill((xs[0] + ws[0] / 2 + rx) / 2, loop_y, t["revise"], ROLE["revise"], "retry-search")
 
     hb_x, hb_y, hb_h = 1316, bottom + 30, 112
     svg.add("<g>")
     ground = _tint(ROLE["human"])
     svg.rect(hb_x, hb_y, W - M - hb_x, hb_h, ground, ROLE["human"], 2.4, dash="10 7", node=True)
-    svg.icon("annotator", hb_x + 12, hb_y + 18, 76)
+    svg.icon("human-reviewer", hb_x + 12, hb_y + 18, 76)
     first = hb_y + hb_h / 2 + 8 - 14 * (len(t["wait"]) - 1)
     for i, part in enumerate(t["wait"]):
         svg.text(hb_x + 98, first + i * 28, part, 22, _ink(ROLE["human"], ground), i == 0)

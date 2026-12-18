@@ -22,7 +22,7 @@ auditor = _load("audit_paper_figure", SCRIPTS / "audit_paper_figure.py")
 
 
 class ReadmeHeroTests(unittest.TestCase):
-    def test_icons_folder_holds_exactly_the_icons_the_figure_uses(self):
+    def test_figure_uses_every_bundled_icon_and_no_other(self):
         used = []
         original = hero.Svg.icon
 
@@ -36,7 +36,7 @@ class ReadmeHeroTests(unittest.TestCase):
                 hero.build(lang)
         finally:
             hero.Svg.icon = original
-        on_disk = {p.stem for p in (EXAMPLES / "icons").glob("*.png")}
+        on_disk = {p.stem for p in hero.ICON_DIR.glob("*.png")}
         self.assertEqual(set(used), on_disk)
 
     def test_both_languages_have_the_same_keys_and_print_at_6pt(self):

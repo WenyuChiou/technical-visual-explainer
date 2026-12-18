@@ -3,11 +3,14 @@
 ## Top figure (hybrid style)
 
 [`make_readme_hero.py`](make_readme_hero.py) draws the figure at the top of each README in the skill's hybrid style
-for papers and talks. Each numbered panel holds one large generated icon ([`icons/`](icons/), 256 px, made with an
-image generator in one flat line-icon style and cleaned to transparent backgrounds) and one or two short lines of
-text; a concrete example question goes in on the left and its answer comes out on the right; each arrow names what
-flows along it. Every word, arrow and branch is vector SVG, and no text is smaller than 6 pt when the figure prints 7
-inches wide. The workflow is a generic retrieval-augmented answer-checking example with no empirical results.
+for papers and talks. Each numbered panel holds one large generated icon and one or two short lines of text; a
+concrete example question goes in on the left and its answer comes out on the right; each arrow names what flows along
+it. The icons are the skill's bundled set
+([`assets/icons/agent-workflow/`](../../skills/technical-visual-explainer/assets/icons/agent-workflow/), nine 512 px
+transparent PNG icons in the style of AI-agent framework figures; how they were made and how to make your own:
+[`icon-sets.md`](../../skills/technical-visual-explainer/references/icon-sets.md)). Every word, arrow and branch is
+vector SVG, and no text is smaller than 6 pt when the figure prints 7 inches wide. The workflow is a generic
+retrieval-augmented answer-checking example with no empirical results.
 
 | Language | README image |
 |---|---|

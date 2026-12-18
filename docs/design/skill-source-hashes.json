@@ -1,11 +1,47 @@
 [
   {
     "file": "SKILL.md",
-    "sha256": "57cac1be7bd15bab117f30d852be71c6576029b82aa65b99519d0d0b0d2caea3"
+    "sha256": "7ac8cdcbf27837c5616ae826ea5859429fdb090e7c2b950c1c5e76c756de7215"
   },
   {
     "file": "agents/openai.yaml",
     "sha256": "eb1d57660a7bc1ea88780f31bdd388b63a8de5177bce5ce2bce2c6eed454ee4c"
+  },
+  {
+    "file": "assets/icons/agent-workflow/agent-checker.png",
+    "sha256": "eb3c1825480a940b6dfef5e5349b0a3c563b56f83c9857b58f3632b6d63cbf10"
+  },
+  {
+    "file": "assets/icons/agent-workflow/agent-retriever.png",
+    "sha256": "9594d50db4ea1a7efe7780e5994cdf98268ec36681baff46e4b2784e5bf3af4e"
+  },
+  {
+    "file": "assets/icons/agent-workflow/agent-writer.png",
+    "sha256": "96899b777abb0b0a1427be26eccf5be18ea05737ce6c8549f0e53911b084ec2c"
+  },
+  {
+    "file": "assets/icons/agent-workflow/answer-report.png",
+    "sha256": "3c7ad58fd77c9c301fdd87d6bd868fe124f53289c35057a567d7e9f189ae6e71"
+  },
+  {
+    "file": "assets/icons/agent-workflow/citation-link.png",
+    "sha256": "80225900ae5387e0015ed3ce1b6811aadb9aff1b9cbd0d6f40cec2ba96a3316d"
+  },
+  {
+    "file": "assets/icons/agent-workflow/documents.png",
+    "sha256": "5890138f4df013b6e7c5e1e3dece923c2b59cffa6ba7de24f72672dc9a588c35"
+  },
+  {
+    "file": "assets/icons/agent-workflow/human-reviewer.png",
+    "sha256": "cd4bde9f0ca1fde25976341b4bfa55f0bf992da68071ab848861254f82957a41"
+  },
+  {
+    "file": "assets/icons/agent-workflow/retry-search.png",
+    "sha256": "088ad06fdda05fa15be4548f0f69324b2ad6fbeafbe897b2e449e55f185f5de3"
+  },
+  {
+    "file": "assets/icons/agent-workflow/user-question.png",
+    "sha256": "81f785b28c9ee072b33cf283f183491178d6f9887767a665c54be53b5394fa33"
   },
   {
     "file": "assets/publication_clean.mplstyle",
@@ -45,11 +81,15 @@
   },
   {
     "file": "references/hybrid-composition-and-cs-primitives.md",
-    "sha256": "008035c96d0a12fdbcd08fdc8101b22f37aa17a82c47952b306c248ef1c4dc2f"
+    "sha256": "14fab85183cc4874aad3ae9dec939c3e3cfc33929a9cba6c1a70f2d823bb1dae"
   },
   {
     "file": "references/hydrocnhs.md",
     "sha256": "14bce9c8fea97a82d92e3c9e003813e2cad46e667789774d23303103d3f32fe3"
+  },
+  {
+    "file": "references/icon-sets.md",
+    "sha256": "5c1814bb5bd6f93256d7b3b4529fa236239e7f6cf445724be3481012b74e0023"
   },
   {
     "file": "references/intake-and-patterns.md",
