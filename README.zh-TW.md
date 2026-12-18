@@ -1,4 +1,4 @@
-![由 flowchart_kit.py 繪製的研究流程圖：每種角色一個顏色與圖示、印出後字仍清楚，並畫出 PASS / REVISE / HUMAN 分支](docs/assets/readme-framework-zh-TW.png)
+![以圖示為主的研究流程圖：編號區塊配生成的圖示、箭頭標出傳遞內容，並畫出 PASS / REVISE / HUMAN 分支](docs/assets/readme-framework-zh-TW.png)
 
 # 技術圖解 · Technical Visual Explainer
 
@@ -20,7 +20,7 @@
 ## 視覺範例
 
 ### 流程圖與系統架構圖（漸進式展開 ＋ 向量語意圖元）
-`flowchart_kit.py` 給每種角色一個色盲讀者也分得開的顏色和一個實心圖示，長標籤換行而不縮小字，並明確畫出驗證分支。本頁最上方的圖來自 [`docs/examples/framework_demo_zh-TW.json`](docs/examples/framework_demo_zh-TW.json)；下面兩張是內建範例：
+`flowchart_kit.py` 給每種角色一個色盲讀者也分得開的顏色和一個實心圖示，長標籤換行而不縮小字，並明確畫出驗證分支。下面兩張是它的內建範例，[`docs/examples/framework_demo_zh-TW.json`](docs/examples/framework_demo_zh-TW.json) 是自訂設定檔的例子。本頁最上方的圖是給論文與簡報用的混合風格：每個編號區塊放一個大的生成圖示，左邊放一個實際的問題、右邊出答案，文字與箭頭都是向量（[`docs/examples/make_readme_hero.py`](docs/examples/make_readme_hero.py)）；這是通用範例，不含實驗結果。
 
 ![Stage 1: Literature 漸進式展開流程圖範例（上方總覽＋下方文獻檢索與驗證分支，角色配色與圖示）](docs/assets/mode2_literature_demo_en.png)
 ![耦合 Hydro-ABM 工作流範例：包含資料分割條、2×2 耦合矩陣與 PASS/REVISE/HUMAN 分支](docs/assets/mode2_hybrid_flowchart_en.png)

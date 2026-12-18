@@ -1,4 +1,4 @@
-![A research workflow figure drawn by flowchart_kit.py: one color and icon per role, print-safe text, and PASS / REVISE / HUMAN branches](docs/assets/readme-framework-en.png)
+![An icon-first research workflow figure: numbered panels with generated icons, labeled arrows, and PASS / REVISE / HUMAN branches](docs/assets/readme-framework-en.png)
 
 # Technical Visual Explainer
 
@@ -20,7 +20,7 @@
 ## Examples
 
 ### Flowcharts & System Architectures
-`flowchart_kit.py` gives each role one color that color-blind readers can still tell apart and one filled icon, wraps long labels instead of shrinking them, and draws explicit verification branches. The figure at the top of this page comes from [`docs/examples/framework_demo_en.json`](docs/examples/framework_demo_en.json); the two below are its built-in presets:
+`flowchart_kit.py` gives each role one color that color-blind readers can still tell apart and one filled icon, wraps long labels instead of shrinking them, and draws explicit verification branches. The two figures below are its built-in presets, and [`docs/examples/framework_demo_en.json`](docs/examples/framework_demo_en.json) is an example spec you can adapt. The figure at the top of this page shows the hybrid style for papers and talks: one large generated icon per numbered panel, a concrete example going in and coming out, and vector text and arrows ([`docs/examples/make_readme_hero.py`](docs/examples/make_readme_hero.py)); it is a generic example with no empirical results.
 
 ![Stage 1: Literature progressive overview-to-detail flowchart with role colors and icons](docs/assets/mode2_literature_demo_en.png)
 ![Coupled Hydro-ABM workflow with train/val split bar, coupling tensor, and PASS/REVISE/HUMAN branches](docs/assets/mode2_hybrid_flowchart_en.png)
