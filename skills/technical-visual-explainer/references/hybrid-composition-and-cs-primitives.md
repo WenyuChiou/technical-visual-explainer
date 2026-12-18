@@ -48,7 +48,8 @@ Replace generic metaphor labels with the actual mathematical or structural objec
 - Keep utility icons small (`14–18 px` at showcase scale), uniform in stroke weight, and harmonized with the region palette.
 - Never place decorative mascot robots at center stage, avoid middle-dot (`·`) text bloat inside bullets, and never repeat identical boilerplate icons on adjacent cards.
 
-### Tier 3 (Vector Composition & Final PDF Checks)
-- Use `diagram-design` (when installed) to scaffold self-contained HTML + inline SVG figures when editable vector DOM nodes speed up layout iteration, or author pure SVG/Draw.io XML directly.
+### Tier 3 (Vector Composition & Final Preflight Checks)
+- Use `scripts/flowchart_kit.py` (`--preset literature|hydro-abm` or a JSON spec with `--svg` and `--drawio`) for deterministic Nippon Colors / semantic-primitive workflow diagrams that auto-validate `PASS` / `REVISE` / `HUMAN` branches via `scripts/check_graph.py` before writing output.
+- Use `diagram-design` (when installed) to scaffold custom HTML + inline SVG figures when non-standard layouts are needed, or author pure SVG/Draw.io XML directly.
 - Never paste whole-page bitmaps when editable labels are required; composite any AI-generated vignettes behind native vector SVG labels and arrows.
-- Before finishing a PDF diagram, inspect for zero text clipping, zero overlapping connectors, explicit delivery width (`single_col` or `double_col`), and zero `/Type3` bitmap fonts using `scripts/audit_paper_figure.py`.
+- Before finishing an SVG or PDF diagram, run `scripts/audit_paper_figure.py` to catch overlapping node boxes, clipped or overflowing SVG text, micro-fonts (`< 6.5 px`), and `/Type3` bitmap fonts (`FIG010`–`FIG011`), alongside visual inspection at delivery width (`single_col` or `double_col`).
