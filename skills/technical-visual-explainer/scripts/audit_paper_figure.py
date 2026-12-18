@@ -218,29 +218,46 @@ def lint_pdf_file(path: Path, min_pt: float = 4.5) -> list[dict[str, Any]]:
     findings: list[dict[str, Any]] = []
     if not raw.startswith(b"%PDF-"):
         return [{"code": "FIG010", "artifact": str(path), "line": 0, "message": "not a valid PDF file"}]
-    if b"/Type3" in raw:
-        findings.append({
-            "code": "FIG010", "artifact": str(path), "line": 0,
-            "message": "PDF contains /Type3 fonts; export with pdf.fonttype=42 (TrueType)",
-        })
+    has_raw_type3 = b"/Type3" in raw
     try:
         import pymupdf  # optional print-geometry check
     except ImportError:
+        if has_raw_type3:
+            findings.append({
+                "code": "FIG010", "artifact": str(path), "line": 0,
+                "message": "PDF contains /Type3 fonts; export with pdf.fonttype=42 (TrueType)",
+            })
         return findings
     try:
         doc = pymupdf.open(str(path))
-    except Exception:
+    except Exception as exc:
+        extra = " and /Type3 marker" if has_raw_type3 else ""
+        findings.append({
+            "code": "FIG010", "artifact": str(path), "line": 0,
+            "message": f"corrupt or unreadable PDF{extra}: {exc}",
+        })
         return findings
     try:
         if len(doc) == 0:
+            findings.append({
+                "code": "FIG010", "artifact": str(path), "line": 0,
+                "message": "PDF contains zero pages",
+            })
             return findings
         page = doc[0]
+        saw_type3 = False
         for font_info in page.get_fonts():
             if len(font_info) > 3 and str(font_info[2]).lower() == "type3":
+                saw_type3 = True
                 findings.append({
                     "code": "FIG010", "artifact": str(path), "line": 0,
                     "message": f"embedded Type3 font {font_info[3]!r}; set pdf.fonttype=42",
                 })
+        if has_raw_type3 and not saw_type3:
+            findings.append({
+                "code": "FIG010", "artifact": str(path), "line": 0,
+                "message": "PDF contains /Type3 fonts; export with pdf.fonttype=42 (TrueType)",
+            })
         blocks = page.get_text("dict").get("blocks", [])
         for blk in blocks:
             for ln in blk.get("lines", []):

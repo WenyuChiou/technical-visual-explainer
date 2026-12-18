@@ -128,6 +128,15 @@ class PaperFigureKitTests(unittest.TestCase):
             bad_svg.write_text('<svg xmlns="http://www.w3.org/2000/svg"></svg>\n', encoding="utf-8")
             self.assertEqual([h["code"] for h in auditor.lint_svg_file(bad_svg)], ["FIG010"])
 
+            truncated_pdf = tmp_path / "truncated.pdf"
+            truncated_pdf.write_bytes(b"%PDF-1.4\n")
+            try:
+                import pymupdf  # noqa: F401
+            except ImportError:
+                pass
+            else:
+                self.assertEqual([h["code"] for h in auditor.lint_pdf_file(truncated_pdf)], ["FIG010"])
+
     def test_mismatched_lengths_raise_value_error(self):
         with self.assertRaises(ValueError):
             kit.plot_pareto_frontier(
