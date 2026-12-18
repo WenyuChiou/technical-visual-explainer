@@ -1,22 +1,23 @@
 ---
 name: technical-visual-explainer
-description: Create clear research and technical explanation diagrams, including workflows, architectures, agent loops, mechanisms, comparisons, coupled systems, and progressive overview-to-detail slide sequences. Use for a diagram, README system map, or visual explanation; empirical data charts require standard plotting tools.
+description: Create unified research and publication visuals: progressive overview-to-detail talk diagrams, 4-step hybrid concept and system architectures (4-6 layout exploration, custom icons or CS semantic primitives, unified styling, SVG/PDF + .drawio/PPTX), and domain-routed quantitative plots and tables (Earth/hydrology (a)/(b), CS/ML Pareto/ablations/Banded tables, Nature a/b, Science A/B, APA 7).
 ---
 
 # Technical Visual Explainer
 
-Make the relationships correct before making the picture attractive. A viewer should be able to trace what enters a component, what it does, and what happens next. Match the user's audience, purpose, references, and requested level of detail.
+Make the relationships correct before making the picture attractive. A viewer should be able to trace what enters a component, what it does, and what happens next. Match the user's audience, research discipline, manuscript section, references, and requested level of detail.
+
+> **Upstream Inspirations (Clean-Room MIT Attribution):** Multi-composition exploration, CS semantic hierarchy, PDF slot/font preflight, domain-separated chart styling, and Banded tables synthesize design lessons from [`xzx34/PaperDraw`](https://github.com/xzx34/PaperDraw) (Apache-2.0), [`ChenLiu-1996/figures4papers`](https://github.com/ChenLiu-1996/figures4papers) (CC BY-NC 4.0), and [`garrettj403/SciencePlots`](https://github.com/garrettj403/SciencePlots) (MIT). All templates, code, styles, and synthetic examples here are 100% original MIT implementations.
 
 ## Choose a research-visual workflow
 
-Choose one figure producer for each asset:
+Select the right visual mode for each asset (avoid overlapping triggers—let `research-analysis-verifier` audit experiment/split integrity and `academic-writing-skills` audit manuscript prose-to-caption alignment):
 
-- **Statistical or numeric results:** keep the chart in the reproducible Python/R data workflow and tie it to the source values.
-- **Editable research concepts or systems** such as architectures, ABM/agent models, or governance flows: use `diagram-design` when installed. Read its entrypoint and only the references needed for this diagram. Its Mermaid, draw.io, and Excalidraw paths redraw imported content rather than preserving round-trip editability.
-- **Illustrated explainers or progressive overview-to-detail image sequences:** continue with this skill.
-- **Research slide decks:** when installed, use `research-talk-coach` for evidence, storyline, and script, and the presentation skill (`Presentations`) for slide-file production and layout; their absence should not block a standalone diagram. When a concept diagram belongs on a slide, create it once (for example with `diagram-design` when installed) and reuse that same SVG asset; do not recreate its nodes or arrows in the deck.
+1. **Mode 1 — Progressive overview-to-detail talk & README visual sequences:** read [progressive-views](references/progressive-views.md) and [visual-grammar](references/visual-grammar.md). When building slide decks, pair with `research-talk-coach` for storyline/scripts and reuse a single SVG master without redrawing nodes inside the deck.
+2. **Mode 2 — 4-step hybrid concept, architecture & mechanism diagrams:** read [hybrid-composition-and-cs-primitives](references/hybrid-composition-and-cs-primitives.md). Run the 4-step workflow: (1) explore 4–6 candidate compositions to lock narrative order; (2) insert custom vector semantic primitives (CS attention/mask grids, `O(n)` topologies, equations) via `diagram-design`/SVG or text-free role-colored icons via `imagegen`; (3) unify typography, palette, stroke widths & arrows; (4) export SVG + Type 42 PDF + preview PNG, retaining an editable `.drawio` or PPTX companion when needed.
+3. **Mode 3 — Domain-routed statistical plots & publication tables (`Matplotlib` / LaTeX / APA 7):** read [domain-plots-and-tables](references/domain-plots-and-tables.md). Keep numeric charts reproducible with `scripts/paper_figure_kit.py` + `assets/publication_clean.mplstyle` tailored by discipline (`earth-hydro-engineering` `(a)`/`(b)`, `cs-ai-ml` `(a)`/`(b)` + Pareto/Banded tables, `nature-science-cell` `a`/`b` or `A`/`B`, `social-psychometrics-apa` `(a)`/`(b)` + APA 7) and run internal preflight `scripts/audit_paper_figure.py` (300 DPI, Open L-axes, Type 42 PDF fonts) before delivery. Route manuscript prose-to-caption lock checks to `academic-writing-skills`.
 
-For research assets, prefer static SVG/HTML and fonts installed on the user's system. Do not send research material to external services or load external fonts/CDNs by default. Keep source-to-node and source-to-edge mappings, and mark unresolved labels or relationships. Structural or geometry checks do not validate scientific meaning.
+For research assets, prefer static SVG/HTML/PDF (Type 42 fonts) and fonts installed on the user's system. Do not send research material to external services or load external fonts/CDNs by default. Keep source-to-node and source-to-edge mappings, and mark unresolved labels or relationships. Structural or geometry checks do not validate scientific meaning.
 
 ## Establish the brief
 

@@ -28,6 +28,13 @@ class PackageTests(unittest.TestCase):
         inventory = json.loads(
             (ROOT / "docs/design/skill-source-hashes.json").read_text(encoding="utf-8")
         )
+        expected_files = {
+            path.relative_to(SKILL).as_posix()
+            for path in SKILL.rglob("*")
+            if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc"
+        }
+        listed_files = {row["file"] for row in inventory}
+        self.assertEqual(listed_files, expected_files)
         for row in inventory:
             source = SKILL / row["file"]
             with self.subTest(file=row["file"]):
@@ -52,12 +59,13 @@ class PackageTests(unittest.TestCase):
                             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
             self.assertTrue((destination / "SKILL.md").is_file())
             self.assertTrue((destination / "agents/openai.yaml").is_file())
+            self.assertTrue((destination / "assets/publication_clean.mplstyle").is_file())
             for doc in destination.rglob("*.md"):
                 for link in local_links(doc):
                     target = (doc.parent / link).resolve()
                     self.assertTrue(target.is_relative_to(destination), str(target))
                     self.assertTrue(target.exists(), str(target))
-            # The optional checker must remain callable outside this repository.
+            # The optional checkers must remain callable outside this repository.
             spec = Path(tmp) / "bad-connection.json"
             spec.write_text(json.dumps({"nodes": [{"id": "input"}],
                                         "edges": [{"source": "input", "target": "missing"}]}),
@@ -68,10 +76,17 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(result.returncode, 1, result.stderr)
             self.assertEqual(json.loads(result.stdout)["findings"],
                              ["unknown endpoint: input -> missing"])
+            bad_pdf = Path(tmp) / "type3.pdf"
+            bad_pdf.write_bytes(b"%PDF-1.4\n1 0 obj << /Type /Font /Subtype /Type3 >> endobj\n")
+            audit_res = subprocess.run(
+                [sys.executable, str(destination / "scripts/audit_paper_figure.py"), "--json", str(bad_pdf)],
+                cwd=tmp, capture_output=True, text=True, timeout=10)
+            self.assertEqual(audit_res.returncode, 1, audit_res.stderr)
+            self.assertEqual([f["code"] for f in json.loads(audit_res.stdout)["findings"]], ["FIG010"])
 
     def test_installable_text_has_no_personal_absolute_paths(self):
         for path in SKILL.rglob("*"):
-            if path.suffix not in {".md", ".py", ".yaml"}:
+            if path.suffix not in {".md", ".py", ".yaml", ".mplstyle"}:
                 continue
             text = path.read_text(encoding="utf-8")
             with self.subTest(file=path.relative_to(SKILL)):
