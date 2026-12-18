@@ -23,9 +23,9 @@ Collapse these into at most three questions when several are missing. Use option
 | How do alternatives differ? | Parallel lanes | shared comparison basis, actual convergence |
 | How does A change B? | Mechanism/coupling | causal direction, units/interfaces, feedback timing |
 | How are concepts related? | Hierarchy or relationship map | relation labels; no invented execution order |
-| How does a measured quantity change? | Standard data plot | real data, axes, units, uncertainty |
+| How does a measured quantity change? | Domain-routed statistical plot | read [domain-plots-and-tables](domain-plots-and-tables.md); real data, SI/statistical units, CI bands, domain panel tags |
 
-Do not impose physical-model nodes on an agent workflow or quality gates on a taxonomy. Data plots route to scientific plotting and may be used unchanged within a broader explanation.
+Do not impose physical-model nodes on an agent workflow or quality gates on a taxonomy. For numeric plots and tables use Mode 3 ([domain-plots-and-tables](domain-plots-and-tables.md)) inside reproducible Python code, and combine plots unchanged into broader overview figures when helpful.
 
 ## Minimal working record
 

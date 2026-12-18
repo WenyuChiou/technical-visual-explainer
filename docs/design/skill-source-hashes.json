@@ -1,11 +1,15 @@
 [
   {
     "file": "SKILL.md",
-    "sha256": "c17d6d22a8c89c1485424a142f9bc5dd4186e167e57c1b9e4a3aa12f88942114"
+    "sha256": "20ea1f489bb51e14e5a55adaf534770cb83ead850616374613cde5607b2d3fba"
   },
   {
     "file": "agents/openai.yaml",
-    "sha256": "a94372d3230e19e24dab7393d1c82a1dba22fc7c6ff44deb1ddd62b7a4d13593"
+    "sha256": "eb1d57660a7bc1ea88780f31bdd388b63a8de5177bce5ce2bce2c6eed454ee4c"
+  },
+  {
+    "file": "assets/publication_clean.mplstyle",
+    "sha256": "4f69c368aee29c6a12bc80f7aaabc13ed5af5a35d9499b9fd223420f790a673b"
   },
   {
     "file": "evals/cases.md",
@@ -16,12 +20,24 @@
     "sha256": "7c0cf421e13f0000e3ced3845fb7fa6563bb9f66984bf1bc2bb9540c8aaa8511"
   },
   {
+    "file": "evals/test_paper_figure_kit.py",
+    "sha256": "eef3ec3473005bdc86203ae13884dd9355285ee97a3e636db2e2472be616aea5"
+  },
+  {
     "file": "references/acceptance-and-failures.md",
     "sha256": "05c39e1d77684dfd7f41c7162aefce7b4ffeff511555aaff5786d370fc744301"
   },
   {
+    "file": "references/domain-plots-and-tables.md",
+    "sha256": "fee2dd54f66a8d651a1541358189ed0ff58a1bcca4faa9dcf392a5f899316d4f"
+  },
+  {
     "file": "references/editable-companions.md",
     "sha256": "ae57ebfb9650b0ca8a123e51030c409fc5118a2a329735115adc356fcfe824f5"
+  },
+  {
+    "file": "references/hybrid-composition-and-cs-primitives.md",
+    "sha256": "a3158bd47fcf130a02cada020172a130880dc16776413707f2139c2fb45ae63e"
   },
   {
     "file": "references/hydrocnhs.md",
@@ -29,7 +45,7 @@
   },
   {
     "file": "references/intake-and-patterns.md",
-    "sha256": "af890a32ccb69a2e4ef0f944981f13cec066e63e828ce6b5774dd0a7c8f02272"
+    "sha256": "b67057480a46a89a27cecf0543dcdd998a1001298124772817d4a7de6395d2d7"
   },
   {
     "file": "references/progressive-views.md",
@@ -40,7 +56,15 @@
     "sha256": "e31415a151340417e1d766cea94a735565de583f3d93e5bc2012bd18c8f94a47"
   },
   {
+    "file": "scripts/audit_paper_figure.py",
+    "sha256": "7a55e90cf8a482ce4f6f30a8be5b10fe8a30f21df8c44921cc40ee61c289afa3"
+  },
+  {
     "file": "scripts/check_graph.py",
     "sha256": "c4b18276fe780676389713b79451a9e4904d6879d46bc25977fec5362f96355a"
+  },
+  {
+    "file": "scripts/paper_figure_kit.py",
+    "sha256": "b84e6b643a28afcdd77c19ff5687ac5fdbbce3455234c34dd57c70b9820baaa5"
   }
 ]
