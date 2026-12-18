@@ -6,6 +6,7 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [Skill Guide](skills/technical-visual-explainer/SKILL.md)
 
+[![Version: v1.1.1](https://img.shields.io/badge/version-v1.1.1-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Package checks](https://github.com/WenyuChiou/technical-visual-explainer/actions/workflows/check.yml/badge.svg)](https://github.com/WenyuChiou/technical-visual-explainer/actions/workflows/check.yml)
 
@@ -35,7 +36,7 @@ Deterministic Nippon Colors + semantic primitives (`flowchart_kit.py`) with prog
 
 ## Quick Start
 
-Install **only** [`skills/technical-visual-explainer/`](skills/technical-visual-explainer/SKILL.md) (keep this README and `docs/` outside your skill loader). Copy it to `$CODEX_HOME/skills/`, deploy via `ai-research-skills` (`deploy.ps1 -WithCompanions`), or ask your installer:
+Install **only** the self-contained [`skills/technical-visual-explainer/SKILL.md`](skills/technical-visual-explainer/SKILL.md) directory (keep `references/`, `scripts/`, and `assets/` with it; keep this README and `docs/` outside your skill loader). Deploy via [ai-research-skills](https://github.com/WenyuChiou/ai-research-skills) (`bash scripts/deploy.sh --with-companions` or `.\scripts\deploy.ps1 -WithCompanions`), copy `skills/technical-visual-explainer/` to your host (`Claude Code`: `~/.claude/skills/`, `Codex`: `$CODEX_HOME/skills/`, `Gemini`: `~/.gemini/skills/`, `Antigravity`: `~/.agents/skills/`, `Cursor`: `~/.cursor/skills/`), or ask your installer:
 
 ```text
 Install the skill from
@@ -53,5 +54,5 @@ https://github.com/WenyuChiou/technical-visual-explainer/tree/main/skills/techni
 ## Quality Checks & Credits
 
 - **Built-in checks:** Branch topology check (`check_graph.py`), vector SVG (`flowchart_kit.py` -> `.svg` + `.drawio`) + Type 42 PDF + PNG preflight (`audit_paper_figure.py`, `FIG001`–`FIG003` / `FIG006`–`FIG011`), and a 0–2 visual rubric ([acceptance criteria](skills/technical-visual-explainer/references/acceptance-and-failures.md)).
-- **Companion skills:** Experiment/split checks live in `research-hub`; manuscript prose/caption checks (`FIG004`–`FIG005`) live in [`academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills); presentation scripts live in [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach).
+- **Companion skills:** Experiment/split checks (`research-analysis-verifier`) live in [`research-hub`](https://github.com/WenyuChiou/research-hub); manuscript prose/caption checks (`FIG004`–`FIG005`) live in [`academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills); presentation scripts live in [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach).
 - **Upstream inspirations (100% original MIT code):** Layout exploration & Figure 1 hierarchy from [`xzx34/PaperDraw`](https://github.com/xzx34/PaperDraw) (Apache-2.0); multi-panel chart idioms from [`ChenLiu-1996/figures4papers`](https://github.com/ChenLiu-1996/figures4papers) (CC BY-NC 4.0); minimalist Matplotlib styling from [`garrettj403/SciencePlots`](https://github.com/garrettj403/SciencePlots) (MIT).

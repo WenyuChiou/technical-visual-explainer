@@ -6,6 +6,7 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [Skill 完整說明](skills/technical-visual-explainer/SKILL.md)
 
+[![Version: v1.1.1](https://img.shields.io/badge/version-v1.1.1-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Package checks](https://github.com/WenyuChiou/technical-visual-explainer/actions/workflows/check.yml/badge.svg)](https://github.com/WenyuChiou/technical-visual-explainer/actions/workflows/check.yml)
 
@@ -35,7 +36,7 @@
 
 ## 快速開始
 
-只安裝 [`skills/technical-visual-explainer/`](skills/technical-visual-explainer/SKILL.md) 資料夾（README 與 `docs/` 不需放進 skill 載入路徑）。可複製到 `$CODEX_HOME/skills/`、透過 `ai-research-skills` 的 `deploy.ps1 -WithCompanions` 部署，或在 Codex 貼上以下安裝指令：
+只安裝獨立完整的 [`skills/technical-visual-explainer/SKILL.md`](skills/technical-visual-explainer/SKILL.md) 資料夾（須連同 `references/`、`scripts/` 與 `assets/` 一起保留；README 與 `docs/` 不需放進 skill 載入路徑）。可透過 [ai-research-skills](https://github.com/WenyuChiou/ai-research-skills) 部署（`bash scripts/deploy.sh --with-companions` 或 `.\scripts\deploy.ps1 -WithCompanions`）、複製至對應主機目錄（`Claude Code`：`~/.claude/skills/`、`Codex`：`$CODEX_HOME/skills/`、`Gemini`：`~/.gemini/skills/`、`Antigravity`：`~/.agents/skills/`、`Cursor`：`~/.cursor/skills/`），或請安裝器拉取：
 
 ```text
 請安裝以下位置的 skill：
@@ -53,5 +54,5 @@ https://github.com/WenyuChiou/technical-visual-explainer/tree/main/skills/techni
 ## 品質把關與致謝
 
 - **內建檢查機制：** 分支拓撲驗證（`check_graph.py`）、`flowchart_kit.py`（直接寫出向量 `.svg` 與 `.drawio`，必要時另步轉出 PDF/PNG 預檢）、`audit_paper_figure.py`（`FIG001`–`FIG003`／`FIG006`–`FIG011`），以及 0–2 視覺驗收標準（[詳細規範](skills/technical-visual-explainer/references/acceptance-and-failures.md)）。
-- **生態系搭配：** 實驗數據／split 稽核使用 `research-hub`；論文正文與 Caption 一致性檢查（`FIG004`–`FIG005`）使用 [`academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills)；簡報講稿搭配 [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach)。
+- **生態系搭配：** 實驗數據／split 稽核（`research-analysis-verifier`）使用 [`research-hub`](https://github.com/WenyuChiou/research-hub)；論文正文與 Caption 一致性檢查（`FIG004`–`FIG005`）使用 [`academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills)；簡報講稿搭配 [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach)。
 - **靈感致謝（100% 原創 MIT 實作）：** 多構圖探索與 Figure 1 層次參考 [`xzx34/PaperDraw`](https://github.com/xzx34/PaperDraw)（Apache-2.0）；頂會多子圖統計視覺參考 [`ChenLiu-1996/figures4papers`](https://github.com/ChenLiu-1996/figures4papers)（CC BY-NC 4.0）；極簡 Matplotlib 樣式參考 [`garrettj403/SciencePlots`](https://github.com/garrettj403/SciencePlots)（MIT）。
