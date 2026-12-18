@@ -25,6 +25,7 @@ W, H = 1620, 426
 M = 16
 FONT = "'Segoe UI', 'Microsoft JhengHei', 'Noto Sans', Arial, sans-serif"
 INK = "#1C1C1C"
+FRAME, FRAME_FILL, HUMAN_FRAME = "#C9CED6", "#F6F7F9", "#B9A3C6"  # quiet frame: grey, colour stays in badges and icons
 ROLE = {"tool": "#B37FC2", "model": "#DE7409", "check": "#11A86A",
         "revise": "#981B0E", "human": "#7A3190"}
 
@@ -77,10 +78,6 @@ def _ink(color: str, ground: str) -> str:
     return out
 
 
-def _tint(color: str) -> str:
-    return _mix(color, "#FFFFFF", 0.92)
-
-
 class Svg:
     def __init__(self) -> None:
         self.out: list[str] = []
@@ -110,15 +107,6 @@ class Svg:
         end = f' marker-end="url(#{marker})"' if marker else ""
         self.add(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{sw}"{extra}{end}/>')
 
-    def pill(self, cx, cy, s, color, icon=None, size=22) -> None:
-        w = _w(s, size, True) + 32 + (46 if icon else 0)
-        self.rect(cx - w / 2, cy - 20, w, 40, "#FFFFFF", color, 2.2, rx=20)
-        tx = cx - w / 2 + 16
-        if icon:
-            self.icon(icon, tx - 4, cy - 19, 38)
-            tx += 46
-        self.text(tx, cy + 8, s, size, color, True)
-
 
 def _w(s: str, size: float, bold: bool = False) -> float:
     em = sum(0.95 if ord(ch) > 0x2E80 else 0.34 if ch in " .,:;!|'iIljtf" else 0.82 if ch in "MW"
@@ -128,12 +116,11 @@ def _w(s: str, size: float, bold: bool = False) -> float:
 
 def panel(svg: Svg, x, y, w, h, role, number, title) -> str:
     color = ROLE[role]
-    ground = _tint(color)
     svg.add("<g>")
-    svg.rect(x, y, w, h, ground, color, 3.0, rx=24, node=True)
+    svg.rect(x, y, w, h, FRAME_FILL, FRAME, 1.6, rx=16, node=True)
     svg.add(f'<circle cx="{x + 34:g}" cy="{y + 36:g}" r="20" fill="{color}"/>')
     svg.text(x + 34, y + 44, str(number), 22, "#FFFFFF", True, "middle")
-    svg.text(x + 64, y + 45, title, 26, _ink(color, ground), True)
+    svg.text(x + 64, y + 45, title, 26, INK, True)
     return color
 
 
@@ -145,10 +132,10 @@ def lines(svg: Svg, cx, y, parts, size=22, color=INK, bold=False) -> None:
 def bubble(svg: Svg, x, y, w, parts, tail_x) -> None:
     """A speech bubble with its tail pointing up at tail_x."""
     h = 18 + 28 * len(parts)
-    edge = "#8A939E"
-    svg.rect(x, y, w, h, "#FFFFFF", edge, 2.0, rx=16)
+    edge = FRAME
+    svg.rect(x, y, w, h, "#FFFFFF", edge, 1.6, rx=16)
     svg.add(f'<path d="M {tail_x - 12:g} {y + 1:g} L {tail_x:g} {y - 14:g} L {tail_x + 12:g} {y + 1:g}" '
-            f'fill="#FFFFFF" stroke="{edge}" stroke-width="2" stroke-linejoin="round"/>')
+            f'fill="#FFFFFF" stroke="{edge}" stroke-width="1.6" stroke-linejoin="round"/>')
     svg.add(f'<rect x="{tail_x - 11:g}" y="{y:g}" width="22" height="3" fill="#FFFFFF"/>')
     lines(svg, x + w / 2, y + 36, parts)
 
@@ -156,7 +143,7 @@ def bubble(svg: Svg, x, y, w, parts, tail_x) -> None:
 def build(lang: str) -> str:
     t = TEXT[lang]
     svg = Svg()
-    markers = {"ink": INK, "pass": ROLE["check"], "revise": ROLE["revise"], "human": ROLE["human"]}
+    markers = {"ink": INK, "revise": ROLE["revise"], "human": ROLE["human"]}
     svg.add(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'width="{W}" height="{H}" viewBox="0 0 {W} {H}">')
     svg.add(f"<style>text {{ font-family: {FONT}; }}</style>")
@@ -173,7 +160,7 @@ def build(lang: str) -> str:
     # The question going in, as the one concrete example.
     svg.icon("user-question", xin + win / 2 - 75, y0 + 4, 150)
     bubble(svg, xin, y0 + 168, win, t["ask"], xin + win / 2)
-    svg.line([(xin + win + 6, mid), (xs[0] - 2, mid)], INK, "ink", 3.0)
+    svg.line([(xin + win + 6, mid), (xs[0] - 2, mid)], INK, "ink", 2.0)
 
     # 1-3: one large icon and one core-concept label per module, nothing else.
     for i, (role, icon) in enumerate((("tool", "agent-retriever"), ("model", "agent-writer"), ("check", "agent-checker"))):
@@ -192,28 +179,31 @@ def build(lang: str) -> str:
         x1, x2 = xs[i] + ws[i], xs[i + 1]
         cx = (x1 + x2) / 2
         svg.icon(icon, cx - 40, mid - 88, 80)
-        svg.line([(x1, mid), (x2 - 2, mid)], INK, "ink", 3.0)
+        svg.line([(x1, mid), (x2 - 2, mid)], INK, "ink", 2.0)
         lines(svg, cx, mid + 32, label, 22, INK, True)
-    svg.line([(xs[2] + ws[2], mid), (xs[3] - 2, mid)], ROLE["check"], "pass", 3.0)
+    svg.line([(xs[2] + ws[2], mid), (xs[3] - 2, mid)], INK, "ink", 2.0)
     svg.text((xs[2] + ws[2] + xs[3]) / 2, mid - 14, "PASS", 22, _ink(ROLE["check"], "#FFFFFF"), True, "middle")
 
     # REVISE back to retrieval; HUMAN to a person who decides.
     bottom = y0 + ph
     loop_y, rx, hx = bottom + 50, xs[2] + 90, xs[2] + 200
     svg.line([(rx, bottom), (rx, loop_y), (xs[0] + ws[0] / 2, loop_y), (xs[0] + ws[0] / 2, bottom + 2)],
-             ROLE["revise"], "revise", 3.0, "10 6")
-    svg.pill((xs[0] + ws[0] / 2 + rx) / 2, loop_y, t["revise"], ROLE["revise"], "retry-search")
+             ROLE["revise"], "revise", 2.0, "8 6")
+    lx = (xs[0] + ws[0] / 2 + rx) / 2
+    lw = _w(t["revise"], 22, True) + 24
+    svg.rect(lx - lw / 2, loop_y - 16, lw, 32, "#FFFFFF", rx=0)
+    svg.text(lx, loop_y + 8, t["revise"], 22, _ink(ROLE["revise"], "#FFFFFF"), True, "middle")
 
     hb_x, hb_y, hb_h = 1292, bottom + 24, 96
     svg.add("<g>")
-    ground = _tint(ROLE["human"])
-    svg.rect(hb_x, hb_y, W - M - hb_x, hb_h, ground, ROLE["human"], 2.4, dash="10 7", node=True)
+    ground = "#FFFFFF"
+    svg.rect(hb_x, hb_y, W - M - hb_x, hb_h, ground, HUMAN_FRAME, 1.6, rx=16, dash="8 6", node=True)
     svg.icon("human-reviewer", hb_x + 10, hb_y + 10, 76)
     first = hb_y + hb_h / 2 + 8 - 14 * (len(t["wait"]) - 1)
     for i, part in enumerate(t["wait"]):
         svg.text(hb_x + 96, first + i * 28, part, 22, _ink(ROLE["human"], ground), i == 0)
     svg.add("</g>")
-    svg.line([(hx, bottom), (hx, hb_y + hb_h / 2), (hb_x - 2, hb_y + hb_h / 2)], ROLE["human"], "human", 3.0, "3 6")
+    svg.line([(hx, bottom), (hx, hb_y + hb_h / 2), (hb_x - 2, hb_y + hb_h / 2)], ROLE["human"], "human", 2.0, "3 5")
     svg.text(hx - 10, bottom + 36, "HUMAN", 22, _ink(ROLE["human"], "#FFFFFF"), True, "end")
 
     svg.add("</svg>")

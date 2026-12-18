@@ -56,6 +56,7 @@ Overview figures of AI-agent and LLM-agent frameworks are read through their ico
 - **One concrete example at most**, at the input or the output, in a few short lines.
 - **The icon fills the module.** It is the largest element of its module, about 70–80% of the module width; a module that also holds the example input or output shares its space with it. The module hugs its icon and label so no band of empty tint remains, and the canvas height follows the content.
 - **Branches keep their keywords** (`PASS`, `REVISE`, `HUMAN`, `WAIT`) plus a condition of at most 3 words.
+- **Quiet frame, colored icons.** When the icons are detailed and colored, the frame stays plain: white or very light gray modules with a thin gray border, dark titles, thin dark arrows. Role color appears only in the number badges, the icons and the branches. A branch is a thin colored line with its keyword in that color on white, with no filled pill or tinted box.
 - After rendering, count the words in every module. Anything beyond its label moves to the caption, and the module shrinks or its icon grows to use the freed space.
 
 ### Tier 3 (Vector Composition & Final Preflight Checks)
