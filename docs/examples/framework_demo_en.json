@@ -1,0 +1,95 @@
+{
+  "title": "A research workflow figure, drawn by flowchart_kit.py",
+  "subtitle": "Example: retrieval-augmented answer checking. One color and icon per role; text at least 6 pt at 7 in; explicit branches.",
+  "status_note": "Illustrative example with no empirical results. Source: docs/examples/framework_demo_en.json",
+  "nodes": [
+    {
+      "id": "inputs",
+      "role": "input",
+      "tag": "INPUT",
+      "label": "Questions & corpus",
+      "subtitle": "Held-out question set",
+      "icon": "database",
+      "primitive": {"kind": "chips", "items": ["Question set", "Document corpus"]}
+    },
+    {
+      "id": "retrieve",
+      "role": "tool",
+      "tag": "TOOL · RETRIEVAL",
+      "label": "Retrieve evidence",
+      "subtitle": "Search, then re-rank",
+      "icon": "search",
+      "primitive": {
+        "kind": "funnel",
+        "header": "Passages (example)",
+        "bars": [
+          {"label": "Retrieved", "frac": 0.92},
+          {"label": "Re-ranked", "frac": 0.55},
+          {"label": "Top-k", "frac": 0.28, "color": "#11A86A"}
+        ]
+      }
+    },
+    {
+      "id": "draft",
+      "role": "model",
+      "tag": "MODEL · LLM",
+      "label": "Draft answer",
+      "subtitle": "Prompt with the top-k passages",
+      "icon": "matrix",
+      "primitive": {
+        "kind": "evidence_matrix",
+        "header": "Claim × passage support",
+        "rows": ["C1", "C2", "C3"],
+        "cols": ["P1", "P2", "P3"],
+        "grid": [
+          ["#11A86A", "#D9DDE0", "#9ED9BC"],
+          ["#D9DDE0", "#11A86A", "#D9DDE0"],
+          ["#D9DDE0", "#D9DDE0", "#981B0E"]
+        ]
+      }
+    },
+    {
+      "id": "grounded",
+      "role": "check",
+      "label": "Answer grounded?",
+      "subtitle": "Each claim cites a passage",
+      "icon": "shield"
+    },
+    {
+      "id": "scored",
+      "role": "output",
+      "tag": "ACCEPTED OUTPUT",
+      "label": "Scored answers",
+      "subtitle": "Ready for the results table",
+      "icon": "document",
+      "primitive": {"kind": "chips", "items": ["scores.csv", "error_log.md"]}
+    },
+    {
+      "id": "adjust",
+      "role": "revise",
+      "label": "Adjust retrieval",
+      "subtitle": "Widen query or raise k",
+      "icon": "revise"
+    },
+    {
+      "id": "annotator",
+      "role": "human",
+      "tag": "WAIT · HUMAN GATE",
+      "label": "WAIT: Annotator",
+      "subtitle": "A person decides ambiguous cases",
+      "icon": "human"
+    }
+  ],
+  "edges": [
+    {"source": "inputs", "target": "retrieve", "label": "query"},
+    {"source": "retrieve", "target": "draft", "label": "top-k"},
+    {"source": "draft", "target": "grounded", "label": "claims"},
+    {"source": "grounded", "target": "scored", "outcome": "PASS", "label": "PASS"},
+    {"source": "grounded", "target": "adjust", "outcome": "REVISE", "label": "REVISE"},
+    {"source": "adjust", "target": "retrieve", "label": "retry"},
+    {"source": "grounded", "target": "annotator", "outcome": "HUMAN", "label": "HUMAN"}
+  ],
+  "loops": [
+    {"check": "grounded", "work": "retrieve", "output": "scored", "human": "annotator"}
+  ]
+}

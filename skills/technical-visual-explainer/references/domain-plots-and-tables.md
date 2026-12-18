@@ -52,7 +52,7 @@ Before delivering generated plotting code or exported figure assets, run the int
 python scripts/audit_paper_figure.py my_plot.py my_plot.png my_plot.pdf
 ```
 
-`audit_paper_figure.py` checks exported figure quality (`FIG001`–`FIG003` and `FIG007`–`FIG009` AST checks on Python plotting scripts, `FIG006` minimum PNG width `>= 900 px`, and `FIG010` SVG `viewBox` + PDF `/Type3` font / small-span geometry checks). For literal 1:1 `89 mm` printed scripts using `8–10 pt` *Nature* typography intentionally, append `# intentional-small-text` on that line to exempt `FIG008`. Rules `FIG004`–`FIG005` (manuscript text and sibling-panel cross-checks) remain in `academic-writing-skills`.
+`audit_paper_figure.py` checks exported figure quality (`FIG001`–`FIG003` and `FIG007`–`FIG009` AST checks on Python plotting scripts, `FIG006` minimum PNG width `>= 900 px`, `FIG010` SVG `viewBox` + PDF `/Type3` fonts, and `FIG012` text size at the printed width for PDF (with PyMuPDF), `.drawio` and SVG). For literal 1:1 `89 mm` printed scripts using `8–10 pt` *Nature* typography intentionally, append `# intentional-small-text` on that line to exempt `FIG008`. Rules `FIG004`–`FIG005` (manuscript text and sibling-panel cross-checks) remain in `academic-writing-skills`.
 
 ---
 

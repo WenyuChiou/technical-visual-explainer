@@ -8,7 +8,9 @@ Apply these gates at each intended viewing size, not to source code or a prompt.
 |---|---|
 | Meaning and direction | A reader can trace input → process → output; all arrows, comparison links, geographic/data claims, and counts match the checked content map. |
 | General-audience language | The first unfamiliar abbreviation is expanded or plainly explained near its first use; labels say what each stage does, without unexplained code or specialist shorthand. Do not print instructional scaffolding such as “Plain-language guide” or “How to read this” inside the figure; the labels themselves should teach. |
-| Layout and legibility | Main elements follow a deliberate grid; labels align with their objects; visual weights and whitespace are balanced; no crop, seam, collision, or floating explanation competes with the route. Necessary text meets the brief's display-size threshold. Purposeful breathing room is allowed. |
+| Layout and legibility | Main elements follow a deliberate grid; labels align with their objects; visual weights and whitespace are balanced; no crop, seam, collision, or floating explanation competes with the route. Necessary text meets the brief's display-size threshold, and printed text is at least 6 pt at the final width (`scripts/audit_paper_figure.py --print-width`). Purposeful breathing room is allowed; empty regions are judged under compactness. |
+| Compactness | Each card's content fills most of its card (start from about two thirds of its area); card heights follow their content rather than a shared maximum; no empty region larger than a card remains; the aspect ratio suits the target column. When several candidate layouts exist, score this gate for each before choosing. |
+| Role icons and color | Each role has one recognizable icon from one consistent set, filled in its role color and identifiable at print size; the role palette passes `scripts/check_palette.py`, or a WARN is backed by labels and icons. An accepted figure's icons, palette, and wording are kept unless the user asked to change them. |
 | Editable handoff, when requested | Exact labels and connectors are native editable objects; illustrations can be moved separately; a label, image, and connector survive edit → save → reopen. |
 | Replacement evidence, when applicable | Identify the *actual* accepted reference, not an intermediate candidate; view it beside the revision at matching size. The new figure fixes named defects without collapsing accepted pathways or degrading accepted regions; requested user approval is obtained before promotion. |
 
@@ -55,6 +57,15 @@ For a proposed replacement, keep the accepted image untouched while making a can
 | Watershed Routing concept image contained generated text covered by wide opaque strips, followed by vector text cards | Give generated assets and editable text distinct responsibilities from the start; request text-free assets, leave label space, and never conceal generated wording with a matching-color mask. Inspect the rendered candidate at notebook and slide sizes. |
 | Watershed Routing revised candidate kept the science but had uneven stage widths, floating comparison text, excess lower whitespace and unexplained abbreviations | Retain accepted central illustrations and map; repair the text hierarchy and alignment on a shared grid, define first-use terms, then score the actual notebook-width and slide renders before promotion. |
 | A visually tidy Watershed Routing revision was compared against the wrong “old” candidate and collapsed seven parallel runoff/routing pathways into one | Name and show the user's accepted reference before judging improvement. Preserve its seven-path topology; remove meta-annotations and repair terminology without replacing the scientific story with a simpler one. A high layout score cannot compensate for failed reference fidelity. |
+
+## Failure record from an accepted framework figure
+
+| Observed problem | Prevention / acceptance question |
+|---|---|
+| Applying the default style rules to an accepted framework figure shrank its role icons to one ink color, replaced its distinct role colors with four close tea tones, and removed the robot that marked the language model; the user preferred the accepted version | Start from the accepted figure; user styles override defaults; role icons stay recognizable and colored; check the palette with `scripts/check_palette.py` |
+| Running the 4–6 layout exploration on an already accepted figure produced a layout with large empty areas, which the user rejected | Skip layout exploration when an accepted figure exists unless asked; score compactness for every candidate |
+| The preflight audit passed a full-width figure whose smallest text printed at about 5 pt: it compared PDF font sizes in page units without scaling to the print width, and it skipped the check silently when PyMuPDF was not importable | Audit with `--print-width`; `.drawio` sources are checked without PyMuPDF; a check that cannot run is reported as skipped, not as a pass |
+| The accepted figure itself had orange and green at the same lightness, which red-green color-blind readers cannot tell apart | Run `scripts/check_palette.py` on accepted figures too, and report the result instead of assuming an accepted palette is safe |
 
 ## Negative development example: flood–household coupling
 

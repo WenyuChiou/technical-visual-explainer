@@ -10,20 +10,20 @@ Use this reference for Mode 2 of `technical-visual-explainer`: **conceptual over
 
 Instead of relying purely on unguided AI bitmaps (blurry labels, wrong arrows) or rigid default boxes, run this four-step hybrid pipeline:
 
-1. **Explore 4–6 candidate compositions (`PaperDraw`-inspired layout triage):**
-   Before committing to artwork, sketch 4–6 structurally distinct compositions (as compact wireframe specs or layout options) matched to the research question's reading order:
+1. **Explore 4–6 candidate compositions (`PaperDraw`-inspired layout triage), only when no accepted figure exists:**
+   If the user already accepts a figure, keep its layout and fix the named defects instead (see *Start from the accepted figure* in SKILL.md). Otherwise, before committing to artwork, sketch 4–6 structurally distinct compositions (as compact wireframe specs or layout options) matched to the research question's reading order:
    - *Left-to-right stage pipeline* (inputs -> transformations -> checks -> outputs)
    - *Top-down hierarchical / layered stack* (infrastructure -> runtime -> governance -> interface)
    - *Central feedback / coupled loop* (human/agent decision core interacting with physical simulator & audit gate)
    - *Split comparison lanes* (baseline vs proposed architecture with shared inputs)
    - *Overview strip + zoomed mechanism inset* (macro flow paired with mathematical/operator close-up)
-   Select the single composition whose **reading order mirrors the paper's core scientific claim**.
+   Select the single composition whose **reading order mirrors the paper's core scientific claim**. Among compositions that do, prefer the most compact: score each with the compactness gate in [acceptance-and-failures](acceptance-and-failures.md) (cards sized to their content, no large empty region).
 2. **Insert custom icons & CS semantic visual primitives:**
    Combine custom artwork with exact domain geometry rather than falling back to bloated cartoon clipart:
    - **Own/authored vector primitives (`diagram-design` or inline SVG):** preferred for crisp mathematical, matrix, or topology operators.
-   - **AI-generated bespoke icons (`imagegen` with zero text):** generate text-free, isolated role-colored icons on clean white backgrounds (see [editable-companions](editable-companions.md)) when bespoke physical or institutional illustrations help scanning.
+   - **AI-generated bespoke icons (`imagegen` with zero text):** generate text-free, isolated role-colored icons on clean white backgrounds (see [editable-companions](editable-companions.md)) when bespoke physical or institutional illustrations help scanning. For a framework figure that shows who does what, give each role (for example the language model, the theory, an institution, the world) one recognizable filled icon in its role color. Generate the whole set in one pass from one style reference so stroke, fill, and perspective match, and reuse that set in later figures and revisions instead of regenerating single icons.
 3. **Unify typography, domain palette, stroke widths & arrows:**
-   Enforce one typography scale at target print/screen width, one documented role palette (such as the Nippon Colors table in [visual-grammar](visual-grammar.md) or the CS 3-tier lightness ramp below), consistent stroke weights (`1.0–1.5 pt` containers, `1.5–2.2 pt` signal flows), and explicit arrow styles (solid = primary data/physical flow, dashed = parameter/control transfer, dotted = calibration/audit check).
+   Enforce one typography scale at target print/screen width, one documented role palette that passes `scripts/check_palette.py` (the Nippon Colors table in [visual-grammar](visual-grammar.md) is the hydrology house style; the CS 3-tier lightness ramp below suits CS figures), consistent stroke weights (`1.0–1.5 pt` containers, `1.5–2.2 pt` signal flows), and explicit arrow styles (solid = primary data/physical flow, dashed = parameter/control transfer, dotted = calibration/audit check).
 4. **Export vector SVG + Type 42 PDF, plus editable `.drawio` / PPTX companion:**
    Always retain vector **SVG and PDF (embedded TrueType/Type 42 fonts, zero Type 3 bitmap fonts)** alongside PNG inspection renders at actual destination width. When manual post-editing is requested, preserve a synchronized **`.drawio`** (flowcharts/architectures) or **PPTX** (slides) master and verify edit → save → reopen per [editable-companions](editable-companions.md), plus structural loop checks via `scripts/check_graph.py`.
 
@@ -46,10 +46,11 @@ Replace generic metaphor labels with the actual mathematical or structural objec
 ### Tier 2 (Secondary, Restrained): Single-Weight Vector Utility Icons
 - Reserve icons strictly for fast modality/role recognition (`document`, `image`, `database`, `policy`, `shield/gate`).
 - Keep utility icons small (`14–18 px` at showcase scale), uniform in stroke weight, and harmonized with the region palette.
+- Role icons are not utility icons. When the figure's job is to show which actor or component does each step, the role icons are primary content: one per role, filled in the role color, and recognizable at the final print width (roughly 0.25–0.4 in). A robot that stands for the language model is a role icon, not a mascot; use it once, at that role.
 - Never place decorative mascot robots at center stage, avoid middle-dot (`·`) text bloat inside bullets, and never repeat identical boilerplate icons on adjacent cards.
 
 ### Tier 3 (Vector Composition & Final Preflight Checks)
-- Use `scripts/flowchart_kit.py` (`--preset literature|hydro-abm` or a JSON spec with `--svg` and `--drawio`) for deterministic Nippon Colors / semantic-primitive workflow diagrams that auto-validate `PASS` / `REVISE` / `HUMAN` branches via `scripts/check_graph.py` before writing output.
+- Use `scripts/flowchart_kit.py` (`--preset literature|hydro-abm` or a JSON spec with `--svg` and `--drawio`) for deterministic semantic-primitive workflow diagrams. It gives each role one color from a palette that passes `scripts/check_palette.py` and one filled icon (`"palette": "nippon"` selects the hydrology profile), sets every label at a size that stays at least 6 pt at the print width (`print_width_in`, default 7), wraps long labels instead of shrinking them, refuses a row too wide to print safely, and validates `PASS` / `REVISE` / `HUMAN` branches via `scripts/check_graph.py` before writing output.
 - Use `diagram-design` (when installed) to scaffold custom HTML + inline SVG figures when non-standard layouts are needed, or author pure SVG/Draw.io XML directly.
 - Never paste whole-page bitmaps when editable labels are required; composite any AI-generated vignettes behind native vector SVG labels and arrows.
-- Before finishing an SVG or PDF diagram, run `scripts/audit_paper_figure.py` to catch overlapping node boxes, clipped or overflowing SVG text, micro-fonts (`< 6.5 px`), and `/Type3` bitmap fonts (`FIG010`–`FIG011`), alongside visual inspection at delivery width (`single_col` or `double_col`).
+- Before finishing an SVG, PDF or `.drawio` diagram, run `scripts/audit_paper_figure.py` to catch overlapping node boxes, clipped or overflowing SVG text, micro-fonts (`< 6.5 px`), `/Type3` bitmap fonts (`FIG010`–`FIG011`), and text that prints below 6 pt at the delivery width (`FIG012`, `--print-width 3.5` or `7`), alongside visual inspection at that width.

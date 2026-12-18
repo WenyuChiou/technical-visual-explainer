@@ -1,7 +1,7 @@
 [
   {
     "file": "SKILL.md",
-    "sha256": "e39fa1fb110d4e1e8396aff5cafc71b9f0176952b5946d0c85296dfef66105d3"
+    "sha256": "57cac1be7bd15bab117f30d852be71c6576029b82aa65b99519d0d0b0d2caea3"
   },
   {
     "file": "agents/openai.yaml",
@@ -16,8 +16,12 @@
     "sha256": "d1677531f16f82b28bb73d43357bbe2dae0107749010de611d3694c24122087e"
   },
   {
+    "file": "evals/test_diagram_checks.py",
+    "sha256": "0e182d25e8dbfb9da8453be51928e991e2f34329c6e41d821716081d901d15e1"
+  },
+  {
     "file": "evals/test_flowchart_kit.py",
-    "sha256": "763f482451402e488d807adcf40c17858575d4fbb80faf14b5a3e1e9226baf25"
+    "sha256": "82ab697406e374cb56fcd338828d4aa4739985543cc0129bd3fbadc47b92fd32"
   },
   {
     "file": "evals/test_graph.py",
@@ -29,11 +33,11 @@
   },
   {
     "file": "references/acceptance-and-failures.md",
-    "sha256": "05c39e1d77684dfd7f41c7162aefce7b4ffeff511555aaff5786d370fc744301"
+    "sha256": "cc98c21bb1e2885ec34e17df838f731bfb1beb475cb929fd45951f6ebb3ba925"
   },
   {
     "file": "references/domain-plots-and-tables.md",
-    "sha256": "fee2dd54f66a8d651a1541358189ed0ff58a1bcca4faa9dcf392a5f899316d4f"
+    "sha256": "0355b9b3664a0f328d5000a59276e9c86b9d96a4bf460be9458c638f673943ea"
   },
   {
     "file": "references/editable-companions.md",
@@ -41,7 +45,7 @@
   },
   {
     "file": "references/hybrid-composition-and-cs-primitives.md",
-    "sha256": "ff05e6b219e2e82e43d26ed1eca815bb2f464376f29910cbeccfaefc18da886f"
+    "sha256": "008035c96d0a12fdbcd08fdc8101b22f37aa17a82c47952b306c248ef1c4dc2f"
   },
   {
     "file": "references/hydrocnhs.md",
@@ -57,19 +61,23 @@
   },
   {
     "file": "references/visual-grammar.md",
-    "sha256": "e31415a151340417e1d766cea94a735565de583f3d93e5bc2012bd18c8f94a47"
+    "sha256": "e53f25f71b752c536ea68f00ab23f44d91df0be9a33c7b3ae5cf3082aae086e6"
   },
   {
     "file": "scripts/audit_paper_figure.py",
-    "sha256": "f66331b35b059267828972dffd39bd285456b090516cd45a80a3443990b40b2b"
+    "sha256": "129a5aeee9212bca13c6d1d8a94d05b55b4624e174ccdd91375bae85956e1d91"
   },
   {
     "file": "scripts/check_graph.py",
     "sha256": "c4b18276fe780676389713b79451a9e4904d6879d46bc25977fec5362f96355a"
   },
   {
+    "file": "scripts/check_palette.py",
+    "sha256": "795ed8f77169d5bf9eb795a875c08c17707f42771b3e5f8bc3aaf411ae078337"
+  },
+  {
     "file": "scripts/flowchart_kit.py",
-    "sha256": "e2719264c89e615872e3c36200569647238c1ebdae09237b3d2a8620fe13be64"
+    "sha256": "19cf2c6b9a77750d2e7e3122ace3f986ded6112138031df20b8041b58f08a2ec"
   },
   {
     "file": "scripts/paper_figure_kit.py",

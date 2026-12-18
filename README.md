@@ -1,4 +1,4 @@
-![Technical Visual Explainer: Map, Draw, Check, with a connected detail view](docs/assets/readme-en.jpg)
+![A research workflow figure drawn by flowchart_kit.py: one color and icon per role, print-safe text, and PASS / REVISE / HUMAN branches](docs/assets/readme-framework-en.png)
 
 # Technical Visual Explainer
 
@@ -13,16 +13,16 @@
 
 | What you need | How it works | Outputs |
 |---|---|---|
-| **Flowcharts & System Architectures** *(Figure 1, workflows, coupled models)* | Compares candidate layouts, generates clean vector primitives (`flowchart_kit.py` -> `.svg` + `.drawio`), and enforces `PASS` / `REVISE` / `HUMAN` branches | `SVG` · `.drawio` · `PDF/PNG` |
+| **Flowcharts & System Architectures** *(Figure 1, workflows, coupled models)* | Keeps a figure you already accepted and changes only what you ask; otherwise compares 4–6 layouts. `flowchart_kit.py` writes `.svg` + `.drawio` with one color and icon per role, text that stays at least 6 pt at print width, and enforced `PASS` / `REVISE` / `HUMAN` branches | `SVG` · `.drawio` · `PDF/PNG` |
 | **Progressive Talk & README Visuals** *(overview → stage zoom)* | Keeps one fixed overview ribbon, highlights the active stage, and expands internal branches below | `PNG` · `SVG` · `PPTX` |
 | **Publication Plots & Tables** *(AGU/Hydro, CS/ML, Nature/Science, APA 7)* | Applies venue-matched panel tags (`(a)` / `a` / `A`), Open L-axes, and reproducible `Matplotlib` / LaTeX scripts | `PNG` · `PDF` · `LaTeX` |
 
 ## Examples
 
 ### Flowcharts & System Architectures
-Deterministic Nippon Colors + semantic primitives (`flowchart_kit.py`) with progressive stage zoom and explicit verification branches:
+`flowchart_kit.py` gives each role one color that color-blind readers can still tell apart and one filled icon, wraps long labels instead of shrinking them, and draws explicit verification branches. The figure at the top of this page comes from [`docs/examples/framework_demo_en.json`](docs/examples/framework_demo_en.json); the two below are its built-in presets:
 
-![Stage 1: Literature progressive overview-to-detail flowchart in Nippon Colors vector style](docs/assets/mode2_literature_demo_en.png)
+![Stage 1: Literature progressive overview-to-detail flowchart with role colors and icons](docs/assets/mode2_literature_demo_en.png)
 ![Coupled Hydro-ABM workflow with train/val split bar, coupling tensor, and PASS/REVISE/HUMAN branches](docs/assets/mode2_hybrid_flowchart_en.png)
 
 ### Venue-Matched Plots & Tables
@@ -44,7 +44,7 @@ https://github.com/WenyuChiou/technical-visual-explainer/tree/main/skills/techni
 
 ### Copy-Paste Prompts
 1. **System Flowchart / Figure 1:**
-   `Use $technical-visual-explainer to compare layout options for this pipeline, generate vector SVG and .drawio via flowchart_kit.py with explicit PASS/REVISE branches, and render Type 42 PDF / 300-DPI PNG for review.`
+   `Use $technical-visual-explainer to compare layout options for this pipeline, generate vector SVG and .drawio via flowchart_kit.py with explicit PASS/REVISE branches, render Type 42 PDF / 300-DPI PNG, and check it with audit_paper_figure.py --print-width 7.`
 2. **Venue-Matched Plot & Table:**
    `Use $technical-visual-explainer (earth-hydro-engineering) to plot these metrics with (a)/(b) Open L-axes and a booktabs LaTeX table, then verify it with audit_paper_figure.py.`
 3. **Progressive Talk Slides:**
@@ -52,6 +52,6 @@ https://github.com/WenyuChiou/technical-visual-explainer/tree/main/skills/techni
 
 ## Quality Checks & Credits
 
-- **Built-in checks:** Branch topology check (`check_graph.py`), vector SVG (`flowchart_kit.py` -> `.svg` + `.drawio`) + Type 42 PDF + PNG preflight (`audit_paper_figure.py`, `FIG001`–`FIG003` / `FIG006`–`FIG011`), and a 0–2 visual rubric ([acceptance criteria](skills/technical-visual-explainer/references/acceptance-and-failures.md)).
+- **Built-in checks:** Branch topology check (`check_graph.py`), role-palette check for normal and color-blind vision (`check_palette.py`), vector SVG (`flowchart_kit.py` -> `.svg` + `.drawio`) + Type 42 PDF + PNG preflight (`audit_paper_figure.py`, `FIG001`–`FIG003` / `FIG006`–`FIG012`, where `FIG012` flags text under 6 pt at the print width), and a 0–2 visual rubric ([acceptance criteria](skills/technical-visual-explainer/references/acceptance-and-failures.md)).
 - **Companion skills:** Experiment/split checks live in `research-hub`; manuscript prose/caption checks (`FIG004`–`FIG005`) live in [`academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills); presentation scripts live in [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach).
 - **Upstream inspirations (100% original MIT code):** Layout exploration & Figure 1 hierarchy from [`xzx34/PaperDraw`](https://github.com/xzx34/PaperDraw) (Apache-2.0); multi-panel chart idioms from [`ChenLiu-1996/figures4papers`](https://github.com/ChenLiu-1996/figures4papers) (CC BY-NC 4.0); minimalist Matplotlib styling from [`garrettj403/SciencePlots`](https://github.com/garrettj403/SciencePlots) (MIT).
