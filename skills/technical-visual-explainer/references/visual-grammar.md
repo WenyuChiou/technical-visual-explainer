@@ -51,7 +51,7 @@ Sibling alternatives must join at a common recipient, not travel through each ot
 
 ## Text allocation: labels in the diagram, explanation outside
 
-Use short verb/object module labels and noun output labels. Start with roughly 2–5 words for a label, adjusted for language and necessary technical meaning; this is not a rigid word cap. A node gets one primary label and only a necessary qualifier. Check questions such as “Claims supported?” and branch conditions are functional labels, not narrative prose. Preserve exact equations, units and scientific conditions when needed.
+Use short verb/object module labels and noun output labels. Start with roughly 2–5 words for a label, adjusted for language and necessary technical meaning; this is not a rigid word cap. A node gets one primary label and only a necessary qualifier. In an icon-led framework figure (AI-agent paper style), the module label is the core concept alone, 1–3 words, and the icon carries the rest ([hybrid-composition-and-cs-primitives](hybrid-composition-and-cs-primitives.md)). Check questions such as “Claims supported?” and branch conditions are functional labels, not narrative prose. Preserve exact equations, units and scientific conditions when needed.
 
 Before generation, separate exact **visible labels** from **notes/caption only**. A heading names the subject. Put takeaway sentences, teaching commentary, transition sentences and repeated architecture/scope explanations outside the diagram by default. This also applies to detail views: added detail belongs in nodes, relationships and checks. User-requested annotated teaching graphics can use concise callouts when those callouts are the intended content.
 

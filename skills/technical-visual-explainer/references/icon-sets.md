@@ -9,7 +9,9 @@ frameworks, the steps to generate a matching set, the checks before use, and a b
 [`assets/icons/agent-workflow/`](../assets/icons/agent-workflow/) holds nine icons in one style, each a 512 x 512
 transparent PNG, made with an image generator from the recipe below for a generic retrieval-and-check agent workflow.
 The README figure of this repository uses them. Use them directly in a figure of that kind, or give two of them (one
-agent and one object) to the image generator as the style reference for a new set.
+agent and one object) to the image generator as the style reference for a new set. Lay them out by the icon-led
+figure rules in [hybrid-composition-and-cs-primitives](hybrid-composition-and-cs-primitives.md): one large icon and
+one core-concept label per module.
 
 | File | Shows | Role color |
 |---|---|---|

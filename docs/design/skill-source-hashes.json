@@ -1,7 +1,7 @@
 [
   {
     "file": "SKILL.md",
-    "sha256": "7ac8cdcbf27837c5616ae826ea5859429fdb090e7c2b950c1c5e76c756de7215"
+    "sha256": "42e638b5ab651dee4ae099e9abbbf64c4abfd44934aec70ad5c802c366afeaad"
   },
   {
     "file": "agents/openai.yaml",
@@ -69,7 +69,7 @@
   },
   {
     "file": "references/acceptance-and-failures.md",
-    "sha256": "cc98c21bb1e2885ec34e17df838f731bfb1beb475cb929fd45951f6ebb3ba925"
+    "sha256": "3c6f9f8044ec463455a7f143ad8603923442a203b3f7329986368766cc9a35a2"
   },
   {
     "file": "references/domain-plots-and-tables.md",
@@ -81,7 +81,7 @@
   },
   {
     "file": "references/hybrid-composition-and-cs-primitives.md",
-    "sha256": "14fab85183cc4874aad3ae9dec939c3e3cfc33929a9cba6c1a70f2d823bb1dae"
+    "sha256": "48714a8fa0e375c547f4cbd7429e899b328b3d6093b4143db07467f75d69abd5"
   },
   {
     "file": "references/hydrocnhs.md",
@@ -89,7 +89,7 @@
   },
   {
     "file": "references/icon-sets.md",
-    "sha256": "5c1814bb5bd6f93256d7b3b4529fa236239e7f6cf445724be3481012b74e0023"
+    "sha256": "81975274fd00df24648069dcb5e132257fc83f35888a5dba0e2194d03b2c87ef"
   },
   {
     "file": "references/intake-and-patterns.md",
@@ -101,7 +101,7 @@
   },
   {
     "file": "references/visual-grammar.md",
-    "sha256": "e53f25f71b752c536ea68f00ab23f44d91df0be9a33c7b3ae5cf3082aae086e6"
+    "sha256": "50c8db6a60843c0f9746afd25f5b7e666076fe9aca57b74d4e2bae17e2072227"
   },
   {
     "file": "scripts/audit_paper_figure.py",
