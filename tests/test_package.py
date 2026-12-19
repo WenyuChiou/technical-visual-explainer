@@ -42,6 +42,21 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),
                                  row["sha256"])
 
+    def test_bundled_icons_are_large_transparent_pngs_listed_in_the_guide(self):
+        folder = SKILL / "assets/icons/agent-workflow"
+        icons = sorted(folder.glob("*.png"))
+        self.assertTrue(icons)
+        for icon in icons:
+            with self.subTest(icon=icon.name):
+                head = icon.read_bytes()[:26]
+                self.assertEqual(head[:8], b"\x89PNG\r\n\x1a\n")
+                width, height = int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+                self.assertEqual((width, height), (512, 512))
+                self.assertEqual(head[25], 6, "color type 6 is RGBA, so the background can be transparent")
+        guide = (SKILL / "references/icon-sets.md").read_text(encoding="utf-8")
+        listed = set(re.findall(r"^\| `([a-z-]+\.png)` \|", guide, flags=re.M))
+        self.assertEqual(listed, {icon.name for icon in icons})
+
     def test_repository_document_links_resolve(self):
         for doc in ROOT.rglob("*.md"):
             if ".git" in doc.parts:

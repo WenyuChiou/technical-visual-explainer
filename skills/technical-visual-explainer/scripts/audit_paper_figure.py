@@ -1,24 +1,36 @@
 #!/usr/bin/env python3
-"""Internal preflight auditor for generated plot scripts, PNGs, SVGs, and PDFs.
+"""Internal preflight auditor for generated plot scripts, PNGs, SVGs, PDFs, and draw.io files.
 
 Checks AST rules FIG001-FIG003 and FIG007-FIG009 (.py), minimum raster pixel
 width FIG006 (PNG), viewBox bounds FIG010 (SVG), geometric node-overlap /
-text-clipping / micro-font checks FIG011 (SVG), and Type 3 bitmap font /
-optional PyMuPDF print geometry checks FIG010 (PDF). Rules FIG004-FIG005
-(manuscript prose/caption cross-checks) live in academic-writing-skills.
-Implemented cleanly under MIT.
+text-clipping / micro-font checks FIG011 (SVG), Type 3 bitmap font / optional
+PyMuPDF print geometry checks FIG010 (PDF), and text size at the printed width
+FIG012 (SVG and .drawio with the standard library; PDF via optional PyMuPDF).
+Rules FIG004-FIG005 (manuscript prose/caption cross-checks) live in
+academic-writing-skills.
+
+FIG012 judges text at the size it will be printed, not at the file's own size:
+a 27-inch-wide draw.io or PDF page whose smallest text is 20 pt prints at about
+5 pt when the figure is placed 7 inches wide. Pass --print-width with the
+journal's column width (for example 3.5 or 7); without it, a page wider than
+7 inches is judged at 7 inches and a narrower page at its own width. A check
+that cannot run (PyMuPDF missing, unreadable drawing) is reported as SKIPPED,
+never as a pass. Implemented cleanly under MIT.
 """
 
 from __future__ import annotations
 
 import argparse
 import ast
+import base64
 import json
 import math
 import re
 import struct
+import zlib
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 from xml.etree import ElementTree as ET
 
 CUR_MINUS_RE = re.compile(r"\$-(?=[0-9])")
@@ -479,8 +491,19 @@ def _extract_svg_text_runs(
     return geom_runs, font_runs
 
 
-def lint_svg_file(path: Path, min_font_px: float = 6.5) -> list[dict[str, Any]]:
-    """Check SVG root/viewBox (FIG010) and node overlap, text clipping, and micro-font (FIG011)."""
+def _svg_length_pt(value: str | None, user_width: float) -> float:
+    """An SVG width attribute in points; a bare number or an unknown unit counts as CSS px (0.75 pt)."""
+    m = re.fullmatch(r"\s*([0-9]*\.?[0-9]+)\s*(px|pt|pc|in|cm|mm)?\s*", value or "")
+    if not m:
+        return user_width * 0.75
+    unit = {"px": 0.75, None: 0.75, "pt": 1.0, "pc": 12.0, "in": 72.0, "cm": 72 / 2.54, "mm": 72 / 25.4}[m.group(2)]
+    return float(m.group(1)) * unit
+
+
+def lint_svg_file(path: Path, min_font_px: float = 6.5, min_pt: float | None = None,
+                  print_width_in: float | None = None) -> list[dict[str, Any]]:
+    """Check SVG root/viewBox (FIG010), node overlap, text clipping and micro-font (FIG011), and text size at the
+    printed width (FIG012): the viewBox width is mapped onto --print-width, or onto at most 7 in without it."""
     text = path.read_text(encoding="utf-8", errors="replace")
     artifact = str(path)
     try:
@@ -504,6 +527,7 @@ def lint_svg_file(path: Path, min_font_px: float = 6.5) -> list[dict[str, Any]]:
     findings: list[dict[str, Any]] = []
     css_rules = _parse_svg_css(root)
     node_boxes: list[tuple[str, float, float, float, float]] = []
+    text_sizes: list[tuple[str, float]] = []
 
     def walk(
         elem: ET.Element,
@@ -555,6 +579,7 @@ def lint_svg_file(path: Path, min_font_px: float = 6.5) -> list[dict[str, Any]]:
             scale_eff = min(scale_x, scale_y) if cur_ok else 1.0
             for frag, fs, has_fs in font_runs:
                 eff_fs = fs * (scale_eff if scale_eff > 1e-6 else 1.0)
+                text_sizes.append((frag, eff_fs))
                 if has_fs and eff_fs < min_font_px:
                     findings.append({
                         "code": "FIG011",
@@ -610,11 +635,50 @@ def lint_svg_file(path: Path, min_font_px: float = 6.5) -> list[dict[str, Any]]:
                     "message": f"overlapping node containers: {id_a!r} and {id_b!r}",
                 })
 
+    floor = PRINT_MIN_PT if min_pt is None else min_pt
+    own_pt = _svg_length_pt(root.attrib.get("width"), vb_w)
+    target_pt = _print_target_pt(own_pt, print_width_in)
+    small: dict[float, list[str]] = {}
+    for frag, size in text_sizes:
+        printed = round(size * target_pt / vb_w, 1)
+        if printed < floor:
+            small.setdefault(printed, []).append(frag)
+    findings.extend(_small_text_findings("FIG012", artifact, "", small, floor, f"{own_pt / 72:.1f}-in", target_pt))
     return findings
 
 
-def lint_pdf_file(path: Path, min_pt: float = 4.5) -> list[dict[str, Any]]:
-    """Inspect exported PDF figures for Type 3 fonts and optional PyMuPDF print geometry checks (FIG010)."""
+PRINT_MIN_PT = 6.0
+DEFAULT_MAX_PRINT_WIDTH_IN = 7.0
+DRAWIO_DEFAULT_FONT_PX = 11.0  # draw.io's smaller built-in default, used when a cell sets no fontSize
+DRAWIO_MAX_INFLATED_BYTES = 50_000_000
+HTML_FONT_SIZE_RE = re.compile(r"font-size\s*:\s*([0-9]+(?:\.[0-9]+)?)\s*px", re.IGNORECASE)
+HTML_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _print_target_pt(own_width_pt: float, print_width_in: float | None) -> float:
+    """Width in points at which the figure will be printed."""
+    if print_width_in is not None:
+        return print_width_in * 72.0
+    return min(own_width_pt, DEFAULT_MAX_PRINT_WIDTH_IN * 72.0)
+
+
+def _small_text_findings(code: str, artifact: str, where: str, small: dict[float, list[str]],
+                         min_pt: float, own_width: str, target_pt: float) -> list[dict[str, Any]]:
+    """One finding per printed size below the floor, smallest first, with a count and an example."""
+    findings = []
+    for printed in sorted(small):
+        texts = small[printed]
+        findings.append({
+            "code": code, "artifact": artifact, "line": 0,
+            "message": (f"{where}{len(texts)} text item(s) print at {printed:.1f} pt (< {min_pt:g} pt) when the "
+                        f"{own_width}-wide figure is printed {target_pt / 72.0:.1f} in wide, e.g. {texts[0][:40]!r}"),
+        })
+    return findings
+
+
+def lint_pdf_file(path: Path, min_pt: float = PRINT_MIN_PT, print_width_in: float | None = None,
+                  skipped: list[str] | None = None) -> list[dict[str, Any]]:
+    """Inspect PDF figures for Type 3 fonts (FIG010) and text size at the printed width (FIG012, needs PyMuPDF)."""
     raw = path.read_bytes()
     findings: list[dict[str, Any]] = []
     if not raw.startswith(b"%PDF-"):
@@ -623,6 +687,8 @@ def lint_pdf_file(path: Path, min_pt: float = 4.5) -> list[dict[str, Any]]:
     try:
         import pymupdf  # optional print-geometry check
     except ImportError:
+        if skipped is not None:
+            skipped.append(f"FIG012 printed text size not checked for {path}: PyMuPDF is not importable")
         if has_raw_type3:
             findings.append({
                 "code": "FIG010", "artifact": str(path), "line": 0,
@@ -659,17 +725,155 @@ def lint_pdf_file(path: Path, min_pt: float = 4.5) -> list[dict[str, Any]]:
                 "code": "FIG010", "artifact": str(path), "line": 0,
                 "message": "PDF contains /Type3 fonts; export with pdf.fonttype=42 (TrueType)",
             })
+        own_pt = float(page.rect.width)
+        target_pt = _print_target_pt(own_pt, print_width_in)
+        scale = target_pt / own_pt if own_pt > 0 else 1.0
+        small: dict[float, list[str]] = {}
         blocks = page.get_text("dict").get("blocks", [])
         for blk in blocks:
             for ln in blk.get("lines", []):
                 for span in ln.get("spans", []):
-                    if span.get("text", "").strip() and float(span.get("size", 10.0)) < min_pt:
-                        findings.append({
-                            "code": "FIG010", "artifact": str(path), "line": 0,
-                            "message": f"PDF text {span['text']!r} size {span['size']:.1f} pt < {min_pt:.1f} pt floor",
-                        })
+                    text = span.get("text", "").strip()
+                    printed = round(float(span.get("size", 10.0)) * scale, 1)
+                    if text and printed < min_pt:
+                        small.setdefault(printed, []).append(text)
+        findings.extend(_small_text_findings("FIG012", str(path), "", small, min_pt,
+                                             f"{own_pt / 72.0:.1f}-in", target_pt))
     finally:
         doc.close()
+    return findings
+
+
+def _local_tag(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1]
+
+
+def _drawio_pages(path: Path) -> list[tuple[str, ET.Element]]:
+    """Return (page name, mxGraphModel) pairs, inflating compressed draw.io pages."""
+    root = ET.parse(path).getroot()
+    if _local_tag(root.tag) == "mxGraphModel":
+        return [("page 1", root)]
+    pages = []
+    for i, diagram in enumerate(el for el in root.iter() if _local_tag(el.tag) == "diagram"):
+        name = diagram.get("name") or f"page {i + 1}"
+        model = next((el for el in diagram if _local_tag(el.tag) == "mxGraphModel"), None)
+        if model is None and (diagram.text or "").strip():
+            inflater = zlib.decompressobj(-15)
+            xml = inflater.decompress(base64.b64decode(diagram.text.strip()), DRAWIO_MAX_INFLATED_BYTES)
+            if inflater.unconsumed_tail:
+                raise ValueError(f"compressed page {name!r} inflates past {DRAWIO_MAX_INFLATED_BYTES} bytes")
+            model = ET.fromstring(unquote(xml.decode("utf-8")))
+        if model is not None:
+            pages.append((name, model))
+    return pages
+
+
+def _num(value: str | None) -> float:
+    """A draw.io coordinate as a number; missing or non-numeric values count as 0."""
+    try:
+        return float(value or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _style_dict(style: str) -> dict[str, str]:
+    out = {}
+    for part in style.split(";"):
+        if "=" in part:
+            key, val = part.split("=", 1)
+            out[key.strip()] = val.strip()
+    return out
+
+
+def _drawio_cells(model: ET.Element) -> dict[str, dict[str, Any]]:
+    cells: dict[str, dict[str, Any]] = {}
+    for el in model.iter():
+        tag = _local_tag(el.tag)
+        if tag in ("object", "UserObject"):
+            cell = next((c for c in el if _local_tag(c.tag) == "mxCell"), None)
+            cid, label = el.get("id"), el.get("label", "")
+        elif tag == "mxCell" and el.get("id"):
+            cell, cid, label = el, el.get("id"), el.get("value", "")
+        else:
+            continue
+        if cell is None or cid is None:
+            continue
+        geo = next((g for g in cell if _local_tag(g.tag) == "mxGeometry"), None)
+        box = {k: _num(geo.get(k)) for k in ("x", "y", "width", "height")} if geo is not None else None
+        points = [(_num(pt.get("x")), _num(pt.get("y")))
+                  for pt in (geo.iter() if geo is not None else []) if _local_tag(pt.tag) == "mxPoint"]
+        cells[cid] = {
+            "label": label or "", "style": _style_dict(cell.get("style", "")), "parent": cell.get("parent"),
+            "vertex": cell.get("vertex") == "1", "edge": cell.get("edge") == "1",
+            "visible": cell.get("visible", "1") != "0",
+            "relative": geo is not None and geo.get("relative") == "1", "box": box, "points": points,
+        }
+    return cells
+
+
+def _drawio_offset(cells: dict[str, dict[str, Any]], cid: str | None, seen: set[str] | None = None) -> tuple[float, float]:
+    """Absolute offset of a cell's coordinate frame: the sum of its vertex ancestors' positions."""
+    seen = seen or set()
+    cell = cells.get(cid or "")
+    if cell is None or cid in seen or not cell["vertex"] or cell["box"] is None or cell["relative"]:
+        return (0.0, 0.0)
+    seen.add(cid)
+    px, py = _drawio_offset(cells, cell["parent"], seen)
+    return (px + cell["box"]["x"], py + cell["box"]["y"])
+
+
+def lint_drawio_file(path: Path, min_pt: float = PRINT_MIN_PT, print_width_in: float | None = None,
+                     skipped: list[str] | None = None) -> list[dict[str, Any]]:
+    """Check text size at the printed width in a draw.io file (FIG012), page by page."""
+    try:
+        pages = _drawio_pages(path)
+    except (ET.ParseError, ValueError, UnicodeDecodeError, zlib.error) as exc:
+        return [{"code": "FIG012", "artifact": str(path), "line": 0, "message": f"unreadable draw.io file: {exc}"}]
+    if not pages:
+        if skipped is not None:
+            skipped.append(f"FIG012 printed text size not checked for {path}: no diagram pages found")
+        return []
+    findings: list[dict[str, Any]] = []
+    for name, model in pages:
+        cells = _drawio_cells(model)
+        xs: list[float] = []
+        for cid, cell in cells.items():
+            ox, oy = _drawio_offset(cells, cell["parent"])
+            if cell["vertex"] and cell["box"] and not cell["relative"] and cell["visible"]:
+                box = cell["box"]
+                if box["width"] > 0 and box["height"] > 0:
+                    span = box["width"]
+                    if cell["style"].get("rotation", "0").lstrip("-") in ("90", "270"):
+                        span = box["height"]  # a quarter-turned label spans its height horizontally
+                    left = ox + box["x"] + (box["width"] - span) / 2
+                    xs += [left, left + span]
+            if cell["edge"] and cell["visible"]:
+                xs += [ox + x for x, _ in cell["points"]]
+        width_px = max(xs) - min(xs) if xs else 0.0
+        if width_px <= 0:
+            if skipped is not None:
+                skipped.append(f"FIG012 printed text size not checked for {path} ({name}): no drawn shapes found")
+            continue
+        target_pt = _print_target_pt(width_px * 0.75, print_width_in)
+        scale = target_pt / width_px
+        small: dict[float, list[str]] = {}
+        for cell in cells.values():
+            label = cell["label"]
+            style = cell["style"]
+            is_html = style.get("html") == "1"
+            text = HTML_TAG_RE.sub(" ", label) if is_html else label
+            if not cell["visible"] or style.get("noLabel") == "1" or not text.strip():
+                continue
+            inline = [float(v) for v in HTML_FONT_SIZE_RE.findall(label)] if is_html else []
+            try:
+                font_px = min(inline) if inline else float(style.get("fontSize", DRAWIO_DEFAULT_FONT_PX))
+            except ValueError:
+                continue
+            printed = round(font_px * scale, 1)
+            if printed < min_pt:
+                small.setdefault(printed, []).append(" ".join(text.split()))
+        findings.extend(_small_text_findings("FIG012", str(path), f"{name}: ", small, min_pt,
+                                             f"{width_px:.0f}-px", target_pt))
     return findings
 
 
@@ -678,9 +882,16 @@ def main() -> int:
     parser.add_argument("paths", nargs="+", type=Path)
     parser.add_argument("--min-width", type=int, default=900)
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--print-width", type=float, default=None, metavar="INCHES",
+                        help="width the figure will be printed at (e.g. 3.5 or 7); default: own width, at most 7 in")
+    parser.add_argument("--min-print-pt", type=float, default=PRINT_MIN_PT,
+                        help=f"smallest allowed printed text size in pt (default {PRINT_MIN_PT:g})")
     args = parser.parse_args()
+    if args.print_width is not None and args.print_width <= 0:
+        parser.error("--print-width must be positive")
 
     findings: list[dict[str, Any]] = []
+    skipped: list[str] = []
     for p in args.paths:
         sfx = p.suffix.lower()
         if sfx == ".py":
@@ -688,16 +899,24 @@ def main() -> int:
         elif sfx == ".png":
             findings.extend(lint_png_file(p, min_width=args.min_width))
         elif sfx == ".svg":
-            findings.extend(lint_svg_file(p))
+            findings.extend(lint_svg_file(p, min_pt=args.min_print_pt, print_width_in=args.print_width))
         elif sfx == ".pdf":
-            findings.extend(lint_pdf_file(p))
+            findings.extend(lint_pdf_file(p, args.min_print_pt, args.print_width, skipped))
+        elif sfx == ".drawio":
+            findings.extend(lint_drawio_file(p, args.min_print_pt, args.print_width, skipped))
+        else:
+            skipped.append(f"{p}: no checks for {sfx or 'files without a suffix'}")
 
     if args.json:
-        print(json.dumps({"status": "PASS" if not findings else "FINDINGS", "findings": findings}, indent=2))
+        print(json.dumps({"status": "PASS" if not findings else "FINDINGS", "findings": findings,
+                          "skipped": skipped}, indent=2))
     else:
-        print(f"{'PASS' if not findings else 'FINDINGS'}: {len(findings)} finding(s)")
+        note = f" ({len(skipped)} check(s) skipped)" if skipped else ""
+        print(f"{'PASS' if not findings else 'FINDINGS'}: {len(findings)} finding(s){note}")
         for f in findings:
             print(f"{f['code']}: {f['message']} ({f['artifact']}:{f['line']})")
+        for s in skipped:
+            print(f"SKIPPED: {s}")
     return 1 if findings else 0
 
 

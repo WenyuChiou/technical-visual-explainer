@@ -1,0 +1,102 @@
+{
+  "title": "研究流程圖範例：由 flowchart_kit.py 繪製",
+  "subtitle": "範例：檢索增強的答案查核。每種角色一個顏色、一個圖示；印成 7 吋寬時字至少 6 pt；PASS／REVISE／HUMAN 分支都明確畫出。",
+  "status_note": "示意範例，沒有實證結果。原始設定檔：docs/examples/framework_demo_zh-TW.json",
+  "legend_text": {
+    "solid": "主要流程",
+    "param": "參數傳遞",
+    "pass": "PASS：交出通過的產出",
+    "revise": "REVISE：退回修改",
+    "human": "HUMAN：等人決定（WAIT）"
+  },
+  "nodes": [
+    {
+      "id": "inputs",
+      "role": "input",
+      "tag": "輸入",
+      "label": "問題與文件庫",
+      "subtitle": "保留的測試問題",
+      "icon": "database",
+      "primitive": {"kind": "chips", "items": ["問題集", "文件庫"]}
+    },
+    {
+      "id": "retrieve",
+      "role": "tool",
+      "tag": "工具 · 檢索",
+      "label": "檢索證據",
+      "subtitle": "先搜尋，再重新排序",
+      "icon": "search",
+      "primitive": {
+        "kind": "funnel",
+        "header": "段落數（示意）",
+        "bars": [
+          {"label": "檢索到", "frac": 0.92},
+          {"label": "重新排序後", "frac": 0.55},
+          {"label": "前 k 段", "frac": 0.28, "color": "#11A86A"}
+        ]
+      }
+    },
+    {
+      "id": "draft",
+      "role": "model",
+      "tag": "模型 · LLM",
+      "label": "草擬答案",
+      "subtitle": "把前 k 段放進提示",
+      "icon": "matrix",
+      "primitive": {
+        "kind": "evidence_matrix",
+        "header": "主張 × 段落的支持",
+        "rows": ["C1", "C2", "C3"],
+        "cols": ["P1", "P2", "P3"],
+        "grid": [
+          ["#11A86A", "#D9DDE0", "#9ED9BC"],
+          ["#D9DDE0", "#11A86A", "#D9DDE0"],
+          ["#D9DDE0", "#D9DDE0", "#981B0E"]
+        ]
+      }
+    },
+    {
+      "id": "grounded",
+      "role": "check",
+      "label": "答案有根據嗎？",
+      "subtitle": "每個主張都引用段落",
+      "icon": "shield"
+    },
+    {
+      "id": "scored",
+      "role": "output",
+      "tag": "通過的產出",
+      "label": "已評分的答案",
+      "subtitle": "可直接放進結果表",
+      "icon": "document",
+      "primitive": {"kind": "chips", "items": ["scores.csv", "error_log.md"]}
+    },
+    {
+      "id": "adjust",
+      "role": "revise",
+      "label": "調整檢索",
+      "subtitle": "擴大查詢或提高 k",
+      "icon": "revise"
+    },
+    {
+      "id": "annotator",
+      "role": "human",
+      "tag": "WAIT · 人工關卡",
+      "label": "WAIT：標註者",
+      "subtitle": "模糊的案例由人決定",
+      "icon": "human"
+    }
+  ],
+  "edges": [
+    {"source": "inputs", "target": "retrieve", "label": "查詢"},
+    {"source": "retrieve", "target": "draft", "label": "前 k 段"},
+    {"source": "draft", "target": "grounded", "label": "主張"},
+    {"source": "grounded", "target": "scored", "outcome": "PASS", "label": "PASS"},
+    {"source": "grounded", "target": "adjust", "outcome": "REVISE", "label": "REVISE"},
+    {"source": "adjust", "target": "retrieve", "label": "重試"},
+    {"source": "grounded", "target": "annotator", "outcome": "HUMAN", "label": "HUMAN"}
+  ],
+  "loops": [
+    {"check": "grounded", "work": "retrieve", "output": "scored", "human": "annotator"}
+  ]
+}

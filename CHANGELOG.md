@@ -2,6 +2,28 @@
 
 All notable changes to `technical-visual-explainer` are documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- **Role palette check (`scripts/check_palette.py`):** OKLab color distances under normal and simulated color-blind
+  vision, with PASS / WARN / FAIL.
+- **Print-size check (`FIG012` in `scripts/audit_paper_figure.py`):** flags SVG text under 6 pt at the print width
+  (default 7 in).
+- **Bundled line-icon set (`assets/icons/agent-workflow/`):** 13 icons for AI-agent framework figures, with a recipe
+  for making a matching set (`references/icon-sets.md`).
+- **Example figures:** an icon-led README top figure (`docs/examples/make_readme_hero.py`) and a paper framework
+  figure of a tool-using LLM agent (`docs/examples/make_agent_framework.py`), in English and Traditional Chinese.
+
+### Changed
+
+- **`scripts/flowchart_kit.py`:** labels at a fixed size so text prints at 6 pt or more at 7 in, long labels wrap
+  instead of shrinking, one color and one icon per role from a palette that passes `check_palette.py`.
+- **`SKILL.md` and references:** keep a figure the user already accepted and change only what was asked; icon-led
+  framework figures show one small icon and one 1–3 word label per module in a quiet frame.
+- **`README.md` and `README.zh-TW.md`:** rewritten for a first-time reader: title first, plain-language table, Quick
+  start before the examples, one-line captions.
+
 ## [1.1.1] - 2026-12-18
 
 ### Added

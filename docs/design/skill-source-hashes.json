@@ -1,11 +1,63 @@
 [
   {
     "file": "SKILL.md",
-    "sha256": "e39fa1fb110d4e1e8396aff5cafc71b9f0176952b5946d0c85296dfef66105d3"
+    "sha256": "34b5c6052c32c6a26e5e61e9e45884faff52576fdadab0badebe142cff26ef3a"
   },
   {
     "file": "agents/openai.yaml",
     "sha256": "eb1d57660a7bc1ea88780f31bdd388b63a8de5177bce5ce2bce2c6eed454ee4c"
+  },
+  {
+    "file": "assets/icons/agent-workflow/agent-checker.png",
+    "sha256": "51c6082617fcac628db122f98ac4821d140f8a2d48adeb74c167d058adb2221d"
+  },
+  {
+    "file": "assets/icons/agent-workflow/agent-planner.png",
+    "sha256": "81cdfaf97976633715403b3b48c2c3d66eb4f0ae756b2e3acc2a0310f6b406a8"
+  },
+  {
+    "file": "assets/icons/agent-workflow/agent-retriever.png",
+    "sha256": "1a4fa937ce856314f1eb8e213a92c62cd1dbe54e777135aaa112d35f16d845ee"
+  },
+  {
+    "file": "assets/icons/agent-workflow/agent-tool-user.png",
+    "sha256": "286b3028ffdf2ee568ddc21785b2a7e1d6841c4b8f6d88789d42603ac9bbf385"
+  },
+  {
+    "file": "assets/icons/agent-workflow/agent-writer.png",
+    "sha256": "17ff2c2206580a30305c87d6d90161750088360e0620c9451d6f13f373f407bb"
+  },
+  {
+    "file": "assets/icons/agent-workflow/answer-report.png",
+    "sha256": "920a0a4bbfa5ef29ec3a1bf2ddd8ca2c08c39ce913e3012d4e8d64fe1e4e0e7f"
+  },
+  {
+    "file": "assets/icons/agent-workflow/citation-link.png",
+    "sha256": "2f86e09723d5f7cbcfb2432ce4fb99b766137bf282fa8c7a1f7b97077a3c9c08"
+  },
+  {
+    "file": "assets/icons/agent-workflow/documents.png",
+    "sha256": "2ad2cd7f3ce0225189e36a0957fb6071cb3b2f19f314a9bcfb04da6564c4132b"
+  },
+  {
+    "file": "assets/icons/agent-workflow/environment-web.png",
+    "sha256": "71955193c5c4c4057b76f6a4beb159e12c8fff207cd8942a02749bb015239c6d"
+  },
+  {
+    "file": "assets/icons/agent-workflow/human-reviewer.png",
+    "sha256": "13e7fa0d751630e8d3ac1cc13859d15759b75d984511364a5214de40ee2053d8"
+  },
+  {
+    "file": "assets/icons/agent-workflow/memory-store.png",
+    "sha256": "062dc58497590e3f154da9567477b5e6ed31ab6a135ec397ce50d35bb62f98b6"
+  },
+  {
+    "file": "assets/icons/agent-workflow/retry-search.png",
+    "sha256": "0b67bfa2fd2036a3e80757b3f9b34dd828b4d35fcf78b6b191f00bf0d27c24dd"
+  },
+  {
+    "file": "assets/icons/agent-workflow/user-question.png",
+    "sha256": "8950034600d2bebcb9729068804ba8d357e6f4c68acdc75af2b93a4ff8f8d38d"
   },
   {
     "file": "assets/publication_clean.mplstyle",
@@ -16,8 +68,12 @@
     "sha256": "d1677531f16f82b28bb73d43357bbe2dae0107749010de611d3694c24122087e"
   },
   {
+    "file": "evals/test_diagram_checks.py",
+    "sha256": "0e182d25e8dbfb9da8453be51928e991e2f34329c6e41d821716081d901d15e1"
+  },
+  {
     "file": "evals/test_flowchart_kit.py",
-    "sha256": "763f482451402e488d807adcf40c17858575d4fbb80faf14b5a3e1e9226baf25"
+    "sha256": "82ab697406e374cb56fcd338828d4aa4739985543cc0129bd3fbadc47b92fd32"
   },
   {
     "file": "evals/test_graph.py",
@@ -29,11 +85,11 @@
   },
   {
     "file": "references/acceptance-and-failures.md",
-    "sha256": "05c39e1d77684dfd7f41c7162aefce7b4ffeff511555aaff5786d370fc744301"
+    "sha256": "6e7444e591821f784ac6b82bafaa3d9527c4ab516825e2f9dd533ffcac8e77a7"
   },
   {
     "file": "references/domain-plots-and-tables.md",
-    "sha256": "fee2dd54f66a8d651a1541358189ed0ff58a1bcca4faa9dcf392a5f899316d4f"
+    "sha256": "0355b9b3664a0f328d5000a59276e9c86b9d96a4bf460be9458c638f673943ea"
   },
   {
     "file": "references/editable-companions.md",
@@ -41,11 +97,15 @@
   },
   {
     "file": "references/hybrid-composition-and-cs-primitives.md",
-    "sha256": "ff05e6b219e2e82e43d26ed1eca815bb2f464376f29910cbeccfaefc18da886f"
+    "sha256": "0cb65e035ee723f05989fc458474dca97abdce3b4bfa0242c376e00334d986df"
   },
   {
     "file": "references/hydrocnhs.md",
     "sha256": "14bce9c8fea97a82d92e3c9e003813e2cad46e667789774d23303103d3f32fe3"
+  },
+  {
+    "file": "references/icon-sets.md",
+    "sha256": "6e9ab27394e8d3ad3130c9649f1142a4375fed022377354a466a04bada2b32e4"
   },
   {
     "file": "references/intake-and-patterns.md",
@@ -57,19 +117,23 @@
   },
   {
     "file": "references/visual-grammar.md",
-    "sha256": "e31415a151340417e1d766cea94a735565de583f3d93e5bc2012bd18c8f94a47"
+    "sha256": "50c8db6a60843c0f9746afd25f5b7e666076fe9aca57b74d4e2bae17e2072227"
   },
   {
     "file": "scripts/audit_paper_figure.py",
-    "sha256": "f66331b35b059267828972dffd39bd285456b090516cd45a80a3443990b40b2b"
+    "sha256": "129a5aeee9212bca13c6d1d8a94d05b55b4624e174ccdd91375bae85956e1d91"
   },
   {
     "file": "scripts/check_graph.py",
     "sha256": "c4b18276fe780676389713b79451a9e4904d6879d46bc25977fec5362f96355a"
   },
   {
+    "file": "scripts/check_palette.py",
+    "sha256": "795ed8f77169d5bf9eb795a875c08c17707f42771b3e5f8bc3aaf411ae078337"
+  },
+  {
     "file": "scripts/flowchart_kit.py",
-    "sha256": "e2719264c89e615872e3c36200569647238c1ebdae09237b3d2a8620fe13be64"
+    "sha256": "19cf2c6b9a77750d2e7e3122ace3f986ded6112138031df20b8041b58f08a2ec"
   },
   {
     "file": "scripts/paper_figure_kit.py",

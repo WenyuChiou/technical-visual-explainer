@@ -1,7 +1,9 @@
 """Regression tests for flowchart_kit and SVG geometry/preflight FIG011."""
 from __future__ import annotations
 
+import copy
 import importlib.util
+import json
 from pathlib import Path
 import re
 import sys
@@ -29,6 +31,26 @@ flowchart_kit = _load_module("flowchart_kit", SCRIPTS_DIR / "flowchart_kit.py")
 auditor = _load_module("audit_paper_figure", SCRIPTS_DIR / "audit_paper_figure.py")
 check_graph = _load_module("check_graph", SCRIPTS_DIR / "check_graph.py")
 paper_kit = _load_module("paper_figure_kit", SCRIPTS_DIR / "paper_figure_kit.py")
+palette_checker = _load_module("check_palette", SCRIPTS_DIR / "check_palette.py")
+
+
+def _row_spec(n_steps: int) -> dict:
+    """A valid PASS / REVISE / HUMAN workflow with n_steps work steps in one row."""
+    steps = [f"w{i}" for i in range(1, n_steps + 1)]
+    nodes = [{"id": "inp", "role": "input", "label": "Inputs"}]
+    nodes += [{"id": s, "role": "work", "label": f"Step {s[1:]}"} for s in steps]
+    nodes += [{"id": "chk", "role": "check", "label": "Checked?"},
+              {"id": "out", "role": "output", "label": "Accepted"},
+              {"id": "fix", "role": "revise", "label": "Fix step"},
+              {"id": "hum", "role": "human", "label": "WAIT: Owner"}]
+    spine = ["inp", *steps, "chk"]
+    edges = [{"source": a, "target": b} for a, b in zip(spine, spine[1:])]
+    edges += [{"source": "chk", "target": "out", "outcome": "PASS", "label": "PASS"},
+              {"source": "chk", "target": "fix", "outcome": "REVISE", "label": "REVISE"},
+              {"source": "fix", "target": "w1", "label": "retry"},
+              {"source": "chk", "target": "hum", "outcome": "HUMAN", "label": "HUMAN"}]
+    return {"title": "Row test", "nodes": nodes, "edges": edges,
+            "loops": [{"check": "chk", "work": "w1", "output": "out", "human": "hum"}]}
 
 
 class FlowchartKitTests(unittest.TestCase):
@@ -248,10 +270,81 @@ class FlowchartKitTests(unittest.TestCase):
     def test_showcase_flowchart_pngs_exist_in_repo_and_pass_auditor(self):
         if not (REPO_ROOT / "README.md").is_file():
             return
-        for rel in ("docs/assets/mode2_literature_demo_en.png", "docs/assets/mode2_hybrid_flowchart_en.png"):
+        for rel in ("docs/assets/mode2_literature_demo_en.png", "docs/assets/mode2_hybrid_flowchart_en.png",
+                    "docs/assets/readme-framework-en.png", "docs/assets/readme-framework-zh-TW.png"):
             png = REPO_ROOT / rel
             self.assertTrue(png.is_file(), f"Missing required README showcase PNG: {png}")
             self.assertEqual(auditor.lint_png_file(png, min_width=900), [], str(png))
+
+    def test_presets_and_readme_specs_print_at_6pt_at_7in(self):
+        specs = {name: flowchart_kit.get_preset_spec(name) for name in ("hydro-abm", "literature")}
+        for path in sorted((REPO_ROOT / "docs" / "examples").glob("*.json")):
+            specs[path.name] = json.loads(path.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(specs), 2)
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, spec in specs.items():
+                with self.subTest(spec=name):
+                    svg_file = Path(tmp) / "fig.svg"
+                    dio_file = Path(tmp) / "fig.drawio"
+                    svg_file.write_text(flowchart_kit.render_flowchart_svg(copy.deepcopy(spec)), encoding="utf-8")
+                    dio_file.write_text(flowchart_kit.render_flowchart_drawio(copy.deepcopy(spec)), encoding="utf-8")
+                    self.assertEqual(auditor.lint_svg_file(svg_file, min_pt=6.0, print_width_in=7.0), [])
+                    self.assertEqual(auditor.lint_drawio_file(dio_file, min_pt=6.0, print_width_in=7.0), [])
+
+    def test_row_too_wide_for_print_is_refused_not_shrunk(self):
+        svg = flowchart_kit.render_flowchart_svg(_row_spec(4))
+        width = float(re.search(r'viewBox="0 0 ([0-9.]+)', svg).group(1))
+        self.assertLessEqual(width, flowchart_kit._max_canvas_width({}))
+        with self.assertRaisesRegex(ValueError, "too narrow for text that prints at 6 pt"):
+            flowchart_kit.render_flowchart_svg(_row_spec(8))
+        narrow = flowchart_kit.get_preset_spec("hydro-abm")
+        narrow["print_width_in"] = 3.5
+        with self.assertRaisesRegex(ValueError, "set a larger print_width_in"):
+            flowchart_kit.render_flowchart_drawio(narrow)
+        for bad in (0, -2, "wide", float("inf"), float("nan")):
+            with self.assertRaisesRegex(ValueError, "print_width_in"):
+                flowchart_kit.render_flowchart_svg({**_row_spec(2), "print_width_in": bad})
+
+    def test_evidence_matrix_with_labels_too_long_is_refused_in_both_renderers(self):
+        spec = flowchart_kit.get_preset_spec("literature")
+        node = next(n for n in spec["nodes"] if (n.get("primitive") or {}).get("kind") == "evidence_matrix")
+        node["primitive"]["rows"] = ["Claim_number_one_long", "C2", "C3"]
+        for render in (flowchart_kit.render_flowchart_svg, flowchart_kit.render_flowchart_drawio):
+            with self.assertRaisesRegex(ValueError, "evidence_matrix"):
+                render(copy.deepcopy(spec))
+
+    def test_svg_fig012_flags_text_that_prints_below_6pt(self):
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 400" width="2000" height="400">'
+               '<text x="10" y="50" font-size="20">Small at print size</text></svg>')
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "wide.svg"
+            path.write_text(svg, encoding="utf-8")
+            findings = auditor.lint_svg_file(path, min_pt=6.0, print_width_in=7.0)
+            self.assertEqual([f["code"] for f in findings], ["FIG012"])
+            self.assertIn("5.0 pt", findings[0]["message"])
+            self.assertEqual([f["code"] for f in auditor.lint_svg_file(path)], ["FIG012"])
+            self.assertEqual(auditor.lint_svg_file(path, min_pt=6.0, print_width_in=14.0), [])
+
+    def test_distinct_role_palette_passes_palette_check(self):
+        colors = sorted(set(flowchart_kit.ROLE_PALETTES["distinct"].values()))
+        self.assertGreaterEqual(len(colors), 6)
+        self.assertEqual(palette_checker.check_palette(colors)["status"], "PASS")
+        svg = flowchart_kit.render_flowchart_svg(_row_spec(2))
+        for role in ("input", "work", "check", "revise", "human"):
+            self.assertIn(flowchart_kit.ROLE_PALETTES["distinct"][role].upper(), svg.upper(), role)
+        with self.assertRaises(ValueError):
+            flowchart_kit.render_flowchart_svg({**_row_spec(2), "palette": "rainbow"})
+
+    def test_wrap_keeps_every_character_and_legend_text_can_be_translated(self):
+        text = "A deliberately unbreakablesupercalifragilisticexpialidociouslabel here"
+        lines = flowchart_kit._wrap(text, 20, 120)
+        self.assertGreater(len(lines), 3)
+        self.assertEqual("".join(lines).replace(" ", ""), text.replace(" ", ""))
+        self.assertTrue(all(flowchart_kit._text_w(ln, 20) <= 120 for ln in lines), lines)
+        spec = {**_row_spec(2), "legend_text": {"solid": "Main path (translated)"}}
+        svg = flowchart_kit.render_flowchart_svg(spec)
+        self.assertIn("Main path (translated)", svg)
+        self.assertNotIn(">Primary flow<", svg)
 
 
 if __name__ == "__main__":
