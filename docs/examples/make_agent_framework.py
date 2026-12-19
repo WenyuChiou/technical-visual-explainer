@@ -2,11 +2,12 @@
 """Draw a paper-style framework figure of a simple tool-using LLM agent.
 
 The kind of overview figure an AI-agent paper opens its method section with: the agent drawn as one container
-holding its modules (1 planner, 2 actor, 3 critic, 4 memory), the environment it acts on, the person who gives the
-task and the feedback, and the result. Each module is one large icon from the skill's bundled set and one
-core-concept label; each arrow names what flows. The frame is quiet (light grey panels, thin grey borders), so color
-comes only from the icons, the number badges and the branches. The agent design is generic, with no empirical
-results.
+holding its modules (1 planner, 2 actor, 3 critic, 4 memory), the person who gives the task, the environment the
+agent acts on, and the result. The actor calls tools and reads the observations, step after step, until it has a
+draft answer; the critic sends the draft on with PASS, or with REVISE writes a lesson into memory, which the planner
+reads on the next attempt. Each module is one large icon from the skill's bundled set and one core-concept label;
+each arrow names what flows. The frame is quiet (light grey panels, thin grey borders), so color comes only from the
+icons, the number badges and the branches. The agent design is generic, with no empirical results.
 
 Text sizes are fixed so that the smallest text still prints at 6 pt when the figure is printed 7 in wide.
 Pure Python standard library; drawing helpers come from make_readme_hero.py in this folder.
@@ -19,12 +20,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from make_readme_hero import FONT, FRAME, FRAME_FILL, HUMAN_FRAME, INK, Svg, _ink, bubble, lines  # noqa: E402
+from make_readme_hero import FONT, FRAME, FRAME_FILL, INK, Svg, _ink, bubble, lines  # noqa: E402
 
 W, H = 1620, 784
 M = 16
-ROLE = {"plan": "#3B6FB6", "act": "#DE7409", "critic": "#11A86A", "memory": "#B37FC2",
-        "revise": "#981B0E", "human": "#7A3190"}
+ROLE = {"plan": "#3B6FB6", "act": "#DE7409", "critic": "#11A86A", "memory": "#B37FC2", "revise": "#981B0E"}
 
 TEXT = {
     "en": {
@@ -32,24 +32,24 @@ TEXT = {
         "task": ["Compare three", "phones under", "$500"],
         "plan": "Planner", "act": "Actor", "critic": "Critic", "memory": "Memory",
         "env": "Environment", "result": "Result",
-        "reply": ["Phone B", "best value"],
-        "next": "next step", "call": "tool call", "obs": "observation", "recall": "recall",
-        "lesson": ["REVISE", "lesson"], "feedback": "feedback",
+        "reply": ["Phone B: best value"],
+        "give": "task", "next": "next step", "call": "tool call", "obs": "observation",
+        "draft": "draft answer", "revise": ["REVISE", "falls short"], "lesson": "lesson", "recall": "past lessons",
     },
     "zh-TW": {
         "agent": "LLM 代理人",
-        "task": ["比較三款", "500 美元內", "的手機"],
+        "task": ["比較三款", "500 美元內的手機"],
         "plan": "規劃", "act": "行動", "critic": "評估", "memory": "記憶",
         "env": "環境", "result": "結果",
-        "reply": ["B 款", "最划算"],
-        "next": "下一步", "call": "呼叫工具", "obs": "觀察結果", "recall": "取用經驗",
-        "lesson": ["REVISE", "記下教訓"], "feedback": "回饋",
+        "reply": ["B 款最划算"],
+        "give": "任務", "next": "下一步", "call": "呼叫工具", "obs": "觀察結果",
+        "draft": "答案草稿", "revise": ["REVISE", "不合格"], "lesson": "教訓", "recall": "過往教訓",
     },
 }
 
-# Grid: a person column on the left, the agent container (two rows of two modules), the environment and the
-# result on the right. Modules hug their icon (about 75% of the module width).
-XP, WP = M, 228                     # person column
+# Grid: the person on the left, the agent container (two rows of two modules), the environment and the result on
+# the right. Modules hug their icon (about 75% of the module width).
+XP, WP = M, 212                     # person column
 CX0, PAD = 300, 18                  # agent container left edge, inner padding
 MW, MH, ICON = 290, 298, 220        # module width, height, icon size
 XA = CX0 + PAD                      # module column A (planner, memory)
@@ -82,7 +82,8 @@ def outside(svg: Svg, x, y, title) -> None:
 def build(lang: str) -> str:
     t = TEXT[lang]
     svg = Svg()
-    markers = {"ink": INK, "revise": ROLE["revise"], "human": ROLE["human"]}
+    pass_ink = _ink(ROLE["critic"], "#FFFFFF")
+    markers = {"ink": INK, "pass": pass_ink, "revise": ROLE["revise"]}
     svg.add(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'width="{W}" height="{H}" viewBox="0 0 {W} {H}">')
     svg.add(f"<style>text {{ font-family: {FONT}; }}</style>")
@@ -107,35 +108,38 @@ def build(lang: str) -> str:
     svg.add("<g>")
     outside(svg, XR, Y2, t["result"])
     svg.icon("answer-report", XR + MW / 2 - 70, Y2 + 58, 140)
-    bubble(svg, XR + 20, Y2 + 212, MW - 40, t["reply"], XR + MW / 2)
+    bubble(svg, XR + 20, Y2 + 222, MW - 40, t["reply"], XR + MW / 2)
     svg.add("</g>")
 
-    # The person: gives the task (the one concrete example) and, later, feedback.
-    svg.icon("user-question", XP + WP / 2 - 80, Y1 + 6, 160)
-    bubble(svg, XP + 4, Y1 + 184, WP - 8, t["task"], XP + WP / 2)
-    svg.line([(XP + WP + 4, Y1M - 50), (XA - 2, Y1M - 50)], INK, "ink", 2.0)
-    svg.icon("human-reviewer", XP + WP / 2 - 80, Y2 + 46, 160)
-    svg.text(XP + WP / 2, Y2 + 240, t["feedback"], 22, _ink(ROLE["human"], "#FFFFFF"), True, "middle")
-    svg.line([(XP + WP + 4, Y2M - 34), (XA - 2, Y2M - 34)], ROLE["human"], "human", 2.0, "3 5")
+    # The person gives the task (the one concrete example) to the agent.
+    icon_size = 190
+    svg.icon("user-question", XP + WP / 2 - icon_size / 2, GAP_Y - icon_size / 2, icon_size)
+    bubble(svg, XP, GAP_Y + icon_size / 2 + 18, WP, t["task"], XP + WP / 2)
+    svg.line([(XP + WP + 6, GAP_Y), (CX0 - 2, GAP_Y)], INK, "ink", 2.0)
+    svg.text((XP + WP + CX0) / 2, GAP_Y - 12, t["give"], 22, INK, True, "middle")
 
-    # The loop: plan -> act -> environment -> observe -> critic -> lesson -> memory -> recall -> plan.
     def label(x1, x2, y, text, color=INK) -> None:
-        svg.text((x1 + x2) / 2, y - 12, text, 22, color, True, "middle")
+        svg.text((x1 + x2) / 2, y, text, 22, color, True, "middle")
 
+    # Inner loop: plan, then act on the environment and read what comes back, step after step.
     svg.line([(XA + MW, Y1M), (XB - 2, Y1M)], INK, "ink", 2.0)
-    label(XA + MW, XB, Y1M, t["next"])
-    svg.line([(XB + MW, Y1M), (XR - 2, Y1M)], INK, "ink", 2.0)
-    label(XB + MW, XR, Y1M, t["call"])
-    ex, cx = XR + MW / 2, XB + MW / 2
-    svg.line([(ex, Y1 + MH), (ex, GAP_Y), (cx, GAP_Y), (cx, Y2 - 2)], INK, "ink", 2.0)
-    label(CX1, XR, GAP_Y, t["obs"])
+    label(XA + MW, XB, Y1M - 12, t["next"])
+    svg.line([(XB + MW, Y1M - 24), (XR - 2, Y1M - 24)], INK, "ink", 2.0)
+    label(XB + MW, XR, Y1M - 36, t["call"])
+    svg.line([(XR, Y1M + 24), (XB + MW + 2, Y1M + 24)], INK, "ink", 2.0)
+    label(XB + MW, XR, Y1M + 54, t["obs"])
+
+    # Outer loop: the draft goes to the critic; PASS to the result, REVISE writes a lesson the planner reads next.
+    cx, ax = XB + MW / 2, XA + MW / 2
+    svg.line([(cx, Y1 + MH), (cx, Y2 - 2)], INK, "ink", 2.0)
+    svg.text(cx - 14, GAP_Y + 8, t["draft"], 22, INK, True, "end")
+    svg.line([(XB + MW, Y2M), (XR - 2, Y2M)], pass_ink, "pass", 2.0)
+    label(XB + MW, XR, Y2M - 12, "PASS", pass_ink)
     svg.line([(XB, Y2M), (XA + MW + 2, Y2M)], ROLE["revise"], "revise", 2.0, "8 6")
-    lines(svg, (XA + MW + XB) / 2, Y2M - 44, t["lesson"], 22, _ink(ROLE["revise"], "#FFFFFF"), True)
-    ax = XA + MW / 2
+    lines(svg, (XA + MW + XB) / 2, Y2M - 44, t["revise"], 22, _ink(ROLE["revise"], "#FFFFFF"), True)
+    label(XA + MW, XB, Y2M + 30, t["lesson"])
     svg.line([(ax, Y2), (ax, Y1 + MH + 2)], INK, "ink", 2.0)
     svg.text(ax + 14, GAP_Y + 8, t["recall"], 22, INK, True)
-    svg.line([(XB + MW, Y2M), (XR - 2, Y2M)], INK, "ink", 2.0)
-    label(XB + MW, XR, Y2M, "PASS", _ink(ROLE["critic"], "#FFFFFF"))
 
     svg.add("</svg>")
     return "\n".join(svg.out) + "\n"

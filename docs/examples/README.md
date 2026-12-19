@@ -6,7 +6,7 @@
 for papers and talks. Each numbered panel holds one large generated icon and one core-concept label of one to three
 words, and nothing else; a concrete example question goes in on the left and its answer comes out on the right; each
 arrow names what flows along it. The frame stays quiet (light gray panels, thin gray borders, thin dark
-arrows), so color comes only from the icons and the number badges. The icons are the skill's bundled set
+arrows), so color comes only from the icons, the number badges and the branches. The icons are the skill's bundled set
 ([`assets/icons/agent-workflow/`](../../skills/technical-visual-explainer/assets/icons/agent-workflow/), thirteen 512 px
 transparent PNG icons in the style of AI-agent framework figures; how they were made and how to make your own:
 [`icon-sets.md`](../../skills/technical-visual-explainer/references/icon-sets.md)). Every word, arrow and branch is
@@ -29,9 +29,10 @@ Export the SVG at 2x with any browser or vector tool to get the PNG.
 
 [`make_agent_framework.py`](make_agent_framework.py) draws the kind of overview figure an AI-agent paper opens its
 method section with, for a simple tool-using LLM agent: the agent as one dashed container holding four numbered
-modules (planner, actor, critic, memory), the environment it acts on, the result, and the person who gives the task
-and feedback. The arrows trace the loop plan, act, observe, criticize, remember and recall, with `PASS` to the result
-and `REVISE` into memory. It follows the same rules as the top figure (one icon and one 1–3 word label per module,
+modules (planner, actor, critic, memory), the person who gives the task, the environment the agent acts on, and the
+result. Two loops: the actor calls tools and reads the observations, step after step, until it has a draft answer;
+the critic then sends the draft on with `PASS`, or with `REVISE` writes a lesson into memory, which the planner reads
+on the next attempt. It follows the same rules as the top figure (one icon and one 1–3 word label per module,
 one example, quiet frame) and reuses its drawing helpers. The agent design is generic, with no empirical results.
 
 | Language | Image |

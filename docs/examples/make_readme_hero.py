@@ -33,7 +33,7 @@ TEXT = {
     "en": {
         "ask": ["Does coffee", "raise blood", "pressure?"],
         "p1": "Retriever", "p2": "LLM writer", "p3": "Checker", "p4": "Answer",
-        "reply": ["Briefly, yes", "[1] [2]"],
+        "reply": ["Yes, briefly", "[1] [2]"],
         "e12": ["passages"], "e23": ["cited draft"],
         "revise": "REVISE: search wider",
         "wait": ["WAIT: unsure", "a person decides"],
@@ -143,7 +143,8 @@ def bubble(svg: Svg, x, y, w, parts, tail_x) -> None:
 def build(lang: str) -> str:
     t = TEXT[lang]
     svg = Svg()
-    markers = {"ink": INK, "revise": ROLE["revise"], "human": ROLE["human"]}
+    pass_ink = _ink(ROLE["check"], "#FFFFFF")
+    markers = {"ink": INK, "pass": pass_ink, "revise": ROLE["revise"], "human": ROLE["human"]}
     svg.add(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'width="{W}" height="{H}" viewBox="0 0 {W} {H}">')
     svg.add(f"<style>text {{ font-family: {FONT}; }}</style>")
@@ -181,8 +182,8 @@ def build(lang: str) -> str:
         svg.icon(icon, cx - 40, mid - 88, 80)
         svg.line([(x1, mid), (x2 - 2, mid)], INK, "ink", 2.0)
         lines(svg, cx, mid + 32, label, 22, INK, True)
-    svg.line([(xs[2] + ws[2], mid), (xs[3] - 2, mid)], INK, "ink", 2.0)
-    svg.text((xs[2] + ws[2] + xs[3]) / 2, mid - 14, "PASS", 22, _ink(ROLE["check"], "#FFFFFF"), True, "middle")
+    svg.line([(xs[2] + ws[2], mid), (xs[3] - 2, mid)], pass_ink, "pass", 2.0)
+    svg.text((xs[2] + ws[2] + xs[3]) / 2, mid - 14, "PASS", 22, pass_ink, True, "middle")
 
     # REVISE back to retrieval; HUMAN to a person who decides.
     bottom = y0 + ph

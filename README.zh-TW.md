@@ -25,7 +25,7 @@
 ![Stage 1: Literature 漸進式展開流程圖範例（上方總覽＋下方文獻檢索與驗證分支，角色配色與圖示）](docs/assets/mode2_literature_demo_en.png)
 ![耦合 Hydro-ABM 工作流範例：包含資料分割條、2×2 耦合矩陣與 PASS/REVISE/HUMAN 分支](docs/assets/mode2_hybrid_flowchart_en.png)
 
-同樣混合風格的論文框架圖：一個會用工具的簡單 LLM 代理人，裡面有規劃、行動、評估和記憶四個模組，外面是它操作的環境，以及給任務和回饋的人（[`docs/examples/make_agent_framework.py`](docs/examples/make_agent_framework.py)；通用設計，不含實驗結果）。
+同樣混合風格的論文框架圖：一個會用工具的簡單 LLM 代理人，裡面有規劃、行動、評估和記憶四個模組，外面是給任務的人和它操作的環境。行動模組一步步呼叫工具，直到有答案草稿；評估模組決定交出，或把教訓寫進記憶留給下一次（[`docs/examples/make_agent_framework.py`](docs/examples/make_agent_framework.py)；通用設計，不含實驗結果）。
 
 ![會用工具的簡單 LLM 代理人框架圖：代理人內有規劃、行動、評估、記憶，外面是環境與結果，並畫出 PASS / REVISE 分支](docs/assets/agent-framework-zh-TW.png)
 
