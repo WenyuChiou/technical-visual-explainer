@@ -1,7 +1,7 @@
 [
   {
     "file": "SKILL.md",
-    "sha256": "42e638b5ab651dee4ae099e9abbbf64c4abfd44934aec70ad5c802c366afeaad"
+    "sha256": "34b5c6052c32c6a26e5e61e9e45884faff52576fdadab0badebe142cff26ef3a"
   },
   {
     "file": "agents/openai.yaml",
@@ -9,55 +9,55 @@
   },
   {
     "file": "assets/icons/agent-workflow/agent-checker.png",
-    "sha256": "eb3c1825480a940b6dfef5e5349b0a3c563b56f83c9857b58f3632b6d63cbf10"
+    "sha256": "51c6082617fcac628db122f98ac4821d140f8a2d48adeb74c167d058adb2221d"
   },
   {
     "file": "assets/icons/agent-workflow/agent-planner.png",
-    "sha256": "3ddad7125cf342814cd37d1ef9187474fe1efd4dc31d17f691a10edb8596e814"
+    "sha256": "698d808eebe5243bfd98188aa019dd2fbabf5735d5b88aa83aa5d386011fc687"
   },
   {
     "file": "assets/icons/agent-workflow/agent-retriever.png",
-    "sha256": "9594d50db4ea1a7efe7780e5994cdf98268ec36681baff46e4b2784e5bf3af4e"
+    "sha256": "1a4fa937ce856314f1eb8e213a92c62cd1dbe54e777135aaa112d35f16d845ee"
   },
   {
     "file": "assets/icons/agent-workflow/agent-tool-user.png",
-    "sha256": "540063699428652389a515fac93ed0d40e61ed8d27cfe17f21136c53383fad08"
+    "sha256": "286b3028ffdf2ee568ddc21785b2a7e1d6841c4b8f6d88789d42603ac9bbf385"
   },
   {
     "file": "assets/icons/agent-workflow/agent-writer.png",
-    "sha256": "96899b777abb0b0a1427be26eccf5be18ea05737ce6c8549f0e53911b084ec2c"
+    "sha256": "17ff2c2206580a30305c87d6d90161750088360e0620c9451d6f13f373f407bb"
   },
   {
     "file": "assets/icons/agent-workflow/answer-report.png",
-    "sha256": "3c7ad58fd77c9c301fdd87d6bd868fe124f53289c35057a567d7e9f189ae6e71"
+    "sha256": "15a2956ba68e5f05f8b6c0f4a92140056edc0b2f048efac19890727c21212b84"
   },
   {
     "file": "assets/icons/agent-workflow/citation-link.png",
-    "sha256": "80225900ae5387e0015ed3ce1b6811aadb9aff1b9cbd0d6f40cec2ba96a3316d"
+    "sha256": "2f86e09723d5f7cbcfb2432ce4fb99b766137bf282fa8c7a1f7b97077a3c9c08"
   },
   {
     "file": "assets/icons/agent-workflow/documents.png",
-    "sha256": "5890138f4df013b6e7c5e1e3dece923c2b59cffa6ba7de24f72672dc9a588c35"
+    "sha256": "2ad2cd7f3ce0225189e36a0957fb6071cb3b2f19f314a9bcfb04da6564c4132b"
   },
   {
     "file": "assets/icons/agent-workflow/environment-web.png",
-    "sha256": "be3dc3df255dd187bee5a55ba154eb3ea4b23eef401178d8a59c2e66c7e99d32"
+    "sha256": "71955193c5c4c4057b76f6a4beb159e12c8fff207cd8942a02749bb015239c6d"
   },
   {
     "file": "assets/icons/agent-workflow/human-reviewer.png",
-    "sha256": "cd4bde9f0ca1fde25976341b4bfa55f0bf992da68071ab848861254f82957a41"
+    "sha256": "de751bcba3433c38ee3737d0c6efb331fbe47106abe584cac34d9257b725ead4"
   },
   {
     "file": "assets/icons/agent-workflow/memory-store.png",
-    "sha256": "6e1da9a3a3e7e80dfddf85788c00a32296fb8f82f1082dc1bd03ca17ccfb1dc1"
+    "sha256": "062dc58497590e3f154da9567477b5e6ed31ab6a135ec397ce50d35bb62f98b6"
   },
   {
     "file": "assets/icons/agent-workflow/retry-search.png",
-    "sha256": "088ad06fdda05fa15be4548f0f69324b2ad6fbeafbe897b2e449e55f185f5de3"
+    "sha256": "0b67bfa2fd2036a3e80757b3f9b34dd828b4d35fcf78b6b191f00bf0d27c24dd"
   },
   {
     "file": "assets/icons/agent-workflow/user-question.png",
-    "sha256": "81f785b28c9ee072b33cf283f183491178d6f9887767a665c54be53b5394fa33"
+    "sha256": "8950034600d2bebcb9729068804ba8d357e6f4c68acdc75af2b93a4ff8f8d38d"
   },
   {
     "file": "assets/publication_clean.mplstyle",
@@ -85,7 +85,7 @@
   },
   {
     "file": "references/acceptance-and-failures.md",
-    "sha256": "a02a656730bf83a8750f69e3e6b96d6c339d35e4434dfa0c8054772390bdc6f7"
+    "sha256": "6e7444e591821f784ac6b82bafaa3d9527c4ab516825e2f9dd533ffcac8e77a7"
   },
   {
     "file": "references/domain-plots-and-tables.md",
@@ -97,7 +97,7 @@
   },
   {
     "file": "references/hybrid-composition-and-cs-primitives.md",
-    "sha256": "9233eafceb7f378577bb3a239981ad50dacd60427852805b4916018a5343e405"
+    "sha256": "0cb65e035ee723f05989fc458474dca97abdce3b4bfa0242c376e00334d986df"
   },
   {
     "file": "references/hydrocnhs.md",
@@ -105,7 +105,7 @@
   },
   {
     "file": "references/icon-sets.md",
-    "sha256": "f29c048130f69f9097854b16bcd02ad1251a207748aa9289f9a45b4938408c46"
+    "sha256": "bd21653a8a38c933c22fe436cc6f121b0e14dd661cb381bbb19916125ebe1705"
   },
   {
     "file": "references/intake-and-patterns.md",

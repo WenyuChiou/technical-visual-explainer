@@ -20,7 +20,7 @@
 ## 視覺範例
 
 ### 流程圖與系統架構圖（漸進式展開 ＋ 向量語意圖元）
-`flowchart_kit.py` 給每種角色一個色盲讀者也分得開的顏色和一個實心圖示，長標籤換行而不縮小字，並明確畫出驗證分支。下面兩張是它的內建範例，[`docs/examples/framework_demo_zh-TW.json`](docs/examples/framework_demo_zh-TW.json) 是自訂設定檔的例子。本頁最上方的圖是給論文與簡報用的混合風格：每個編號區塊放一個大的生成圖示，左邊放一個實際的問題、右邊出答案，文字與箭頭都是向量（[`docs/examples/make_readme_hero.py`](docs/examples/make_readme_hero.py)）；這是通用範例，不含實驗結果。圖中的圖示是 skill 內附的一組 AI agent 框架風格圖示，[圖示組說明](skills/technical-visual-explainer/references/icon-sets.md)寫了怎麼做一組自己的。
+`flowchart_kit.py` 給每種角色一個色盲讀者也分得開的顏色和一個實心圖示，長標籤換行而不縮小字，並明確畫出驗證分支。下面兩張是它的內建範例，[`docs/examples/framework_demo_zh-TW.json`](docs/examples/framework_demo_zh-TW.json) 是自訂設定檔的例子。本頁最上方的圖是給論文與簡報用的混合風格：每個編號區塊放一個小的生成線條圖示，左邊放一個實際的問題、右邊出答案，文字與箭頭都是向量（[`docs/examples/make_readme_hero.py`](docs/examples/make_readme_hero.py)）；這是通用範例，不含實驗結果。圖中的圖示是 skill 內附的一組 AI agent 框架風格圖示，[圖示組說明](skills/technical-visual-explainer/references/icon-sets.md)寫了怎麼做一組自己的。
 
 ![Stage 1: Literature 漸進式展開流程圖範例（上方總覽＋下方文獻檢索與驗證分支，角色配色與圖示）](docs/assets/mode2_literature_demo_en.png)
 ![耦合 Hydro-ABM 工作流範例：包含資料分割條、2×2 耦合矩陣與 PASS/REVISE/HUMAN 分支](docs/assets/mode2_hybrid_flowchart_en.png)

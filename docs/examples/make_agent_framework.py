@@ -5,9 +5,10 @@ The kind of overview figure an AI-agent paper opens its method section with: the
 holding its modules (1 planner, 2 actor, 3 critic, 4 memory), the person who gives the task, the environment the
 agent acts on, and the result. The actor calls tools and reads the observations, step after step, until it has a
 draft answer; the critic sends the draft on with PASS, or with REVISE writes a lesson into memory, which the planner
-reads on the next attempt. Each module is one large icon from the skill's bundled set and one core-concept label;
-each arrow names what flows. The frame is quiet (light grey panels, thin grey borders), so color comes only from the
-icons, the number badges and the branches. The agent design is generic, with no empirical results.
+reads on the next attempt. Each module is a short wide box: one small line icon from the skill's bundled set, its
+number and one core-concept label; each arrow names what flows. The frame is quiet (light grey panels, thin grey
+borders), so color comes only from the icon accents, the number badges and the branches. The agent design is
+generic, with no empirical results.
 
 Text sizes are fixed so that the smallest text still prints at 6 pt when the figure is printed 7 in wide.
 Pure Python standard library; drawing helpers come from make_readme_hero.py in this folder.
@@ -22,7 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_readme_hero import FONT, FRAME, FRAME_FILL, INK, Svg, _ink, bubble, lines  # noqa: E402
 
-W, H = 1620, 784
+W, H = 1620, 478
 M = 16
 ROLE = {"plan": "#3B6FB6", "act": "#DE7409", "critic": "#11A86A", "memory": "#B37FC2", "revise": "#981B0E"}
 
@@ -32,13 +33,13 @@ TEXT = {
         "task": ["Compare three", "phones under", "$500"],
         "plan": "Planner", "act": "Actor", "critic": "Critic", "memory": "Memory",
         "env": "Environment", "result": "Result",
-        "reply": ["Phone B: best value"],
+        "reply": ["Phone B:", "best value"],
         "give": "task", "next": "next step", "call": "tool call", "obs": "observation",
         "draft": "draft answer", "revise": ["REVISE", "falls short"], "lesson": "lesson", "recall": "past lessons",
     },
     "zh-TW": {
         "agent": "LLM 代理人",
-        "task": ["比較三款", "500 美元內的手機"],
+        "task": ["比較三款", "500 美元內", "的手機"],
         "plan": "規劃", "act": "行動", "critic": "評估", "memory": "記憶",
         "env": "環境", "result": "結果",
         "reply": ["B 款最划算"],
@@ -48,17 +49,17 @@ TEXT = {
 }
 
 # Grid: the person on the left, the agent container (two rows of two modules), the environment and the result on
-# the right. Modules hug their icon (about 75% of the module width).
-XP, WP = M, 212                     # person column
-CX0, PAD = 300, 18                  # agent container left edge, inner padding
-MW, MH, ICON = 290, 298, 220        # module width, height, icon size
+# the right. Each module is a short wide box: a line icon on the left, the number and the label beside it.
+XP, WP = M, 188                     # person column
+CX0, PAD = 280, 18                  # agent container left edge, inner padding
+MW, MH, ICON = 320, 140, 108        # module width, height, icon size
 XA = CX0 + PAD                      # module column A (planner, memory)
-XB = XA + MW + 180                  # module column B (actor, critic)
+XB = XA + MW + 170                  # module column B (actor, critic)
 CX1 = XB + MW + PAD                 # container right edge
 XR = W - M - MW                     # right column (environment, result)
 Y0 = M                              # container top
 Y1 = Y0 + 52                        # row 1 (planner, actor, environment)
-Y2 = Y1 + MH + 86                   # row 2 (memory, critic, result)
+Y2 = Y1 + MH + 96                   # row 2 (memory, critic, result)
 Y1M, Y2M = Y1 + MH / 2, Y2 + MH / 2
 GAP_Y = (Y1 + MH + Y2) / 2          # middle of the band between the rows
 
@@ -66,17 +67,17 @@ GAP_Y = (Y1 + MH + Y2) / 2          # middle of the band between the rows
 def module(svg: Svg, x, y, role, number, title, icon) -> None:
     svg.add("<g>")
     svg.rect(x, y, MW, MH, FRAME_FILL, FRAME, 1.6, rx=16, node=True)
-    svg.add(f'<circle cx="{x + 34:g}" cy="{y + 36:g}" r="20" fill="{ROLE[role]}"/>')
-    svg.text(x + 34, y + 44, str(number), 22, "#FFFFFF", True, "middle")
-    svg.text(x + 64, y + 45, title, 26, INK, True)
-    svg.icon(icon, x + MW / 2 - ICON / 2, y + 64, ICON)
+    svg.icon(icon, x + 16, y + (MH - ICON) / 2, ICON)
+    svg.add(f'<circle cx="{x + 160:g}" cy="{y + MH / 2:g}" r="20" fill="{ROLE[role]}"/>')
+    svg.text(x + 160, y + MH / 2 + 8, str(number), 22, "#FFFFFF", True, "middle")
+    svg.text(x + 190, y + MH / 2 + 9, title, 26, INK, True)
     svg.add("</g>")
 
 
-def outside(svg: Svg, x, y, title) -> None:
-    """A panel outside the agent: a grey title, no number."""
+def outside(svg: Svg, x, y, title, title_y) -> None:
+    """A panel outside the agent: a title, no number."""
     svg.rect(x, y, MW, MH, FRAME_FILL, FRAME, 1.6, rx=16, node=True)
-    svg.text(x + 22, y + 45, title, 26, INK, True)
+    svg.text(x + ICON + 32, y + title_y, title, 26, INK, True)
 
 
 def build(lang: str) -> str:
@@ -102,17 +103,17 @@ def build(lang: str) -> str:
 
     # Outside the agent: the environment it acts on, and the result it returns.
     svg.add("<g>")
-    outside(svg, XR, Y1, t["env"])
-    svg.icon("environment-web", XR + MW / 2 - ICON / 2, Y1 + 64, ICON)
+    outside(svg, XR, Y1, t["env"], MH / 2 + 9)
+    svg.icon("environment-web", XR + 16, Y1 + (MH - ICON) / 2, ICON)
     svg.add("</g>")
     svg.add("<g>")
-    outside(svg, XR, Y2, t["result"])
-    svg.icon("answer-report", XR + MW / 2 - 70, Y2 + 58, 140)
-    bubble(svg, XR + 20, Y2 + 222, MW - 40, t["reply"], XR + MW / 2)
+    outside(svg, XR, Y2, t["result"], 38)
+    svg.icon("answer-report", XR + 16, Y2 + (MH - ICON) / 2, ICON)
+    bubble(svg, XR + ICON + 28, Y2 + 56, MW - ICON - 40, t["reply"], XR + ICON + 52)
     svg.add("</g>")
 
     # The person gives the task (the one concrete example) to the agent.
-    icon_size = 190
+    icon_size = 116
     svg.icon("user-question", XP + WP / 2 - icon_size / 2, GAP_Y - icon_size / 2, icon_size)
     bubble(svg, XP, GAP_Y + icon_size / 2 + 18, WP, t["task"], XP + WP / 2)
     svg.line([(XP + WP + 6, GAP_Y), (CX0 - 2, GAP_Y)], INK, "ink", 2.0)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw the README top figure: an icon-first research workflow figure in the style of CS papers.
 
-This is the skill's Mode 2 hybrid method in small: one large generated icon per module (the skill's bundled
+This is the skill's Mode 2 hybrid method in small: one generated line icon per module (the skill's bundled
 set, skills/technical-visual-explainer/assets/icons/agent-workflow/), a short label, a concrete example going in
 and coming out, and the thing that flows drawn on each arrow. Every word, arrow and branch is vector SVG, so the
 text stays editable and sharp. The workflow is a generic retrieval-augmented answer-checking example with no
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ICON_DIR = Path(__file__).resolve().parents[2] / "skills" / "technical-visual-explainer" / "assets" / "icons" / "agent-workflow"
 
-W, H = 1620, 426
+W, H = 1620, 382
 M = 16
 FONT = "'Segoe UI', 'Microsoft JhengHei', 'Noto Sans', Arial, sans-serif"
 INK = "#1C1C1C"
@@ -153,33 +153,33 @@ def build(lang: str) -> str:
         f'<path d="M 0 0 L 10 5 L 0 10 z" fill="{c}"/></marker>' for k, c in markers.items()) + "</defs>")
     svg.rect(0, 0, W, H, "#FFFFFF", rx=0)
 
-    y0, ph = 16, 274
+    y0, ph = 16, 230
     mid = y0 + ph / 2
     xin, win = M, 200
     xs, ws = [276, 666, 1056, 1376], [240, 240, 240, 228]
 
     # The question going in, as the one concrete example.
-    svg.icon("user-question", xin + win / 2 - 75, y0 + 4, 150)
-    bubble(svg, xin, y0 + 168, win, t["ask"], xin + win / 2)
+    svg.icon("user-question", xin + win / 2 - 60, y0 + 8, 120)
+    bubble(svg, xin, y0 + 150, win, t["ask"], xin + win / 2)
     svg.line([(xin + win + 6, mid), (xs[0] - 2, mid)], INK, "ink", 2.0)
 
-    # 1-3: one large icon and one core-concept label per module, nothing else.
+    # 1-3: one line icon under one core-concept label per module, nothing else.
     for i, (role, icon) in enumerate((("tool", "agent-retriever"), ("model", "agent-writer"), ("check", "agent-checker"))):
         panel(svg, xs[i], y0, ws[i], ph, role, i + 1, t[f"p{i + 1}"])
-        svg.icon(icon, xs[i] + ws[i] / 2 - 98, y0 + 64, 196)
+        svg.icon(icon, xs[i] + ws[i] / 2 - 55, y0 + 88, 110)
         svg.add("</g>")
 
     # 4: the answer coming out, with its citations.
     panel(svg, xs[3], y0, ws[3], ph, "check", 4, t["p4"])
-    svg.icon("answer-report", xs[3] + ws[3] / 2 - 62, y0 + 56, 124)
-    bubble(svg, xs[3] + 12, y0 + 194, ws[3] - 24, t["reply"], xs[3] + ws[3] / 2)
+    svg.icon("answer-report", xs[3] + ws[3] / 2 - 36, y0 + 58, 72)
+    bubble(svg, xs[3] + 12, y0 + 146, ws[3] - 24, t["reply"], xs[3] + ws[3] / 2)
     svg.add("</g>")
 
     # What flows between modules: a small icon and one or two words on the arrow.
     for i, (icon, label) in enumerate((("documents", t["e12"]), ("citation-link", t["e23"]))):
         x1, x2 = xs[i] + ws[i], xs[i + 1]
         cx = (x1 + x2) / 2
-        svg.icon(icon, cx - 40, mid - 88, 80)
+        svg.icon(icon, cx - 36, mid - 82, 72)
         svg.line([(x1, mid), (x2 - 2, mid)], INK, "ink", 2.0)
         lines(svg, cx, mid + 32, label, 22, INK, True)
     svg.line([(xs[2] + ws[2], mid), (xs[3] - 2, mid)], pass_ink, "pass", 2.0)
@@ -199,7 +199,7 @@ def build(lang: str) -> str:
     svg.add("<g>")
     ground = "#FFFFFF"
     svg.rect(hb_x, hb_y, W - M - hb_x, hb_h, ground, HUMAN_FRAME, 1.6, rx=16, dash="8 6", node=True)
-    svg.icon("human-reviewer", hb_x + 10, hb_y + 10, 76)
+    svg.icon("human-reviewer", hb_x + 12, hb_y + 12, 72)
     first = hb_y + hb_h / 2 + 8 - 14 * (len(t["wait"]) - 1)
     for i, part in enumerate(t["wait"]):
         svg.text(hb_x + 96, first + i * 28, part, 22, _ink(ROLE["human"], ground), i == 0)
