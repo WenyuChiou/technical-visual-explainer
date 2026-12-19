@@ -4,6 +4,7 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [Skill 說明](skills/technical-visual-explainer/SKILL.md)
 
+[![Version: v1.1.1](https://img.shields.io/badge/version-v1.1.1-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Package checks](https://github.com/WenyuChiou/technical-visual-explainer/actions/workflows/check.yml/badge.svg)](https://github.com/WenyuChiou/technical-visual-explainer/actions/workflows/check.yml)
 
@@ -25,8 +26,14 @@
 
 需要一個會從含 `SKILL.md` 的資料夾載入 skill 的 AI 程式助理；畫數據圖的腳本需要 Python 3 與 matplotlib、numpy。
 
-1. 只把 [`skills/technical-visual-explainer/`](skills/technical-visual-explainer/) 複製到助理的 skill 資料夾，或用
-   [`ai-research-skills`](https://github.com/WenyuChiou/ai-research-skills) 安裝，或直接請助理：`請安裝這個 skill：https://github.com/WenyuChiou/technical-visual-explainer/tree/main/skills/technical-visual-explainer`。
+1. 安裝整個 [`skills/technical-visual-explainer/`](skills/technical-visual-explainer/) 資料夾（`references/`、`scripts/`、
+   `assets/` 要一起保留），三種方式選一種：
+   - 複製到助理的 skill 資料夾：Claude Code `~/.claude/skills/`、Codex `$CODEX_HOME/skills/`、
+     Gemini `~/.gemini/skills/`、Antigravity `~/.agents/skills/`、Cursor `~/.cursor/skills/`；
+   - 用 [`ai-research-skills`](https://github.com/WenyuChiou/ai-research-skills) 安裝
+     （`bash scripts/deploy.sh --with-companions`，Windows 用 `.\scripts\deploy.ps1 -WithCompanions`）；
+   - 或直接請助理：`請安裝這個 skill：https://github.com/WenyuChiou/technical-visual-explainer/tree/main/skills/technical-visual-explainer`。
+
    這份 README 和 `docs/` 不要放進 skill 資料夾。
 2. 直接用白話提出需求，例如：
    - `用 technical-visual-explainer skill 幫這個流程畫論文 Figure 1，輸出可編輯的 SVG 與 .drawio。`
@@ -61,7 +68,7 @@
 
 - **檢查**：分支結構、一般與色盲視覺下的配色，以及 SVG、PDF、PNG 的印刷檢查（字型、解析度、字級）。完整清單與評分標準：
   [驗收標準](skills/technical-visual-explainer/references/acceptance-and-failures.md)。
-- **搭配的 skill**：實驗與資料分割檢查用 [`research-hub`](https://github.com/WenyuChiou/research-hub)；論文正文與圖說檢查用
+- **搭配的 skill**：實驗與資料分割檢查（`research-analysis-verifier`）用 [`research-hub`](https://github.com/WenyuChiou/research-hub)；論文正文與圖說檢查用
   [`academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills)；簡報講稿用
   [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach)。
 - **靈感來源**（這裡的程式碼全部原創，MIT）：多構圖探索與 Figure 1 層次參考

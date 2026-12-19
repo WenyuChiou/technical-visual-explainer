@@ -5,6 +5,7 @@ visuals, and journal-ready plots and tables.**
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [Skill guide](skills/technical-visual-explainer/SKILL.md)
 
+[![Version: v1.1.1](https://img.shields.io/badge/version-v1.1.1-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Package checks](https://github.com/WenyuChiou/technical-visual-explainer/actions/workflows/check.yml/badge.svg)](https://github.com/WenyuChiou/technical-visual-explainer/actions/workflows/check.yml)
 
@@ -29,9 +30,14 @@ tell apart, and every branch connected.
 You need an AI coding assistant that loads skills from folders with a `SKILL.md` file, and Python 3 with matplotlib
 and numpy for the plot scripts.
 
-1. Copy only [`skills/technical-visual-explainer/`](skills/technical-visual-explainer/) into your assistant's skills
-   folder, install it with [`ai-research-skills`](https://github.com/WenyuChiou/ai-research-skills), or ask your
-   assistant: `Install the skill from https://github.com/WenyuChiou/technical-visual-explainer/tree/main/skills/technical-visual-explainer`.
+1. Install the whole [`skills/technical-visual-explainer/`](skills/technical-visual-explainer/) folder (keep
+   `references/`, `scripts/` and `assets/` with it) in one of three ways:
+   - copy it to your assistant's skills folder: Claude Code `~/.claude/skills/`, Codex `$CODEX_HOME/skills/`,
+     Gemini `~/.gemini/skills/`, Antigravity `~/.agents/skills/`, Cursor `~/.cursor/skills/`;
+   - install it with [`ai-research-skills`](https://github.com/WenyuChiou/ai-research-skills)
+     (`bash scripts/deploy.sh --with-companions`, or `.\scripts\deploy.ps1 -WithCompanions` on Windows);
+   - or ask your assistant: `Install the skill from https://github.com/WenyuChiou/technical-visual-explainer/tree/main/skills/technical-visual-explainer`.
+
    Keep this README and `docs/` out of the skills folder.
 2. Ask in plain words, for example:
    - `Use the technical-visual-explainer skill to draw Figure 1 for this pipeline as editable SVG and .drawio files.`
@@ -67,7 +73,7 @@ All examples are generic, with no real data. How each one is made: [`docs/exampl
 - **Checks:** branch structure, palette for normal and color-blind vision, and a print check of SVG, PDF and PNG
   files (fonts, resolution, text size). The full list and the scoring rubric:
   [acceptance criteria](skills/technical-visual-explainer/references/acceptance-and-failures.md).
-- **Companion skills:** experiment and data-split checks in
+- **Companion skills:** experiment and data-split checks (`research-analysis-verifier`) in
   [`research-hub`](https://github.com/WenyuChiou/research-hub); manuscript and caption checks in
   [`academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills); talk scripts in
   [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach).
