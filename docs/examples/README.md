@@ -1,58 +1,44 @@
 # Example figure sources
 
-## Top figure (hybrid style)
+Where each example figure in the READMEs comes from. All of them are generic, with no real data.
 
-[`make_readme_hero.py`](make_readme_hero.py) draws the figure at the top of each README in the skill's hybrid style
-for papers and talks. Each numbered panel holds one core-concept label of one to three words and one generated line
-icon under it, and nothing else; a concrete example question goes in on the left and its answer comes out on the
-right; each arrow names what flows along it. The frame stays quiet (light gray panels, thin gray borders, thin dark
-arrows), so color comes only from the icon accents, the number badges and the branches. The icons are the skill's
-bundled set ([`assets/icons/agent-workflow/`](../../skills/technical-visual-explainer/assets/icons/agent-workflow/),
-thirteen 512 px transparent PNG line icons in the style of AI-agent framework figures; how they were made and how to
-make your own: [`icon-sets.md`](../../skills/technical-visual-explainer/references/icon-sets.md)). Every word, arrow
-and branch is vector SVG, and no text is smaller than 6 pt when the figure prints 7 inches wide. The workflow is a
-generic retrieval-augmented answer-checking example with no empirical results.
+| Figure | Source | Images |
+|---|---|---|
+| README top figure (retrieval and answer check) | [`make_readme_hero.py`](make_readme_hero.py) | [`en`](../assets/readme-framework-en.png) · [`zh-TW`](../assets/readme-framework-zh-TW.png) |
+| Paper framework figure (tool-using LLM agent) | [`make_agent_framework.py`](make_agent_framework.py) | [`en`](../assets/agent-framework-en.png) · [`zh-TW`](../assets/agent-framework-zh-TW.png) |
+| Detailed workflow (coupled hydrology and agent model) | `flowchart_kit.py --preset hydro-abm` | [`en`](../assets/mode2_hybrid_flowchart_en.png) |
+| Talk visual (overview, then the literature stage) | `flowchart_kit.py --preset literature` | [`en`](../assets/mode2_literature_demo_en.png) |
+| Journal plots and tables (four venues) | [`scripts/generate_domain_examples.py`](../../scripts/generate_domain_examples.py) | [hydrology](../assets/domain_hydro_agu_en.png) · [CS/ML](../assets/domain_cs_pareto_en.png) · [Nature](../assets/domain_nature_minimal_en.png) · [APA](../assets/domain_apa_pathway_en.png) |
+| Your own workflow | [`framework_demo_en.json`](framework_demo_en.json) · [`framework_demo_zh-TW.json`](framework_demo_zh-TW.json) | see below |
 
-| Language | README image |
-|---|---|
-| `en` | [`readme-framework-en.png`](../assets/readme-framework-en.png) |
-| `zh-TW` | [`readme-framework-zh-TW.png`](../assets/readme-framework-zh-TW.png) |
+## Hybrid-style figures
 
-```bash
-python docs/examples/make_readme_hero.py en readme-framework-en.svg
-python skills/technical-visual-explainer/scripts/audit_paper_figure.py readme-framework-en.svg --print-width 7
-```
+The top figure and the paper framework figure follow the skill's rules for icon-led framework figures
+([hybrid-composition-and-cs-primitives](../../skills/technical-visual-explainer/references/hybrid-composition-and-cs-primitives.md)):
 
-Export the SVG at 2x with any browser or vector tool to get the PNG.
+- each module shows one small line icon and one label of 1–3 words, nothing else;
+- each arrow names what flows along it;
+- at most one concrete example, at the input or the output;
+- a quiet frame: light gray modules, thin gray borders, thin dark arrows; color only in the icon accents, the number
+  badges and the branches.
 
-## Paper framework figure (agent architecture)
-
-[`make_agent_framework.py`](make_agent_framework.py) draws the kind of overview figure an AI-agent paper opens its
-method section with, for a simple tool-using LLM agent: the agent as one dashed container holding four numbered
-modules (planner, actor, critic, memory), the person who gives the task, the environment the agent acts on, and the
-result. Two loops: the actor calls tools and reads the observations, step after step, until it has a draft answer; the
-critic then sends the draft on with `PASS`, or with `REVISE` writes a lesson into memory, which the planner reads on
-the next attempt. It follows the same rules as the top figure (one small icon and one 1–3 word label per module, one
-example, quiet frame), with each module drawn as a short wide box, its icon left of the label, and it reuses the top
-figure's drawing helpers. The agent design is generic, with no empirical results.
-
-| Language | Image |
-|---|---|
-| `en` | [`agent-framework-en.png`](../assets/agent-framework-en.png) |
-| `zh-TW` | [`agent-framework-zh-TW.png`](../assets/agent-framework-zh-TW.png) |
+The icons are the skill's bundled set
+([`assets/icons/agent-workflow/`](../../skills/technical-visual-explainer/assets/icons/agent-workflow/), 13 transparent
+512 px PNGs); [`icon-sets.md`](../../skills/technical-visual-explainer/references/icon-sets.md) explains how they were
+made and how to make your own. Text is never smaller than 6 pt when a figure prints 7 inches wide.
 
 ```bash
 python docs/examples/make_agent_framework.py en agent-framework-en.svg
 python skills/technical-visual-explainer/scripts/audit_paper_figure.py agent-framework-en.svg --print-width 7
 ```
 
+Use `make_readme_hero.py` the same way, and `zh-TW` for the Chinese version. Export the SVG at 2x with any browser or
+vector tool to get the PNG.
+
 ## flowchart_kit.py specs
 
-[`framework_demo_en.json`](framework_demo_en.json) and [`framework_demo_zh-TW.json`](framework_demo_zh-TW.json) are
-example specs for [`flowchart_kit.py`](../../skills/technical-visual-explainer/scripts/flowchart_kit.py), the
-deterministic generator for detailed workflow diagrams. The two flowchart examples in the README come from its
-built-in presets (`--preset literature` -> `mode2_literature_demo_en.png`, `--preset hydro-abm` ->
-`mode2_hybrid_flowchart_en.png`).
+[`flowchart_kit.py`](../../skills/technical-visual-explainer/scripts/flowchart_kit.py) draws detailed workflow
+diagrams from a spec. The two JSON files here are example specs to adapt.
 
 ```bash
 python skills/technical-visual-explainer/scripts/flowchart_kit.py docs/examples/framework_demo_en.json \

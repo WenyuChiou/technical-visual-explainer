@@ -26,7 +26,7 @@ M = 16
 FONT = "'Segoe UI', 'Microsoft JhengHei', 'Noto Sans', Arial, sans-serif"
 INK = "#1C1C1C"
 FRAME, FRAME_FILL, HUMAN_FRAME = "#C9CED6", "#F6F7F9", "#B9A3C6"  # quiet frame: grey, colour stays in badges and icons
-ROLE = {"tool": "#B37FC2", "model": "#DE7409", "check": "#11A86A",
+ROLE = {"tool": "#B37FC2", "model": "#DE7409", "check": "#11A86A", "answer": "#5B6470",
         "revise": "#981B0E", "human": "#7A3190"}
 
 TEXT = {
@@ -170,8 +170,8 @@ def build(lang: str) -> str:
         svg.add("</g>")
 
     # 4: the answer coming out, with its citations.
-    panel(svg, xs[3], y0, ws[3], ph, "check", 4, t["p4"])
-    svg.icon("answer-report", xs[3] + ws[3] / 2 - 36, y0 + 58, 72)
+    panel(svg, xs[3], y0, ws[3], ph, "answer", 4, t["p4"])
+    svg.icon("answer-report", xs[3] + ws[3] / 2 - 36, y0 + 54, 72)
     bubble(svg, xs[3] + 12, y0 + 146, ws[3] - 24, t["reply"], xs[3] + ws[3] / 2)
     svg.add("</g>")
 
@@ -187,7 +187,7 @@ def build(lang: str) -> str:
 
     # REVISE back to retrieval; HUMAN to a person who decides.
     bottom = y0 + ph
-    loop_y, rx, hx = bottom + 50, xs[2] + 90, xs[2] + 200
+    loop_y, rx, hx = bottom + 50, xs[2] + 60, xs[2] + 200
     svg.line([(rx, bottom), (rx, loop_y), (xs[0] + ws[0] / 2, loop_y), (xs[0] + ws[0] / 2, bottom + 2)],
              ROLE["revise"], "revise", 2.0, "8 6")
     lx = (xs[0] + ws[0] / 2 + rx) / 2

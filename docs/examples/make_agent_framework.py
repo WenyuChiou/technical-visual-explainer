@@ -35,7 +35,7 @@ TEXT = {
         "env": "Environment", "result": "Result",
         "reply": ["Phone B:", "best value"],
         "give": "task", "next": "next step", "call": "tool call", "obs": "observation",
-        "draft": "draft answer", "revise": ["REVISE", "falls short"], "lesson": "lesson", "recall": "past lessons",
+        "draft": "draft answer", "revise": "REVISE: lesson", "recall": "past lessons",
     },
     "zh-TW": {
         "agent": "LLM 代理人",
@@ -44,7 +44,7 @@ TEXT = {
         "env": "環境", "result": "結果",
         "reply": ["B 款最划算"],
         "give": "任務", "next": "下一步", "call": "呼叫工具", "obs": "觀察結果",
-        "draft": "答案草稿", "revise": ["REVISE", "不合格"], "lesson": "教訓", "recall": "過往教訓",
+        "draft": "答案草稿", "revise": "REVISE：教訓", "recall": "過往教訓",
     },
 }
 
@@ -112,12 +112,12 @@ def build(lang: str) -> str:
     bubble(svg, XR + ICON + 28, Y2 + 56, MW - ICON - 40, t["reply"], XR + ICON + 52)
     svg.add("</g>")
 
-    # The person gives the task (the one concrete example) to the agent.
+    # The person gives the task (the one concrete example) to the planner.
     icon_size = 116
-    svg.icon("user-question", XP + WP / 2 - icon_size / 2, GAP_Y - icon_size / 2, icon_size)
-    bubble(svg, XP, GAP_Y + icon_size / 2 + 18, WP, t["task"], XP + WP / 2)
-    svg.line([(XP + WP + 6, GAP_Y), (CX0 - 2, GAP_Y)], INK, "ink", 2.0)
-    svg.text((XP + WP + CX0) / 2, GAP_Y - 12, t["give"], 22, INK, True, "middle")
+    svg.icon("user-question", XP + WP / 2 - icon_size / 2, Y1M - icon_size / 2, icon_size)
+    bubble(svg, XP, Y1M + icon_size / 2 + 18, WP, t["task"], XP + WP / 2)
+    svg.line([(XP + WP + 6, Y1M), (XA - 2, Y1M)], INK, "ink", 2.0)
+    svg.text((XP + WP + XA) / 2, Y1M - 12, t["give"], 22, INK, True, "middle")
 
     def label(x1, x2, y, text, color=INK) -> None:
         svg.text((x1 + x2) / 2, y, text, 22, color, True, "middle")
@@ -137,8 +137,7 @@ def build(lang: str) -> str:
     svg.line([(XB + MW, Y2M), (XR - 2, Y2M)], pass_ink, "pass", 2.0)
     label(XB + MW, XR, Y2M - 12, "PASS", pass_ink)
     svg.line([(XB, Y2M), (XA + MW + 2, Y2M)], ROLE["revise"], "revise", 2.0, "8 6")
-    lines(svg, (XA + MW + XB) / 2, Y2M - 44, t["revise"], 22, _ink(ROLE["revise"], "#FFFFFF"), True)
-    label(XA + MW, XB, Y2M + 30, t["lesson"])
+    label(XA + MW, XB, Y2M - 12, t["revise"], _ink(ROLE["revise"], "#FFFFFF"))
     svg.line([(ax, Y2), (ax, Y1 + MH + 2)], INK, "ink", 2.0)
     svg.text(ax + 14, GAP_Y + 8, t["recall"], 22, INK, True)
 

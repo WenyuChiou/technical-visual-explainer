@@ -22,10 +22,10 @@ icon beside or under one core-concept label per module.
 | `agent-writer.png` | the agent robot head beside a pencil writing on a page | orange |
 | `citation-link.png` | a page with a highlighted line chained to a bookmark | blue, yellow highlight |
 | `agent-checker.png` | the agent robot head beside a clipboard with check marks | green |
-| `human-reviewer.png` | a person with a headset holding a checklist | purple |
-| `answer-report.png` | an answer page with a bar chart and a check badge | green |
+| `human-reviewer.png` | a person with a headset holding a clipboard with check marks | purple |
+| `answer-report.png` | an answer page with text lines and a check badge | green |
 | `retry-search.png` | a circular arrow around a magnifying glass | red |
-| `agent-planner.png` | the agent robot head beside a card with a three-step flow | blue |
+| `agent-planner.png` | the agent robot head beside a card with three steps joined by arrows | blue |
 | `agent-tool-user.png` | the agent robot head with a wrench and a gear | orange |
 | `memory-store.png` | a database stack with a note card in front | purple |
 | `environment-web.png` | a globe behind a browser window with a search field | blue, orange |
