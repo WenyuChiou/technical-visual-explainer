@@ -4,6 +4,12 @@ All notable changes to `technical-visual-explainer` are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-19
+
+### Fixed
+
+- **YAML frontmatter parsing (`skills/technical-visual-explainer/SKILL.md`):** converted `description:` to a folded block scalar (`>-`) so strict `yaml.safe_load` loaders parse the unquoted `: ` in `visuals: progressive` without raising `ScannerError`.
+
 ### Added
 
 - **Role palette check (`scripts/check_palette.py`):** OKLab color distances under normal and simulated color-blind

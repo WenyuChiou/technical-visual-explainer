@@ -1,6 +1,7 @@
 ---
 name: technical-visual-explainer
-description: Create unified research and publication visuals: progressive overview-to-detail talk diagrams, 4-step hybrid concept and system architectures (4-6 layout exploration, custom icons or CS semantic primitives, unified styling, SVG/PDF + .drawio/PPTX), and domain-routed quantitative plots and tables (Earth/hydrology (a)/(b), CS/ML Pareto/ablations/Banded tables, Nature a/b, Science A/B, APA 7).
+description: >-
+  Create unified research and publication visuals: progressive overview-to-detail talk diagrams, 4-step hybrid concept and system architectures (4-6 layout exploration, custom icons or CS semantic primitives, unified styling, SVG/PDF + .drawio/PPTX), and domain-routed quantitative plots and tables (Earth/hydrology (a)/(b), CS/ML Pareto/ablations/Banded tables, Nature a/b, Science A/B, APA 7).
 ---
 
 # Technical Visual Explainer
