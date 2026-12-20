@@ -108,6 +108,19 @@ class PackageTests(unittest.TestCase):
                 self.assertNotRegex(text, r"(?i)[a-z]:[/\\](users|documents and settings)[/\\]")
                 self.assertNotRegex(text, r"/(Users|home)/[A-Za-z0-9_.-]+/")
 
+    def test_skill_frontmatter_valid_yaml(self):
+        text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        parts = text.split("---", 2)
+        self.assertGreaterEqual(len(parts), 3, "SKILL.md must start with YAML frontmatter")
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("PyYAML not installed")
+        meta = yaml.safe_load(parts[1])
+        self.assertIsInstance(meta, dict)
+        self.assertEqual(meta.get("name"), "technical-visual-explainer")
+        self.assertTrue(str(meta.get("description") or "").strip())
+
 
 if __name__ == "__main__":
     unittest.main()
