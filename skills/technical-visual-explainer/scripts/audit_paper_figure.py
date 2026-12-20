@@ -877,6 +877,32 @@ def lint_drawio_file(path: Path, min_pt: float = PRINT_MIN_PT, print_width_in: f
     return findings
 
 
+def audit_single_path(
+    path: Path,
+    *,
+    min_width: int = 900,
+    min_print_pt: float = PRINT_MIN_PT,
+    print_width_in: float | None = None,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Run applicable preflight checks for one artifact path."""
+    findings: list[dict[str, Any]] = []
+    skipped: list[str] = []
+    sfx = path.suffix.lower()
+    if sfx == ".py":
+        findings.extend(lint_python_script(path))
+    elif sfx == ".png":
+        findings.extend(lint_png_file(path, min_width=min_width))
+    elif sfx == ".svg":
+        findings.extend(lint_svg_file(path, min_pt=min_print_pt, print_width_in=print_width_in))
+    elif sfx == ".pdf":
+        findings.extend(lint_pdf_file(path, min_print_pt, print_width_in, skipped))
+    elif sfx == ".drawio":
+        findings.extend(lint_drawio_file(path, min_print_pt, print_width_in, skipped))
+    else:
+        skipped.append(f"{path}: no checks for {sfx or 'files without a suffix'}")
+    return findings, skipped
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paths", nargs="+", type=Path)
@@ -893,19 +919,11 @@ def main() -> int:
     findings: list[dict[str, Any]] = []
     skipped: list[str] = []
     for p in args.paths:
-        sfx = p.suffix.lower()
-        if sfx == ".py":
-            findings.extend(lint_python_script(p))
-        elif sfx == ".png":
-            findings.extend(lint_png_file(p, min_width=args.min_width))
-        elif sfx == ".svg":
-            findings.extend(lint_svg_file(p, min_pt=args.min_print_pt, print_width_in=args.print_width))
-        elif sfx == ".pdf":
-            findings.extend(lint_pdf_file(p, args.min_print_pt, args.print_width, skipped))
-        elif sfx == ".drawio":
-            findings.extend(lint_drawio_file(p, args.min_print_pt, args.print_width, skipped))
-        else:
-            skipped.append(f"{p}: no checks for {sfx or 'files without a suffix'}")
+        f_items, s_items = audit_single_path(
+            p, min_width=args.min_width, min_print_pt=args.min_print_pt, print_width_in=args.print_width
+        )
+        findings.extend(f_items)
+        skipped.extend(s_items)
 
     if args.json:
         print(json.dumps({"status": "PASS" if not findings else "FINDINGS", "findings": findings,
