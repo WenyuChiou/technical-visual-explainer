@@ -1,9 +1,5 @@
 [
   {
-    "file": "SKILL.md",
-    "sha256": "c97aae077fce926e87c4173662dbd6f066720ad7589172b8b79368b68f296700"
-  },
-  {
     "file": "agents/openai.yaml",
     "sha256": "eb1d57660a7bc1ea88780f31bdd388b63a8de5177bce5ce2bce2c6eed454ee4c"
   },
@@ -72,6 +68,10 @@
     "sha256": "0e182d25e8dbfb9da8453be51928e991e2f34329c6e41d821716081d901d15e1"
   },
   {
+    "file": "evals/test_figures_manifest.py",
+    "sha256": "9c9e3cfab9bb9ffc1ed1538a447893b81c7f4a09fb849658c7284862b4ad896b"
+  },
+  {
     "file": "evals/test_flowchart_kit.py",
     "sha256": "82ab697406e374cb56fcd338828d4aa4739985543cc0129bd3fbadc47b92fd32"
   },
@@ -120,8 +120,12 @@
     "sha256": "50c8db6a60843c0f9746afd25f5b7e666076fe9aca57b74d4e2bae17e2072227"
   },
   {
+    "file": "scripts/audit_figures_manifest.py",
+    "sha256": "add77d23f2d5c82168ca738cbaa8915e61dab04110c3d1e0100d42b697f32dd2"
+  },
+  {
     "file": "scripts/audit_paper_figure.py",
-    "sha256": "129a5aeee9212bca13c6d1d8a94d05b55b4624e174ccdd91375bae85956e1d91"
+    "sha256": "e64fab717f388a70fe9352bb7ffe2992d32f9ceac33c234c5332622ebee573d4"
   },
   {
     "file": "scripts/check_graph.py",
@@ -138,5 +142,9 @@
   {
     "file": "scripts/paper_figure_kit.py",
     "sha256": "3c6595f5684c7b4f3622b23a26ceeb29a8b2f53311d29085682248150514eac6"
+  },
+  {
+    "file": "SKILL.md",
+    "sha256": "33964d06f42905c446adffb70d28cb213a2b07dc07559ef70aff104ccd523fea"
   }
 ]

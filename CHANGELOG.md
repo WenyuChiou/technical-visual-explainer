@@ -4,6 +4,13 @@ All notable changes to `technical-visual-explainer` are documented in this file.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-20
+
+### Added
+- **Manifest-driven visual preflight (`scripts/audit_figures_manifest.py`):** read-only auditor for `.paper/figures.yml` checking safe relative paths (symlink/junction/reserved-name rejection), precondition `figure_sha256` / `generating_script.sha256` verification (`ERROR`, exit `2` on mismatch), per-entry `print_width_in` / `min_print_pt` auditing via `audit_paper_figure.audit_single_path`, explicit `palette` color-blindness checks (`PAL001`), `SKIPPED` handling for `embedded-in-*` sentinels, `NO_CHECKS` (exit `1`) when zero figures are checkable, and optional atomic `--sidecar-out` JSON reporting (never mutates `.paper/figures.yml`; fails exit `2` if PyYAML is absent).
+- Extracted reusable `audit_single_path()` helper from `scripts/audit_paper_figure.py`.
+- Added `evals/test_figures_manifest.py` and updated CI to install `pyyaml`.
+
 ## [1.1.2] - 2026-12-19
 
 ### Fixed

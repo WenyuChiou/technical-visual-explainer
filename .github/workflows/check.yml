@@ -21,7 +21,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-wqy-zenhei fontconfig
           fc-cache -f
           python -m pip install --upgrade pip
-          pip install matplotlib numpy
+          pip install matplotlib numpy pyyaml
       - name: Check installable package and local links
         run: python -m unittest discover -s tests -v
       - name: Exercise diagram specs and publication plot/PDF suite

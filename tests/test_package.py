@@ -98,6 +98,13 @@ class PackageTests(unittest.TestCase):
                 cwd=tmp, capture_output=True, text=True, timeout=10)
             self.assertEqual(audit_res.returncode, 1, audit_res.stderr)
             self.assertEqual([f["code"] for f in json.loads(audit_res.stdout)["findings"]], ["FIG010"])
+            fig_manifest = Path(tmp) / "figures.yml"
+            fig_manifest.write_text("figures:\n  - id: F1\n    file: embedded-in-manuscript\n", encoding="utf-8")
+            mf_res = subprocess.run(
+                [sys.executable, str(destination / "scripts/audit_figures_manifest.py"), "--json", str(fig_manifest)],
+                cwd=tmp, capture_output=True, text=True, timeout=10)
+            self.assertEqual(mf_res.returncode, 1, mf_res.stderr)
+            self.assertEqual(json.loads(mf_res.stdout)["status"], "NO_CHECKS")
 
     def test_installable_text_has_no_personal_absolute_paths(self):
         for path in SKILL.rglob("*"):
